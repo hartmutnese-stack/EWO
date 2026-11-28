@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-11-28 20:00 UTC",
-  "generated_at": "2026-11-28T20:00:46Z",
-  "valid_until": "2026-11-28T22:30:46Z",
+  "timestamp": "2026-11-28 20:30 UTC",
+  "generated_at": "2026-11-28T20:30:37Z",
+  "valid_until": "2026-11-28T23:00:37Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 3.31,
+  "run_duration_seconds": 3.07,
   "symbol": "⛅",
   "composite_score": 31,
-  "composite_raw": 31.0,
+  "composite_raw": 31.2,
   "display_score": 31,
   "status": "SCATTERED CLOUDS",
   "desc": "Operational noise within standard ranges. No immediate systemic fracture.",
@@ -86,7 +86,7 @@
     "crypto_perps": {
       "status": "NOMINAL",
       "color": "#00ff66",
-      "action": "Moderate derivatives bias (-1.0% APR)."
+      "action": "Moderate derivatives bias (-3.3% APR)."
     },
     "dark_pool": {
       "status": "NOMINAL",
@@ -107,9 +107,9 @@
       "fallback": false
     },
     "crypto_leverage": {
-      "score": 25,
-      "btc_funding_apr": -1.0,
-      "btc_oi_mil": 2138.4,
+      "score": 27,
+      "btc_funding_apr": -3.3,
+      "btc_oi_mil": 2141.4,
       "dvol_index": 53.8,
       "fallback": false,
       "hl_fallback": false,
@@ -136,10 +136,10 @@
       "fallback": false
     },
     "odds_and_ends": {
-      "score": 7,
+      "score": 5,
       "wiki_z": 0.0,
       "wiki_articles_ok": 4,
-      "border_wait_m": 35,
+      "border_wait_m": 30,
       "border_state": "OBSERVED",
       "fallback": false,
       "wiki_fallback": false,
@@ -152,9 +152,9 @@
       "fallback": false
     },
     "crypto_247": {
-      "score": 25,
-      "btc_funding_apr": -1.0,
-      "btc_oi_mil": 2138.4,
+      "score": 27,
+      "btc_funding_apr": -3.3,
+      "btc_oi_mil": 2141.4,
       "dvol_index": 53.8,
       "fallback": false,
       "hl_fallback": false,
@@ -181,10 +181,10 @@
       "fallback": false
     },
     "cognitive_physical": {
-      "score": 7,
+      "score": 5,
       "wiki_z": 0.0,
       "wiki_articles_ok": 4,
-      "border_wait_m": 35,
+      "border_wait_m": 30,
       "border_state": "OBSERVED",
       "fallback": false,
       "wiki_fallback": false,
