@@ -1,13 +1,13 @@
 
 ======================================================================
  OPEN MARKET WEATHER OBSERVATORY // HYBRID MACRO & CRYPTO // v3.6.5
- 2026-11-29 16:00 UTC // COMPLETE // VALID UNTIL 2026-11-29T18:30:47Z
+ 2026-11-29 16:30 UTC // COMPLETE // VALID UNTIL 2026-11-29T19:00:44Z
 ======================================================================
 
  SCOPE: Experimental rule-based macro regime observer.
  NOTICE: Purely heuristic. Not an investment signal, solicitation, or advice.
 
- OVERALL STATUS : SCATTERED CLOUDS [Score: 28/100]
+ OVERALL STATUS : SCATTERED CLOUDS [Score: 29/100]
  DATA QUALITY   : HIGH [100/100]
  CURRENT REGIME : Operational noise within standard ranges. No immediate systemic fracture.
 
@@ -24,7 +24,7 @@
  [3] Short Volume      : Score 21/100 (Short ratio: 50.8% (20261127))
  [4] Dollar Liquidity  : Score 33/100 (TGA: $923.6B | Swaps: $0.0B)
  [5] Credit Stress     : Score 49/100 (Filings: 18)
- [6] Odds and Ends     : Score 1/100 (Wiki Z: +0.08σ | Border: 5m)
+ [6] Odds and Ends     : Score 12/100 (Wiki Z: +0.08σ | Border: 45m)
 
  API: curl -sL https://open-market-weather.hartmut-nese.workers.dev/weather.json
  REPO: https://github.com/hartmutnese-stack/open-market-weather
