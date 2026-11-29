@@ -1,26 +1,26 @@
 
 ======================================================================
  OPEN MARKET WEATHER OBSERVATORY // HYBRID MACRO & CRYPTO // v3.6.5
- 2026-11-29 23:00 UTC // COMPLETE // VALID UNTIL 2026-11-30T01:30:50Z
+ 2026-11-29 23:30 UTC // COMPLETE // VALID UNTIL 2026-11-30T02:00:40Z
 ======================================================================
 
  SCOPE: Experimental rule-based macro regime observer.
  NOTICE: Purely heuristic. Not an investment signal, solicitation, or advice.
 
- OVERALL STATUS : SCATTERED CLOUDS [Score: 29/100]
+ OVERALL STATUS : SCATTERED CLOUDS [Score: 28/100]
  DATA QUALITY   : HIGH [100/100]
  CURRENT REGIME : Operational noise within standard ranges. No immediate systemic fracture.
 
  --- OPERATIONAL POSTURE (RULE-BASED REFERENCE HEURISTICS) ---
  [*] GRID BOTS    : CAUTION -> Reference: wider grid bands (+15-25%), smaller sizes or leverage.
  [*] DIP BUYING   : FAVORABLE -> Orderly pullbacks. Liquidity supports absorption.
- [*] CRYPTO PERPS : NOMINAL -> Neutral baseline funding (+8.1% APR).
+ [*] CRYPTO PERPS : NOMINAL -> Neutral baseline funding (+10.1% APR).
  [*] SHORT VOLUME : NOMINAL -> Normal short volume share on SPY (50.8%).
  [*] COLLATERAL   : STABLE -> No meaningful central bank swap operations.
 
  --- 6 PILLARS ---
  [1] Market Volatility : Score 41/100 (VIX: 23.81 | MOVE: 95.3)
- [2] Crypto Leverage   : Score 19/100 (Funding: +8.1% APR | DVOL: 54.3%)
+ [2] Crypto Leverage   : Score 17/100 (Funding: +10.1% APR | DVOL: 54.1%)
  [3] Short Volume      : Score 21/100 (Short ratio: 50.8% (20261127))
  [4] Dollar Liquidity  : Score 33/100 (TGA: $923.6B | Swaps: $0.0B)
  [5] Credit Stress     : Score 49/100 (Filings: 18)
