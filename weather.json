@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-11-29 18:00 UTC",
-  "generated_at": "2026-11-29T18:00:54Z",
-  "valid_until": "2026-11-29T20:30:54Z",
+  "timestamp": "2026-11-29 18:30 UTC",
+  "generated_at": "2026-11-29T18:30:41Z",
+  "valid_until": "2026-11-29T21:00:41Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 9.45,
+  "run_duration_seconds": 2.81,
   "symbol": "⛅",
   "composite_score": 29,
   "composite_raw": 29.5,
@@ -109,8 +109,8 @@
     "crypto_leverage": {
       "score": 16,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2374.4,
-      "dvol_index": 53.2,
+      "btc_oi_mil": 2521.7,
+      "dvol_index": 53.1,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -154,8 +154,8 @@
     "crypto_247": {
       "score": 16,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2374.4,
-      "dvol_index": 53.2,
+      "btc_oi_mil": 2521.7,
+      "dvol_index": 53.1,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
