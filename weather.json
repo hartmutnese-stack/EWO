@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-11-29 19:00 UTC",
-  "generated_at": "2026-11-29T19:00:50Z",
-  "valid_until": "2026-11-29T21:30:50Z",
+  "timestamp": "2026-11-29 19:30 UTC",
+  "generated_at": "2026-11-29T19:30:40Z",
+  "valid_until": "2026-11-29T22:00:40Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 3.54,
+  "run_duration_seconds": 3.39,
   "symbol": "⛅",
   "composite_score": 29,
-  "composite_raw": 29.5,
+  "composite_raw": 29.3,
   "display_score": 29,
   "status": "SCATTERED CLOUDS",
   "desc": "Operational noise within standard ranges. No immediate systemic fracture.",
@@ -109,8 +109,8 @@
     "crypto_leverage": {
       "score": 16,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2534.1,
-      "dvol_index": 53.1,
+      "btc_oi_mil": 2433.8,
+      "dvol_index": 53.2,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -136,10 +136,10 @@
       "fallback": false
     },
     "odds_and_ends": {
-      "score": 10,
+      "score": 8,
       "wiki_z": 0.08,
       "wiki_articles_ok": 4,
-      "border_wait_m": 40,
+      "border_wait_m": 35,
       "border_state": "OBSERVED",
       "fallback": false,
       "wiki_fallback": false,
@@ -154,8 +154,8 @@
     "crypto_247": {
       "score": 16,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2534.1,
-      "dvol_index": 53.1,
+      "btc_oi_mil": 2433.8,
+      "dvol_index": 53.2,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -181,10 +181,10 @@
       "fallback": false
     },
     "cognitive_physical": {
-      "score": 10,
+      "score": 8,
       "wiki_z": 0.08,
       "wiki_articles_ok": 4,
-      "border_wait_m": 40,
+      "border_wait_m": 35,
       "border_state": "OBSERVED",
       "fallback": false,
       "wiki_fallback": false,
