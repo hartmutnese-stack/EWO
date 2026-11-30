@@ -1,7 +1,7 @@
 
 ======================================================================
  OPEN MARKET WEATHER OBSERVATORY // HYBRID MACRO & CRYPTO // v3.6.5
- 2026-11-30 14:00 UTC // COMPLETE // VALID UNTIL 2026-11-30T16:30:54Z
+ 2026-11-30 14:30 UTC // COMPLETE // VALID UNTIL 2026-11-30T17:00:43Z
 ======================================================================
 
  SCOPE: Experimental rule-based macro regime observer.
@@ -14,17 +14,17 @@
  --- OPERATIONAL POSTURE (RULE-BASED REFERENCE HEURISTICS) ---
  [*] GRID BOTS    : CAUTION -> Reference: wider grid bands (+15-25%), smaller sizes or leverage.
  [*] DIP BUYING   : FAVORABLE -> Orderly pullbacks. Liquidity supports absorption.
- [*] CRYPTO PERPS : NOMINAL -> Neutral baseline funding (+10.7% APR).
+ [*] CRYPTO PERPS : NOMINAL -> Neutral baseline funding (+11.0% APR).
  [*] SHORT VOLUME : NOMINAL -> Normal short volume share on SPY (50.8%).
  [*] COLLATERAL   : STABLE -> No meaningful central bank swap operations.
 
  --- 6 PILLARS ---
- [1] Market Volatility : Score 41/100 (VIX: 23.8 | MOVE: 95.3)
- [2] Crypto Leverage   : Score 15/100 (Funding: +10.7% APR | DVOL: 52.3%)
+ [1] Market Volatility : Score 42/100 (VIX: 23.71 | MOVE: 98.71)
+ [2] Crypto Leverage   : Score 16/100 (Funding: +11.0% APR | DVOL: 52.9%)
  [3] Short Volume      : Score 21/100 (Short ratio: 50.8% (20261127))
  [4] Dollar Liquidity  : Score 33/100 (TGA: $923.6B | Swaps: $0.0B)
  [5] Credit Stress     : Score 49/100 (Filings: 18)
- [6] Odds and Ends     : Score 1/100 (Wiki Z: +0.14σ | Border: 0m)
+ [6] Odds and Ends     : Score 1/100 (Wiki Z: +0.14σ | Border: 5m)
 
  API: curl -sL https://open-market-weather.hartmut-nese.workers.dev/weather.json
  REPO: https://github.com/hartmutnese-stack/open-market-weather
