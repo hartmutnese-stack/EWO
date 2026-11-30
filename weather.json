@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-11-30 16:30 UTC",
-  "generated_at": "2026-11-30T16:30:43Z",
-  "valid_until": "2026-11-30T19:00:43Z",
+  "timestamp": "2026-11-30 17:00 UTC",
+  "generated_at": "2026-11-30T17:00:59Z",
+  "valid_until": "2026-11-30T19:30:59Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 3.63,
+  "run_duration_seconds": 5.29,
   "symbol": "⛅",
   "composite_score": 28,
   "composite_raw": 28.6,
@@ -86,7 +86,7 @@
     "crypto_perps": {
       "status": "NOMINAL",
       "color": "#00ff66",
-      "action": "Moderate derivatives bias (+7.2% APR)."
+      "action": "Neutral baseline funding (+8.1% APR)."
     },
     "dark_pool": {
       "status": "NOMINAL",
@@ -101,16 +101,16 @@
   },
   "pillars": {
     "market_volatility": {
-      "score": 39,
-      "vix": 22.75,
-      "move_index": 96.08,
+      "score": 40,
+      "vix": 23.08,
+      "move_index": 96.05,
       "fallback": false
     },
     "crypto_leverage": {
-      "score": 18,
-      "btc_funding_apr": 7.2,
-      "btc_oi_mil": 2209.8,
-      "dvol_index": 52.4,
+      "score": 17,
+      "btc_funding_apr": 8.1,
+      "btc_oi_mil": 2206.1,
+      "dvol_index": 51.9,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -139,23 +139,23 @@
       "score": 1,
       "wiki_z": 0.14,
       "wiki_articles_ok": 4,
-      "border_wait_m": 5,
+      "border_wait_m": 10,
       "border_state": "OBSERVED",
       "fallback": false,
       "wiki_fallback": false,
       "cbp_fallback": false
     },
     "market_implied": {
-      "score": 39,
-      "vix": 22.75,
-      "move_index": 96.08,
+      "score": 40,
+      "vix": 23.08,
+      "move_index": 96.05,
       "fallback": false
     },
     "crypto_247": {
-      "score": 18,
-      "btc_funding_apr": 7.2,
-      "btc_oi_mil": 2209.8,
-      "dvol_index": 52.4,
+      "score": 17,
+      "btc_funding_apr": 8.1,
+      "btc_oi_mil": 2206.1,
+      "dvol_index": 51.9,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -184,7 +184,7 @@
       "score": 1,
       "wiki_z": 0.14,
       "wiki_articles_ok": 4,
-      "border_wait_m": 5,
+      "border_wait_m": 10,
       "border_state": "OBSERVED",
       "fallback": false,
       "wiki_fallback": false,
