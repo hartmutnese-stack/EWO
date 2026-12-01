@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-12-01 15:01 UTC",
-  "generated_at": "2026-12-01T15:01:06Z",
-  "valid_until": "2026-12-01T17:31:06Z",
+  "timestamp": "2026-12-01 15:30 UTC",
+  "generated_at": "2026-12-01T15:30:49Z",
+  "valid_until": "2026-12-01T18:00:49Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 13.15,
+  "run_duration_seconds": 4.65,
   "symbol": "⛅",
-  "composite_score": 33,
-  "composite_raw": 33.5,
-  "display_score": 33,
+  "composite_score": 28,
+  "composite_raw": 28.9,
+  "display_score": 28,
   "status": "SCATTERED CLOUDS",
   "desc": "Operational noise within standard ranges. No immediate systemic fracture.",
   "color": "#ffcc00",
@@ -84,9 +84,9 @@
       "action": "Orderly pullbacks. Liquidity supports absorption."
     },
     "crypto_perps": {
-      "status": "HEAVY SHORT",
-      "color": "#ff6600",
-      "action": "Negative perp funding (-13.2% APR). Potential short squeeze."
+      "status": "NOMINAL",
+      "color": "#00ff66",
+      "action": "Neutral baseline funding (+9.7% APR)."
     },
     "dark_pool": {
       "status": "NOMINAL",
@@ -101,16 +101,16 @@
   },
   "pillars": {
     "market_volatility": {
-      "score": 30,
-      "vix": 20.45,
-      "move_index": 90.54,
+      "score": 32,
+      "vix": 21.03,
+      "move_index": 90.61,
       "fallback": false
     },
     "crypto_leverage": {
-      "score": 36,
-      "btc_funding_apr": -13.2,
-      "btc_oi_mil": 2309.6,
-      "dvol_index": 47.6,
+      "score": 11,
+      "btc_funding_apr": 9.7,
+      "btc_oi_mil": 2302.0,
+      "dvol_index": 48.3,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -139,23 +139,23 @@
       "score": 3,
       "wiki_z": 0.25,
       "wiki_articles_ok": 4,
-      "border_wait_m": 0,
+      "border_wait_m": 15,
       "border_state": "OBSERVED",
       "fallback": false,
       "wiki_fallback": false,
       "cbp_fallback": false
     },
     "market_implied": {
-      "score": 30,
-      "vix": 20.45,
-      "move_index": 90.54,
+      "score": 32,
+      "vix": 21.03,
+      "move_index": 90.61,
       "fallback": false
     },
     "crypto_247": {
-      "score": 36,
-      "btc_funding_apr": -13.2,
-      "btc_oi_mil": 2309.6,
-      "dvol_index": 47.6,
+      "score": 11,
+      "btc_funding_apr": 9.7,
+      "btc_oi_mil": 2302.0,
+      "dvol_index": 48.3,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -184,7 +184,7 @@
       "score": 3,
       "wiki_z": 0.25,
       "wiki_articles_ok": 4,
-      "border_wait_m": 0,
+      "border_wait_m": 15,
       "border_state": "OBSERVED",
       "fallback": false,
       "wiki_fallback": false,
