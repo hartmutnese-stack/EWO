@@ -1,7 +1,7 @@
 
 ======================================================================
  OPEN MARKET WEATHER OBSERVATORY // HYBRID MACRO & CRYPTO // v3.6.5
- 2026-12-01 21:30 UTC // COMPLETE // VALID UNTIL 2026-12-02T00:00:43Z
+ 2026-12-01 22:00 UTC // COMPLETE // VALID UNTIL 2026-12-02T00:30:52Z
 ======================================================================
 
  SCOPE: Experimental rule-based macro regime observer.
@@ -12,19 +12,19 @@
  CURRENT REGIME : Operational noise within standard ranges. No immediate systemic fracture.
 
  --- OPERATIONAL POSTURE (RULE-BASED REFERENCE HEURISTICS) ---
- [*] GRID BOTS    : CAUTION -> Reference: wider grid bands (+15-25%). Return band active (overall 29.3 >= 28, VIX 19.26 >= 18.5).
+ [*] GRID BOTS    : CAUTION -> Reference: wider grid bands (+15-25%). Return band active (overall 29.1 >= 28, VIX 19.26 >= 18.5).
  [*] DIP BUYING   : FAVORABLE -> Orderly pullbacks. Liquidity supports absorption.
- [*] CRYPTO PERPS : NOMINAL -> Moderate derivatives bias (+7.6% APR).
+ [*] CRYPTO PERPS : NOMINAL -> Neutral baseline funding (+11.0% APR).
  [*] SHORT VOLUME : NOMINAL -> Normal short volume share on SPY (42.7%).
  [*] COLLATERAL   : STABLE -> No meaningful central bank swap operations.
 
  --- 6 PILLARS ---
- [1] Market Volatility : Score 28/100 (VIX: 19.26 | MOVE: 90.58)
- [2] Crypto Leverage   : Score 13/100 (Funding: +7.6% APR | DVOL: 48.0%)
+ [1] Market Volatility : Score 28/100 (VIX: 19.26 | MOVE: 90.55)
+ [2] Crypto Leverage   : Score 10/100 (Funding: +11.0% APR | DVOL: 47.9%)
  [3] Short Volume      : Score 0/100 (Short ratio: 42.7% (20261130))
  [4] Dollar Liquidity  : Score 70/100 (TGA: $1031.8B | Swaps: $0.0B)
- [5] Credit Stress     : Score 40/100 (Filings: 16)
- [6] Odds and Ends     : Score 11/100 (Wiki Z: +0.25σ | Border: 35m)
+ [5] Credit Stress     : Score 44/100 (Filings: 17)
+ [6] Odds and Ends     : Score 9/100 (Wiki Z: +0.25σ | Border: 30m)
 
  API: curl -sL https://open-market-weather.hartmut-nese.workers.dev/weather.json
  REPO: https://github.com/hartmutnese-stack/open-market-weather
