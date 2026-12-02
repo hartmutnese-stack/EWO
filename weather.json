@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-12-02 22:00 UTC",
-  "generated_at": "2026-12-02T22:00:53Z",
-  "valid_until": "2026-12-03T00:30:53Z",
+  "timestamp": "2026-12-02 22:30 UTC",
+  "generated_at": "2026-12-02T22:30:41Z",
+  "valid_until": "2026-12-03T01:00:41Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 2.83,
+  "run_duration_seconds": 3.43,
   "symbol": "⛅",
-  "composite_score": 27,
-  "composite_raw": 27.65,
-  "display_score": 27,
+  "composite_score": 30,
+  "composite_raw": 30.8,
+  "display_score": 30,
   "status": "SCATTERED CLOUDS",
   "desc": "Operational noise within standard ranges. No immediate systemic fracture.",
   "color": "#ffcc00",
@@ -86,12 +86,12 @@
     "crypto_perps": {
       "status": "NOMINAL",
       "color": "#00ff66",
-      "action": "Moderate derivatives bias (+2.0% APR)."
+      "action": "Neutral baseline funding (+11.0% APR)."
     },
     "dark_pool": {
-      "status": "ELEVATED",
-      "color": "#ffcc00",
-      "action": "Elevated short volume share on SPY (57.1%)."
+      "status": "HIGH",
+      "color": "#ff0033",
+      "action": "High short volume share on SPY (62.8%)."
     },
     "collateral": {
       "status": "STABLE",
@@ -107,18 +107,18 @@
       "fallback": false
     },
     "crypto_leverage": {
-      "score": 20,
-      "btc_funding_apr": 2.0,
-      "btc_oi_mil": 2122.9,
-      "dvol_index": 50.8,
+      "score": 14,
+      "btc_funding_apr": 11.0,
+      "btc_oi_mil": 2125.4,
+      "dvol_index": 50.9,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
     },
     "short_volume": {
-      "score": 53,
-      "spy_short_volume_ratio": 57.1,
-      "report_date": "20261201",
+      "score": 82,
+      "spy_short_volume_ratio": 62.8,
+      "report_date": "20261202",
       "fallback": false
     },
     "dollar_liquidity": {
@@ -152,18 +152,18 @@
       "fallback": false
     },
     "crypto_247": {
-      "score": 20,
-      "btc_funding_apr": 2.0,
-      "btc_oi_mil": 2122.9,
-      "dvol_index": 50.8,
+      "score": 14,
+      "btc_funding_apr": 11.0,
+      "btc_oi_mil": 2125.4,
+      "dvol_index": 50.9,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
     },
     "dark_pool_finra": {
-      "score": 53,
-      "spy_short_volume_ratio": 57.1,
-      "report_date": "20261201",
+      "score": 82,
+      "spy_short_volume_ratio": 62.8,
+      "report_date": "20261202",
       "fallback": false
     },
     "liquidity_plumbing": {
