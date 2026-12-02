@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-12-02 19:00 UTC",
-  "generated_at": "2026-12-02T19:00:55Z",
-  "valid_until": "2026-12-02T21:30:55Z",
+  "timestamp": "2026-12-02 19:30 UTC",
+  "generated_at": "2026-12-02T19:30:43Z",
+  "valid_until": "2026-12-02T22:00:43Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 5.25,
+  "run_duration_seconds": 4.53,
   "symbol": "⛅",
   "composite_score": 35,
-  "composite_raw": 35.95,
+  "composite_raw": 35.75,
   "display_score": 35,
   "status": "SCATTERED CLOUDS",
   "desc": "Operational noise within standard ranges. No immediate systemic fracture.",
@@ -102,15 +102,15 @@
   "pillars": {
     "market_volatility": {
       "score": 26,
-      "vix": 18.59,
-      "move_index": 90.73,
+      "vix": 18.44,
+      "move_index": 89.93,
       "fallback": false
     },
     "crypto_leverage": {
-      "score": 12,
+      "score": 11,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2124.0,
-      "dvol_index": 49.7,
+      "btc_oi_mil": 2128.9,
+      "dvol_index": 48.2,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -147,15 +147,15 @@
     },
     "market_implied": {
       "score": 26,
-      "vix": 18.59,
-      "move_index": 90.73,
+      "vix": 18.44,
+      "move_index": 89.93,
       "fallback": false
     },
     "crypto_247": {
-      "score": 12,
+      "score": 11,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2124.0,
-      "dvol_index": 49.7,
+      "btc_oi_mil": 2128.9,
+      "dvol_index": 48.2,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
