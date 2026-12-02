@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-12-02 08:00 UTC",
-  "generated_at": "2026-12-02T08:00:49Z",
-  "valid_until": "2026-12-02T10:30:49Z",
+  "timestamp": "2026-12-02 08:30 UTC",
+  "generated_at": "2026-12-02T08:30:42Z",
+  "valid_until": "2026-12-02T11:00:42Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 2.76,
+  "run_duration_seconds": 2.04,
   "symbol": "⛅",
-  "composite_score": 34,
-  "composite_raw": 34.95,
-  "display_score": 34,
+  "composite_score": 35,
+  "composite_raw": 35.15,
+  "display_score": 35,
   "status": "SCATTERED CLOUDS",
   "desc": "Operational noise within standard ranges. No immediate systemic fracture.",
   "color": "#ffcc00",
@@ -75,8 +75,8 @@
     "grid_bots": {
       "status": "CAUTION",
       "color": "#ffcc00",
-      "action": "Reference: wider grid bands (+15-25%). Return band active (overall 35.0 >= 28, VIX 19.26 >= 18.5).",
-      "hysteresis": true,
+      "action": "Reference: wider grid bands (+15-25%), smaller sizes or leverage.",
+      "hysteresis": false,
       "confirmed_runs": 0
     },
     "dip_buying": {
@@ -102,16 +102,16 @@
   },
   "pillars": {
     "market_volatility": {
-      "score": 28,
-      "vix": 19.26,
+      "score": 29,
+      "vix": 19.83,
       "move_index": 90.55,
       "fallback": false
     },
     "crypto_leverage": {
       "score": 8,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2093.5,
-      "dvol_index": 45.6,
+      "btc_oi_mil": 2090.3,
+      "dvol_index": 45.8,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -147,16 +147,16 @@
       "cbp_fallback": false
     },
     "market_implied": {
-      "score": 28,
-      "vix": 19.26,
+      "score": 29,
+      "vix": 19.83,
       "move_index": 90.55,
       "fallback": false
     },
     "crypto_247": {
       "score": 8,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2093.5,
-      "dvol_index": 45.6,
+      "btc_oi_mil": 2090.3,
+      "dvol_index": 45.8,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
