@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-12-03 10:30 UTC",
-  "generated_at": "2026-12-03T10:30:44Z",
-  "valid_until": "2026-12-03T13:00:44Z",
+  "timestamp": "2026-12-03 11:00 UTC",
+  "generated_at": "2026-12-03T11:00:54Z",
+  "valid_until": "2026-12-03T13:30:54Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 3.55,
+  "run_duration_seconds": 3.63,
   "symbol": "⛅",
   "composite_score": 33,
-  "composite_raw": 33.0,
+  "composite_raw": 33.8,
   "display_score": 33,
   "status": "SCATTERED CLOUDS",
   "desc": "Operational noise within standard ranges. No immediate systemic fracture.",
@@ -64,20 +64,20 @@
     "candidate_status": "CAUTION",
     "required_runs": 2,
     "cold_start": false,
-    "confirmed_runs": 1,
-    "recovering": true,
-    "recovery_target": "CAUTION",
-    "status_changed": false,
-    "market_status": "PAUSED",
+    "confirmed_runs": 2,
+    "recovering": false,
+    "recovery_target": null,
+    "status_changed": true,
+    "market_status": "CAUTION",
     "clean_runs": 2
   },
   "tactical_posture": {
     "grid_bots": {
-      "status": "PAUSED",
-      "color": "#ff0033",
-      "action": "Staying paused: recovery pending (1/2 confirmations).",
-      "hysteresis": true,
-      "confirmed_runs": 1
+      "status": "CAUTION",
+      "color": "#ffcc00",
+      "action": "Reference: wider grid bands (+15-25%), smaller sizes or leverage.",
+      "hysteresis": false,
+      "confirmed_runs": 2
     },
     "dip_buying": {
       "status": "DEFENSIVE",
@@ -87,7 +87,7 @@
     "crypto_perps": {
       "status": "NOMINAL",
       "color": "#00ff66",
-      "action": "Moderate derivatives bias (-5.2% APR)."
+      "action": "Moderate derivatives bias (-4.1% APR)."
     },
     "dark_pool": {
       "status": "HIGH",
@@ -103,15 +103,15 @@
   "pillars": {
     "market_volatility": {
       "score": 29,
-      "vix": 20.12,
+      "vix": 20.19,
       "move_index": 89.43,
       "fallback": false
     },
     "crypto_leverage": {
-      "score": 42,
-      "btc_funding_apr": -5.2,
-      "btc_oi_mil": 2120.1,
-      "dvol_index": 66.9,
+      "score": 46,
+      "btc_funding_apr": -4.1,
+      "btc_oi_mil": 2176.9,
+      "dvol_index": 72.0,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -148,15 +148,15 @@
     },
     "market_implied": {
       "score": 29,
-      "vix": 20.12,
+      "vix": 20.19,
       "move_index": 89.43,
       "fallback": false
     },
     "crypto_247": {
-      "score": 42,
-      "btc_funding_apr": -5.2,
-      "btc_oi_mil": 2120.1,
-      "dvol_index": 66.9,
+      "score": 46,
+      "btc_funding_apr": -4.1,
+      "btc_oi_mil": 2176.9,
+      "dvol_index": 72.0,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
