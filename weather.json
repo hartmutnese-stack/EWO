@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-12-03 22:30 UTC",
-  "generated_at": "2026-12-03T22:30:43Z",
-  "valid_until": "2026-12-04T01:00:43Z",
+  "timestamp": "2026-12-03 23:00 UTC",
+  "generated_at": "2026-12-03T23:00:57Z",
+  "valid_until": "2026-12-04T01:30:57Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 2.78,
+  "run_duration_seconds": 4.22,
   "symbol": "☀️",
-  "composite_score": 22,
-  "composite_raw": 22.55,
-  "display_score": 22,
+  "composite_score": 23,
+  "composite_raw": 23.75,
+  "display_score": 23,
   "status": "CLEAR SKIES",
   "desc": "Systemic friction minimal. Normal market conditions across macro and crypto feeds.",
   "color": "#00ff66",
@@ -60,12 +60,12 @@
   },
   "transition": {
     "previous_status": "CAUTION",
-    "candidate_status": "ACTIVE",
+    "candidate_status": "CAUTION",
     "required_runs": 2,
     "cold_start": false,
-    "confirmed_runs": 1,
-    "recovering": true,
-    "recovery_target": "ACTIVE",
+    "confirmed_runs": 0,
+    "recovering": false,
+    "recovery_target": null,
     "status_changed": false,
     "market_status": "CAUTION",
     "clean_runs": 2
@@ -74,9 +74,9 @@
     "grid_bots": {
       "status": "CAUTION",
       "color": "#ffcc00",
-      "action": "Reference: wider grid bands (+15-25%). Recovery pending (1/2 confirmations).",
+      "action": "Reference: wider grid bands (+15-25%). Return band active (crypto 37 >= 35).",
       "hysteresis": true,
-      "confirmed_runs": 1
+      "confirmed_runs": 0
     },
     "dip_buying": {
       "status": "FAVORABLE",
@@ -107,10 +107,10 @@
       "fallback": false
     },
     "crypto_leverage": {
-      "score": 34,
+      "score": 37,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2564.9,
-      "dvol_index": 70.4,
+      "btc_oi_mil": 2525.8,
+      "dvol_index": 73.2,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -131,8 +131,8 @@
       "swaps_fallback": false
     },
     "credit_stress": {
-      "score": 27,
-      "sec_8k_filings": 13,
+      "score": 31,
+      "sec_8k_filings": 14,
       "fallback": false
     },
     "odds_and_ends": {
@@ -152,10 +152,10 @@
       "fallback": false
     },
     "crypto_247": {
-      "score": 34,
+      "score": 37,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2564.9,
-      "dvol_index": 70.4,
+      "btc_oi_mil": 2525.8,
+      "dvol_index": 73.2,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -176,8 +176,8 @@
       "swaps_fallback": false
     },
     "credit_statutory": {
-      "score": 27,
-      "sec_8k_filings": 13,
+      "score": 31,
+      "sec_8k_filings": 14,
       "fallback": false
     },
     "cognitive_physical": {

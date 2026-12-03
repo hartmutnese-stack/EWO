@@ -1,18 +1,18 @@
 
 ======================================================================
  OPEN MARKET WEATHER OBSERVATORY // HYBRID MACRO & CRYPTO // v3.6.5
- 2026-12-03 22:30 UTC // COMPLETE // VALID UNTIL 2026-12-04T01:00:43Z
+ 2026-12-03 23:00 UTC // COMPLETE // VALID UNTIL 2026-12-04T01:30:57Z
 ======================================================================
 
  SCOPE: Experimental rule-based macro regime observer.
  NOTICE: Purely heuristic. Not an investment signal, solicitation, or advice.
 
- OVERALL STATUS : CLEAR SKIES [Score: 22/100]
+ OVERALL STATUS : CLEAR SKIES [Score: 23/100]
  DATA QUALITY   : HIGH [100/100]
  CURRENT REGIME : Systemic friction minimal. Normal market conditions across macro and crypto feeds.
 
  --- OPERATIONAL POSTURE (RULE-BASED REFERENCE HEURISTICS) ---
- [*] GRID BOTS    : CAUTION -> Reference: wider grid bands (+15-25%). Recovery pending (1/2 confirmations).
+ [*] GRID BOTS    : CAUTION -> Reference: wider grid bands (+15-25%). Return band active (crypto 37 >= 35).
  [*] DIP BUYING   : FAVORABLE -> Orderly pullbacks. Liquidity supports absorption.
  [*] CRYPTO PERPS : NOMINAL -> Neutral baseline funding (+11.0% APR).
  [*] SHORT VOLUME : NOMINAL -> Normal short volume share on SPY (43.9%).
@@ -20,10 +20,10 @@
 
  --- 6 PILLARS ---
  [1] Market Volatility : Score 28/100 (VIX: 18.46 | MOVE: 92.72)
- [2] Crypto Leverage   : Score 34/100 (Funding: +11.0% APR | DVOL: 70.4%)
+ [2] Crypto Leverage   : Score 37/100 (Funding: +11.0% APR | DVOL: 73.2%)
  [3] Short Volume      : Score 0/100 (Short ratio: 43.9% (20261203))
  [4] Dollar Liquidity  : Score 22/100 (TGA: $944.7B | Swaps: $0.12B)
- [5] Credit Stress     : Score 27/100 (Filings: 13)
+ [5] Credit Stress     : Score 31/100 (Filings: 14)
  [6] Odds and Ends     : Score 17/100 (Wiki Z: +0.48σ | Border: 45m)
 
  API: curl -sL https://open-market-weather.hartmut-nese.workers.dev/weather.json
