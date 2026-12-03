@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-12-03 15:30 UTC",
-  "generated_at": "2026-12-03T15:30:45Z",
-  "valid_until": "2026-12-03T18:00:45Z",
+  "timestamp": "2026-12-03 16:01 UTC",
+  "generated_at": "2026-12-03T16:01:03Z",
+  "valid_until": "2026-12-03T18:31:03Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 3.07,
+  "run_duration_seconds": 3.88,
   "symbol": "⛅",
-  "composite_score": 32,
-  "composite_raw": 32.3,
-  "display_score": 32,
+  "composite_score": 31,
+  "composite_raw": 31.7,
+  "display_score": 31,
   "status": "SCATTERED CLOUDS",
   "desc": "Operational noise within standard ranges. No immediate systemic fracture.",
   "color": "#ffcc00",
@@ -74,7 +74,7 @@
     "grid_bots": {
       "status": "CAUTION",
       "color": "#ffcc00",
-      "action": "Reference: wider grid bands (+15-25%). Return band active (overall 32.3 >= 28, VIX 19.88 >= 18.5).",
+      "action": "Reference: wider grid bands (+15-25%). Return band active (overall 31.7 >= 28, VIX 19.45 >= 18.5).",
       "hysteresis": true,
       "confirmed_runs": 0
     },
@@ -101,16 +101,16 @@
   },
   "pillars": {
     "market_volatility": {
-      "score": 30,
-      "vix": 19.88,
-      "move_index": 92.29,
+      "score": 29,
+      "vix": 19.45,
+      "move_index": 92.34,
       "fallback": false
     },
     "crypto_leverage": {
-      "score": 29,
+      "score": 27,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2699.2,
-      "dvol_index": 65.3,
+      "btc_oi_mil": 2764.2,
+      "dvol_index": 63.6,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -146,16 +146,16 @@
       "cbp_fallback": false
     },
     "market_implied": {
-      "score": 30,
-      "vix": 19.88,
-      "move_index": 92.29,
+      "score": 29,
+      "vix": 19.45,
+      "move_index": 92.34,
       "fallback": false
     },
     "crypto_247": {
-      "score": 29,
+      "score": 27,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2699.2,
-      "dvol_index": 65.3,
+      "btc_oi_mil": 2764.2,
+      "dvol_index": 63.6,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
