@@ -1,7 +1,7 @@
 
 ======================================================================
  OPEN MARKET WEATHER OBSERVATORY // HYBRID MACRO & CRYPTO // v3.6.5
- 2026-12-03 00:30 UTC // COMPLETE // VALID UNTIL 2026-12-03T03:00:40Z
+ 2026-12-03 01:00 UTC // COMPLETE // VALID UNTIL 2026-12-03T03:30:51Z
 ======================================================================
 
  SCOPE: Experimental rule-based macro regime observer.
@@ -14,13 +14,13 @@
  --- OPERATIONAL POSTURE (RULE-BASED REFERENCE HEURISTICS) ---
  [*] GRID BOTS    : ACTIVE -> Calm conditions. No change to your usual grid settings.
  [*] DIP BUYING   : DEFENSIVE -> Support looks fragile; falling-knife risk is elevated.
- [*] CRYPTO PERPS : NOMINAL -> Neutral baseline funding (+10.3% APR).
+ [*] CRYPTO PERPS : NOMINAL -> Moderate derivatives bias (+7.2% APR).
  [*] SHORT VOLUME : HIGH -> High short volume share on SPY (62.8%).
  [*] COLLATERAL   : STABLE -> No meaningful central bank swap operations.
 
  --- 6 PILLARS ---
  [1] Market Volatility : Score 25/100 (VIX: 18.38 | MOVE: 89.43)
- [2] Crypto Leverage   : Score 13/100 (Funding: +10.3% APR | DVOL: 50.7%)
+ [2] Crypto Leverage   : Score 16/100 (Funding: +7.2% APR | DVOL: 50.5%)
  [3] Short Volume      : Score 82/100 (Short ratio: 62.8% (20261202))
  [4] Dollar Liquidity  : Score 16/100 (TGA: $942.1B | Swaps: $0.0B)
  [5] Credit Stress     : Score 18/100 (Filings: 11)
