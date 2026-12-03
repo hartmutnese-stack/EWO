@@ -1,26 +1,26 @@
 
 ======================================================================
  OPEN MARKET WEATHER OBSERVATORY // HYBRID MACRO & CRYPTO // v3.6.5
- 2026-12-03 07:30 UTC // COMPLETE // VALID UNTIL 2026-12-03T10:00:49Z
+ 2026-12-03 08:00 UTC // COMPLETE // VALID UNTIL 2026-12-03T10:30:52Z
 ======================================================================
 
  SCOPE: Experimental rule-based macro regime observer.
  NOTICE: Purely heuristic. Not an investment signal, solicitation, or advice.
 
- OVERALL STATUS : SCATTERED CLOUDS [Score: 29/100]
+ OVERALL STATUS : SCATTERED CLOUDS [Score: 31/100]
  DATA QUALITY   : HIGH [100/100]
  CURRENT REGIME : Operational noise within standard ranges. No immediate systemic fracture.
 
  --- OPERATIONAL POSTURE (RULE-BASED REFERENCE HEURISTICS) ---
- [*] GRID BOTS    : CAUTION -> Reference: wider grid bands (+15-25%). Return band active (overall 29.4 >= 28).
+ [*] GRID BOTS    : CAUTION -> Reference: wider grid bands (+15-25%). Return band active (overall 31.0 >= 28, crypto 36 >= 35).
  [*] DIP BUYING   : DEFENSIVE -> Support looks fragile; falling-knife risk is elevated.
- [*] CRYPTO PERPS : NOMINAL -> Moderate derivatives bias (+2.5% APR).
+ [*] CRYPTO PERPS : HEAVY SHORT -> Negative perp funding (-7.2% APR). Potential short squeeze.
  [*] SHORT VOLUME : HIGH -> High short volume share on SPY (62.8%).
  [*] COLLATERAL   : STABLE -> No meaningful central bank swap operations.
 
  --- 6 PILLARS ---
  [1] Market Volatility : Score 25/100 (VIX: 18.38 | MOVE: 89.43)
- [2] Crypto Leverage   : Score 28/100 (Funding: +2.5% APR | DVOL: 58.9%)
+ [2] Crypto Leverage   : Score 36/100 (Funding: -7.2% APR | DVOL: 59.8%)
  [3] Short Volume      : Score 82/100 (Short ratio: 62.8% (20261202))
  [4] Dollar Liquidity  : Score 16/100 (TGA: $942.1B | Swaps: $0.0B)
  [5] Credit Stress     : Score 18/100 (Filings: 11)

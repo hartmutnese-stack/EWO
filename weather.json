@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-12-03 07:30 UTC",
-  "generated_at": "2026-12-03T07:30:49Z",
-  "valid_until": "2026-12-03T10:00:49Z",
+  "timestamp": "2026-12-03 08:00 UTC",
+  "generated_at": "2026-12-03T08:00:52Z",
+  "valid_until": "2026-12-03T10:30:52Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 2.83,
+  "run_duration_seconds": 3.08,
   "symbol": "⛅",
-  "composite_score": 29,
-  "composite_raw": 29.4,
-  "display_score": 29,
+  "composite_score": 31,
+  "composite_raw": 31.0,
+  "display_score": 31,
   "status": "SCATTERED CLOUDS",
   "desc": "Operational noise within standard ranges. No immediate systemic fracture.",
   "color": "#ffcc00",
@@ -75,7 +75,7 @@
     "grid_bots": {
       "status": "CAUTION",
       "color": "#ffcc00",
-      "action": "Reference: wider grid bands (+15-25%). Return band active (overall 29.4 >= 28).",
+      "action": "Reference: wider grid bands (+15-25%). Return band active (overall 31.0 >= 28, crypto 36 >= 35).",
       "hysteresis": true,
       "confirmed_runs": 0
     },
@@ -85,9 +85,9 @@
       "action": "Support looks fragile; falling-knife risk is elevated."
     },
     "crypto_perps": {
-      "status": "NOMINAL",
-      "color": "#00ff66",
-      "action": "Moderate derivatives bias (+2.5% APR)."
+      "status": "HEAVY SHORT",
+      "color": "#ff6600",
+      "action": "Negative perp funding (-7.2% APR). Potential short squeeze."
     },
     "dark_pool": {
       "status": "HIGH",
@@ -108,10 +108,10 @@
       "fallback": false
     },
     "crypto_leverage": {
-      "score": 28,
-      "btc_funding_apr": 2.5,
-      "btc_oi_mil": 2263.6,
-      "dvol_index": 58.9,
+      "score": 36,
+      "btc_funding_apr": -7.2,
+      "btc_oi_mil": 2307.1,
+      "dvol_index": 59.8,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -153,10 +153,10 @@
       "fallback": false
     },
     "crypto_247": {
-      "score": 28,
-      "btc_funding_apr": 2.5,
-      "btc_oi_mil": 2263.6,
-      "dvol_index": 58.9,
+      "score": 36,
+      "btc_funding_apr": -7.2,
+      "btc_oi_mil": 2307.1,
+      "dvol_index": 59.8,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
