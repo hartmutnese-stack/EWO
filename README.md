@@ -57,7 +57,7 @@ For GNSS interference, the script runs two 250 nm point queries (Black Sea and B
 git clone https://github.com/hartmutnese-stack/open-market-weather.git
 cd open-market-weather
 python3 engine.py
-
+```
 engine.py uses Python 3.8+ (standard library only). It writes index.html, earth.json, earth.txt, badge.svg, and state.json atomically via temp files and appends a row to history.csv. Keep state.json, engine.py, and history*.csv listed in .assetsignore so internal cache/history files aren't served publicly.
 In CI, GitHub Actions runs it every 15 minutes and commits the generated outputs, state.json, and history*.csv back to the repo, while Cloudflare Workers Static Assets deploys the public bundle (wrangler.jsonc, .assetsignore).
 Optional environment variables:
