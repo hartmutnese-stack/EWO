@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-12-04 03:01 UTC",
-  "generated_at": "2026-12-04T03:01:02Z",
-  "valid_until": "2026-12-04T05:31:02Z",
+  "timestamp": "2026-12-04 03:30 UTC",
+  "generated_at": "2026-12-04T03:30:41Z",
+  "valid_until": "2026-12-04T06:00:41Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 4.17,
+  "run_duration_seconds": 3.32,
   "symbol": "☀️",
   "composite_score": 24,
-  "composite_raw": 24.45,
+  "composite_raw": 24.05,
   "display_score": 24,
   "status": "CLEAR SKIES",
   "desc": "Systemic friction minimal. Normal market conditions across macro and crypto feeds.",
@@ -74,8 +74,8 @@
     "grid_bots": {
       "status": "CAUTION",
       "color": "#ffcc00",
-      "action": "Reference: wider grid bands (+15-25%), smaller sizes or leverage.",
-      "hysteresis": false,
+      "action": "Reference: wider grid bands (+15-25%). Return band active (crypto 39 >= 35).",
+      "hysteresis": true,
       "confirmed_runs": 0
     },
     "dip_buying": {
@@ -107,10 +107,10 @@
       "fallback": false
     },
     "crypto_leverage": {
-      "score": 41,
+      "score": 39,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2284.8,
-      "dvol_index": 77.1,
+      "btc_oi_mil": 2283.6,
+      "dvol_index": 75.4,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -152,10 +152,10 @@
       "fallback": false
     },
     "crypto_247": {
-      "score": 41,
+      "score": 39,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2284.8,
-      "dvol_index": 77.1,
+      "btc_oi_mil": 2283.6,
+      "dvol_index": 75.4,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
