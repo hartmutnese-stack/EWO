@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-12-04 06:00 UTC",
-  "generated_at": "2026-12-04T06:00:54Z",
-  "valid_until": "2026-12-04T08:30:54Z",
+  "timestamp": "2026-12-04 06:30 UTC",
+  "generated_at": "2026-12-04T06:30:49Z",
+  "valid_until": "2026-12-04T09:00:49Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 4.37,
+  "run_duration_seconds": 2.7,
   "symbol": "☀️",
-  "composite_score": 23,
-  "composite_raw": 23.75,
-  "display_score": 23,
+  "composite_score": 22,
+  "composite_raw": 22.95,
+  "display_score": 22,
   "status": "CLEAR SKIES",
   "desc": "Systemic friction minimal. Normal market conditions across macro and crypto feeds.",
   "color": "#00ff66",
@@ -55,7 +55,8 @@
       "detail": "4/6 articles usable"
     },
     "cbp": {
-      "status": "OK"
+      "status": "CLOSED",
+      "detail": "Laredo feed reachable; no delay value"
     }
   },
   "transition": {
@@ -86,7 +87,7 @@
     "crypto_perps": {
       "status": "NOMINAL",
       "color": "#00ff66",
-      "action": "Moderate derivatives bias (+5.9% APR)."
+      "action": "Neutral baseline funding (+11.0% APR)."
     },
     "dark_pool": {
       "status": "NOMINAL",
@@ -107,9 +108,9 @@
       "fallback": false
     },
     "crypto_leverage": {
-      "score": 47,
-      "btc_funding_apr": 5.9,
-      "btc_oi_mil": 2253.7,
+      "score": 43,
+      "btc_funding_apr": 11.0,
+      "btc_oi_mil": 2252.9,
       "dvol_index": 79.1,
       "fallback": false,
       "hl_fallback": false,
@@ -139,8 +140,8 @@
       "score": 5,
       "wiki_z": 0.37,
       "wiki_articles_ok": 4,
-      "border_wait_m": 0,
-      "border_state": "OBSERVED",
+      "border_wait_m": null,
+      "border_state": "CLOSED",
       "fallback": false,
       "wiki_fallback": false,
       "cbp_fallback": false
@@ -152,9 +153,9 @@
       "fallback": false
     },
     "crypto_247": {
-      "score": 47,
-      "btc_funding_apr": 5.9,
-      "btc_oi_mil": 2253.7,
+      "score": 43,
+      "btc_funding_apr": 11.0,
+      "btc_oi_mil": 2252.9,
       "dvol_index": 79.1,
       "fallback": false,
       "hl_fallback": false,
@@ -184,8 +185,8 @@
       "score": 5,
       "wiki_z": 0.37,
       "wiki_articles_ok": 4,
-      "border_wait_m": 0,
-      "border_state": "OBSERVED",
+      "border_wait_m": null,
+      "border_state": "CLOSED",
       "fallback": false,
       "wiki_fallback": false,
       "cbp_fallback": false
