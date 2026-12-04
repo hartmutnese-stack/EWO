@@ -57,3 +57,80 @@ For GNSS interference, the script runs two 250 nm point queries (Black Sea and B
 git clone https://github.com/hartmutnese-stack/open-market-weather.git
 cd open-market-weather
 python3 engine.py
+engine.py uses Python 3.8+ (standard library only). It writes index.html, earth.json, earth.txt, badge.svg, and state.json atomically via temp files and appends a row to history.csv. Keep state.json, engine.py, and history*.csv listed in .assetsignore so internal cache/history files aren't served publicly.
+In CI, GitHub Actions runs it every 15 minutes and commits the generated outputs, state.json, and history*.csv back to the repo, while Cloudflare Workers Static Assets deploys the public bundle (wrangler.jsonc, .assetsignore).
+Optional environment variables:
+EWO_CONTACT: contact email or URL placed in the User-Agent header (COMPLIANT_HEADERS). Set this as a repository secret — community ADS-B APIs ask for valid contact info and may reject generic headers.
+EWO_ADSB_UA: optional override for the ADS-B User-Agent string if an upstream WAF blocks the default format.
+EWO_ALERTS_TOKEN: optional Bearer token for alerts.in.ua (from devs.alerts.in.ua). Enables the ua_alerts sector.
+EWO_BASE_URL: public deployment URL used in output footers and as a remote state fallback.
+EWO_REPO_URL: GitHub repository link shown in the dashboard and text output.
+EWO_OMW_URL: optional link to your Market Weather dashboard shown in the header.
+EWO_VALID_FOR_HOURS: how long a run counts as valid. Default 1.5.
+EWO_STATE_MAX_AGE_HOURS: ignore previous state older than this. Default 4.0.
+EWO_RECOVERY_CONFIRMATIONS: consecutive runs needed to step status down. Default 2.
+EWO_MAX_LOW_COV_FREEZE_RUNS: maximum consecutive runs that LOW_COVERAGE can hold back a step-down before allowing an uncertain recovery. Default 6.
+Reading the status & hysteresis
+The theater index maps to four states:
+BASELINE below 30
+ELEVATED from 30 to 49 (shifted to 45 in single-sector mode)
+HIGH ACTIVITY from 50 to 74
+CRITICAL 75 or higher
+To cut down false alarms from single-run noise while still reacting quickly to real multi-run spikes, status transitions follow four rules:
+2-run confirmation on escalation: Upgrading status uses confirmed_raw = min(composite_raw, prev_raw) rather than a single raw spike. On a cold start (> 4 hours with no state), escalations are capped at ELEVATED until a second run confirms higher severity.
+3-run smoothing & return bands on step-down: Stepping down uses smoothed_raw (mean of the last 3 valid runs) and tighter stay thresholds (ELEVATED holds until < 24, or < 36 in single-sector mode; HIGH ACTIVITY until < 44; CRITICAL until < 68), plus 2 consecutive confirmation runs.
+Score matches status: When a 2-run escalation lifts the status above smoothed_raw's band, composite_score and badge.svg display max(confirmed_raw, smoothed_raw) so the number never disagrees with the status label.
+Outage & coverage freezes: Hard theater feed outages always block step-downs. Thin night-time GNSS coverage (LOW_COVERAGE) blocks step-downs for up to 6 consecutive runs, after which a step-down is permitted and flagged with uncertain_recovery: true.
+Trimmed earth.json example:
+JSON
+{
+  "schema_version": 1,
+  "version": "0.5.0",
+  "generated_at": "2026-12-04T12:00:00Z",
+  "valid_until": "2026-12-04T13:30:00Z",
+  "run_status": "COMPLETE",
+  "composite_score": 14,
+  "composite_raw": 14.1,
+  "confirmed_raw": 13.8,
+  "smoothed_raw": 14.3,
+  "display_raw": 14.3,
+  "status": "BASELINE",
+  "data_quality": {
+    "status": "HIGH",
+    "score": 100,
+    "degraded_feeds": []
+  },
+  "transition": {
+    "previous_status": "BASELINE",
+    "candidate_status": "BASELINE",
+    "confirmed_runs": 0,
+    "recovering": false,
+    "elevated_thresholds": {
+      "enter": 30.0,
+      "stay": 24.0,
+      "single_sector": false
+    }
+  },
+  "active_weights": {
+    "airspace_east": 0.588,
+    "ew_gnss": 0.412
+  }
+}
+If you poll earth.json automatically, check valid_until first so stale files aren't treated as live telemetry if the GitHub Action stops:
+Python
+from datetime import datetime, timezone
+
+valid_until = datetime.fromisoformat(data["valid_until"].replace("Z", "+00:00"))
+if datetime.now(timezone.utc) > valid_until:
+    return  # stale snapshot
+Data Attribution & Terms
+ADS-B telemetry: adsb.lol (ODbL 1.0) and adsb.fi (private, non-commercial use).
+Seismic data: USGS Earthquake Hazards Program.
+Space weather: NOAA Space Weather Prediction Center.
+Ukraine air alerts (optional): alerts.in.ua.
+Disclaimer
+This is a hobby project that aggregates public OSINT and geophysical feeds. Nothing here is verified intelligence, operational guidance, or a guarantee of safety or risk. Feeds can lag, break, omit transponder-off activity, or misclassify aircraft — use at your own risk.
+Contributing
+If you have ideas for tighter sector boundaries, cleaner calibration curves, or additional public telemetry sectors (such as NASA FIRMS thermal anomalies or airport restriction tracking), open an issue or a PR.
+License
+Code in this repository is licensed under the MIT License. Upstream data feeds remain subject to their respective licenses and terms of use.
