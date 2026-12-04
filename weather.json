@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-12-04 04:00 UTC",
-  "generated_at": "2026-12-04T04:00:50Z",
-  "valid_until": "2026-12-04T06:30:50Z",
+  "timestamp": "2026-12-04 04:30 UTC",
+  "generated_at": "2026-12-04T04:30:39Z",
+  "valid_until": "2026-12-04T07:00:39Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 3.56,
+  "run_duration_seconds": 2.72,
   "symbol": "☀️",
   "composite_score": 22,
-  "composite_raw": 22.95,
+  "composite_raw": 22.55,
   "display_score": 22,
   "status": "CLEAR SKIES",
   "desc": "Systemic friction minimal. Normal market conditions across macro and crypto feeds.",
@@ -107,10 +107,10 @@
       "fallback": false
     },
     "crypto_leverage": {
-      "score": 41,
+      "score": 40,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2258.4,
-      "dvol_index": 76.7,
+      "btc_oi_mil": 2263.9,
+      "dvol_index": 76.4,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -136,10 +136,10 @@
       "fallback": false
     },
     "odds_and_ends": {
-      "score": 7,
+      "score": 5,
       "wiki_z": 0.37,
       "wiki_articles_ok": 4,
-      "border_wait_m": 20,
+      "border_wait_m": 0,
       "border_state": "OBSERVED",
       "fallback": false,
       "wiki_fallback": false,
@@ -152,10 +152,10 @@
       "fallback": false
     },
     "crypto_247": {
-      "score": 41,
+      "score": 40,
       "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2258.4,
-      "dvol_index": 76.7,
+      "btc_oi_mil": 2263.9,
+      "dvol_index": 76.4,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -181,10 +181,10 @@
       "fallback": false
     },
     "cognitive_physical": {
-      "score": 7,
+      "score": 5,
       "wiki_z": 0.37,
       "wiki_articles_ok": 4,
-      "border_wait_m": 20,
+      "border_wait_m": 0,
       "border_state": "OBSERVED",
       "fallback": false,
       "wiki_fallback": false,

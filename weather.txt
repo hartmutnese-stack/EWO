@@ -1,7 +1,7 @@
 
 ======================================================================
  OPEN MARKET WEATHER OBSERVATORY // HYBRID MACRO & CRYPTO // v3.6.5
- 2026-12-04 04:00 UTC // COMPLETE // VALID UNTIL 2026-12-04T06:30:50Z
+ 2026-12-04 04:30 UTC // COMPLETE // VALID UNTIL 2026-12-04T07:00:39Z
 ======================================================================
 
  SCOPE: Experimental rule-based macro regime observer.
@@ -20,11 +20,11 @@
 
  --- 6 PILLARS ---
  [1] Market Volatility : Score 28/100 (VIX: 18.46 | MOVE: 92.72)
- [2] Crypto Leverage   : Score 41/100 (Funding: +11.0% APR | DVOL: 76.7%)
+ [2] Crypto Leverage   : Score 40/100 (Funding: +11.0% APR | DVOL: 76.4%)
  [3] Short Volume      : Score 0/100 (Short ratio: 43.9% (20261203))
  [4] Dollar Liquidity  : Score 22/100 (TGA: $944.7B | Swaps: $0.12B)
  [5] Credit Stress     : Score 27/100 (Filings: 13)
- [6] Odds and Ends     : Score 7/100 (Wiki Z: +0.37σ | Border: 20m)
+ [6] Odds and Ends     : Score 5/100 (Wiki Z: +0.37σ | Border: 0m)
 
  API: curl -sL https://open-market-weather.hartmut-nese.workers.dev/weather.json
  REPO: https://github.com/hartmutnese-stack/open-market-weather
