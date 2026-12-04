@@ -12,7 +12,7 @@ Changes in 0.5.0:
   - Caps cold-start escalations (>4h gap without state) at ELEVATED until a
     second run confirms HIGH ACTIVITY or CRITICAL.
 """
-
+import urllib.parse
 import csv
 import html as html_lib
 import json
