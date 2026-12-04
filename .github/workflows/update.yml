@@ -1,38 +1,39 @@
-name: Update Market Weather
+name: Update Earth Watch
 
 on:
   schedule:
-    - cron: '*/17 * * * *'
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  run-engine:
+  update:
     runs-on: ubuntu-latest
     steps:
-      - name: Code auschecken
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
-          fetch-depth: 0
+          python-version: "3.11"
 
-      - name: Python einrichten
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+      - name: Run Earth Watch Engine
+        env:
+          EWO_BASE_URL: https://earth-watch.your-subdomain.workers.dev
+          EWO_REPO_URL: https://github.com/${{ github.repository }}
+          EWO_OMW_URL: https://omw.hartmut-nese.workers.dev
+          EWO_CONTACT: ${{ secrets.EWO_CONTACT }}
+          EWO_ALERTS_TOKEN: ${{ secrets.EWO_ALERTS_TOKEN }}
+        run: python3 engine.py
 
-      - name: Skript ausführen
-        run: python engine.py
-
-      - name: Änderungen speichern und pushen
+      - name: Commit updated telemetry
         run: |
-          git config --global user.name "MarketWeatherBot"
-          git config --global user.email "bot@marktwetter.org"
-          # WICHTIG: history.csv hier mit aufnehmen:
-          git add index.html weather.json weather.txt badge.svg history.csv
-          if ! git diff --staged --quiet; then
-            git commit -m "Auto-Update: Market weather updated"
-            git pull --rebase origin main
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html earth.json earth.txt badge.svg history.csv
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update earth watch telemetry"
+            git pull --rebase origin main || true
             git push
           fi
