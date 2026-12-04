@@ -1,4 +1,2 @@
-timestamp,schema_ver,composite,airspace_load,isr_count,tanker_count,logistics_count,gnss_pct,gnss_ci_low,quake_count_m45,quake_max_mag,kp_index,ua_oblasts_active
-2026-12-04 12:15 UTC,0.4,1.41,0.5,0,0,0,5.7,1.6,9,5.4,2.33,
-2026-12-04 12:30 UTC,0.4,5.94,3.5,1,0,0,5.3,1.8,9,5.4,2.33,
-2026-12-04 13:01 UTC,0.4,4.24,1.5,0,0,1,7.8,3.6,10,5.4,2.33,
+timestamp,schema_ver,composite,active_sectors,airspace_score,airspace_load,isr_count,tanker_count,logistics_count,gnss_score,gnss_pct,gnss_ci_low,quake_count_m45,quake_max_mag,kp_index,ua_oblasts_active
+2026-12-04 13:30 UTC,0.5,15.18,airspace_east+ew_gnss,16,6.5,1,0,2,14,23.1,8.2,11,5.4,2.33,
