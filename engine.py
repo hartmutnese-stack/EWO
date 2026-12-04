@@ -1531,6 +1531,7 @@ def render_html(data, t_rows, c_rows):
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Earth Watch ({score}/100)</title>
+    <link rel="icon" type="image/svg+xml" href="{render_favicon_href(data['color'])}">
     <style>{css}</style>
 </head>
 <body>
