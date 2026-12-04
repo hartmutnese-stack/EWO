@@ -2,159 +2,47 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Market Weather (23/100)</title>
-    <meta name="description" content="A heuristic macro- and crypto-regime observer aggregating public operational feeds.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E☀️%3C/text%3E%3C/svg%3E">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earth Watch Observatory</title>
     <style>
         * { box-sizing: border-box; }
         body {
-            background: #090b0e;
-            color: #d1d5db;
+            background: #090b0e; color: #d1d5db;
             font-family: 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace;
-            padding: 1.5rem 1rem;
-            max-width: 920px;
-            margin: auto;
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
+            padding: 1.5rem 1rem; max-width: 920px; margin: auto; line-height: 1.5;
         }
         .header { border-bottom: 1px dashed #2d3748; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-        .header-links { margin-top: 0.8rem; font-size: 0.9rem; word-break: break-all; }
         .badge-sub { color: #718096; font-size: 0.8rem; }
-        .scope-notice { color: #a0aec0; font-size: 0.8rem; margin-top: 0.3rem; }
-        .status-box { border: 2px solid #00ff66; background: #111419; padding: 1.5rem 1rem; margin-bottom: 2rem; text-align: center; border-radius: 4px; }
-        .status-symbol { font-size: 3.8rem; line-height: 1; margin-bottom: 0.6rem; display: block; }
-        .status-title { font-size: 1.5rem; color: #00ff66; margin: 0 0 0.5rem 0; font-weight: bold; }
-        .status-desc { color: #9ca3af; font-size: 0.95rem; max-width: 650px; margin: auto; }
-        .quality { margin-top: 0.8rem; font-size: 0.85rem; font-weight: bold; }
-        .q-high { color: #00ff66; }
-        .q-medium { color: #ffcc00; }
-        .q-low { color: #ff6600; }
-        .posture-card { border: 1px solid #2d3748; background: #0d1117; padding: 1.25rem; margin-bottom: 2rem; border-radius: 4px; }
-        .posture-title { font-size: 0.9rem; font-weight: bold; color: #e2e8f0; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px dashed #2d3748; padding-bottom: 0.5rem; margin-bottom: 0.75rem; }
-        .posture-item { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #161b22; font-size: 0.9rem; }
-        .posture-item:last-child { border-bottom: none; }
-        .posture-label { font-weight: bold; color: #a0aec0; width: 140px; flex-shrink: 0; }
-        .posture-status { font-weight: bold; width: 150px; flex-shrink: 0; }
-        .posture-action { color: #cbd5e0; flex: 1; text-align: right; }
-        .table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1rem; border: 1px solid #1a202c; border-radius: 4px; }
-        .table { width: 100%; border-collapse: collapse; min-width: 640px; }
-        .table td, .table th { padding: 0.75rem 0.6rem; text-align: left; border-bottom: 1px solid #1a202c; }
-        .table th { color: #718096; font-size: 0.8rem; text-transform: uppercase; background: #0d1117; }
-        a { color: #63b3ed; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .footer { margin-top: 2.5rem; border-top: 1px dashed #2d3748; padding-top: 1rem; font-size: 0.75rem; color: #718096; line-height: 1.6; }
-        .score-pill { font-weight: bold; padding: 2px 8px; border-radius: 3px; background: #1a202c; white-space: nowrap; }
-        .tag-fallback { color: #f59e0b; font-size: 0.75rem; margin-left: 6px; font-weight: normal; }
-        code { background: #1a202c; padding: 2px 6px; border-radius: 3px; color: #e2e8f0; }
-        @media (max-width: 640px) {
-            body { padding: 1rem 0.75rem; }
-            .posture-item { flex-direction: column; align-items: flex-start; gap: 4px; padding: 0.6rem 0; }
-            .posture-label, .posture-status { width: 100%; }
-            .posture-action { text-align: left; font-size: 0.85rem; color: #a0aec0; }
+        .status-box {
+            border: 2px solid #63b3ed; background: #111419;
+            padding: 2rem 1rem; margin-bottom: 1.5rem; text-align: center; border-radius: 4px;
         }
-</style>
+        .status-title { font-size: 1.4rem; color: #63b3ed; margin: 0 0 0.5rem 0; font-weight: bold; }
+        .status-desc { color: #9ca3af; font-size: 0.95rem; max-width: 640px; margin: auto; }
+        .footer {
+            margin-top: 2rem; border-top: 1px dashed #2d3748;
+            padding-top: 1rem; font-size: 0.75rem; color: #718096;
+        }
+        a { color: #63b3ed; text-decoration: none; }
+        code { background: #1a202c; padding: 2px 6px; border-radius: 3px; color: #e2e8f0; }
+    </style>
 </head>
 <body>
     <div class="header">
-        <strong>OPEN MARKET WEATHER OBSERVATORY</strong><br>
-        <span class="badge-sub">TIMESTAMP: 2026-12-04 10:30 UTC // COMPLETE // v3.6.5</span><br>
-        <div class="scope-notice">SCOPE: Rule-based environmental regime observer. Not an investment signal or advisory tool.</div>
-        <div class="header-links">
-            <a href="weather.json">[Raw JSON API]</a> &nbsp;|&nbsp;
-            <a href="weather.txt">[Plaintext for cURL]</a> &nbsp;|&nbsp;
-            <a href="badge.svg">[Live SVG Badge]</a> &nbsp;|&nbsp;
-            <a href="https://github.com/hartmutnese-stack/open-market-weather" target="_blank" rel="noopener">[GitHub Repository]</a>
-        </div>
+        <strong>EARTH WATCH OBSERVATORY</strong><br>
+        <span class="badge-sub">STATUS: INITIALIZING // AWAITING FIRST TELEMETRY RUN</span>
     </div>
 
     <div class="status-box">
-        <span class="status-symbol">☀️</span>
-        <div class="status-title">CLEAR SKIES (SCORE: 23/100)</div>
-        <div class="status-desc">Systemic friction minimal. Normal market conditions across macro and crypto feeds.</div>
-        <div class="quality q-high">DATA QUALITY: HIGH (100/100)</div>
-    </div>
-
-    <div class="posture-card">
-        <div class="posture-title">Operational Posture // Rule-Based Reference Heuristics</div>
-        <div class="posture-item">
-            <span class="posture-label">GRID BOTS</span>
-            <span class="posture-status" style="color: #ffcc00">CAUTION</span>
-            <span class="posture-action">Reference: wider grid bands (+15-25%), smaller sizes or leverage.</span>
+        <div class="status-title">INITIALIZING OBSERVATORY</div>
+        <div class="status-desc">
+            Placeholder page active on <code>ewo.hartmut-nese.workers.dev</code>.
+            Trigger the <code>Update Earth Watch</code> GitHub Action or run <code>python3 engine.py</code> to populate live sector telemetry.
         </div>
-        <div class="posture-item">
-            <span class="posture-label">DIP BUYING</span>
-            <span class="posture-status" style="color: #00ff66">FAVORABLE</span>
-            <span class="posture-action">Orderly pullbacks. Liquidity supports absorption.</span>
-        </div>
-        <div class="posture-item">
-            <span class="posture-label">CRYPTO PERPS</span>
-            <span class="posture-status" style="color: #00ff66">NOMINAL</span>
-            <span class="posture-action">Neutral baseline funding (+11.0% APR).</span>
-        </div>
-        <div class="posture-item">
-            <span class="posture-label">SHORT VOLUME</span>
-            <span class="posture-status" style="color: #00ff66">NOMINAL</span>
-            <span class="posture-action">Normal short volume share on SPY (43.9%).</span>
-        </div>
-        <div class="posture-item">
-            <span class="posture-label">COLLATERAL</span>
-            <span class="posture-status" style="color: #00ff66">STABLE</span>
-            <span class="posture-action">No meaningful central bank swap operations.</span>
-        </div>
-    </div>
-
-    <h3>THE 6 PILLARS</h3>
-    <div class="table-container">
-        <table class="table">
-            <thead>
-                <tr><th>Pillar</th><th>Underlying Feed</th><th>Live Values</th><th>Friction Score</th></tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>1. Market Volatility</strong></td>
-                    <td>S&amp;P 500 VIX + Treasury MOVE Index</td>
-                    <td>VIX: 20.67 | MOVE: 92.72</td>
-                    <td><span class="score-pill">32/100</span></td>
-                </tr>
-                <tr>
-                    <td><strong>2. Crypto Leverage</strong></td>
-                    <td>Hyperliquid BTC funding + Deribit DVOL</td>
-                    <td>Funding: +11.0% APR | DVOL: 81.2%</td>
-                    <td><span class="score-pill">44/100</span></td>
-                </tr>
-                <tr>
-                    <td><strong>3. Short Volume</strong></td>
-                    <td>FINRA Reg SHO daily file (SPY)</td>
-                    <td>Short ratio: 43.9% (20261203)</td>
-                    <td><span class="score-pill">0/100</span></td>
-                </tr>
-                <tr>
-                    <td><strong>4. Dollar Liquidity</strong></td>
-                    <td>U.S. TGA cash + NY Fed swap lines</td>
-                    <td>TGA: $944.7B | Swaps: $0.0B</td>
-                    <td><span class="score-pill">21/100</span></td>
-                </tr>
-                <tr>
-                    <td><strong>5. Credit Stress</strong></td>
-                    <td>SEC 8-K filings mentioning Item 2.04 (14 days)</td>
-                    <td>Filings: 13</td>
-                    <td><span class="score-pill">27/100</span></td>
-                </tr>
-                <tr>
-                    <td><strong>6. Odds and Ends</strong></td>
-                    <td>Wikipedia crisis traffic (6%) + CBP Laredo truck waits (4%)</td>
-                    <td>Wiki Z: +0.37σ | Border: closed / no data</td>
-                    <td><span class="score-pill">5/100</span></td>
-                </tr>
-            </tbody>
-        </table>
     </div>
 
     <div class="footer">
-        Open market metrics. Built with Python stdlib on Cloudflare and GitHub Actions.<br>
-        STRICTLY INFORMATIONAL &amp; EXPERIMENTAL. No investment advice, trade signals, or commercial solicitation. All metrics are heuristic, derived, and subject to latency.<br>
-        CLI access: <code>curl -sL https://open-market-weather.hartmut-nese.workers.dev/weather.txt</code>
+        Open planetary telemetry built with Python stdlib, GitHub Actions and Cloudflare Workers.
     </div>
 </body>
 </html>
