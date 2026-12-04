@@ -1,56 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-OPEN MARKET WEATHER OBSERVATORY // HYBRID MACRO & CRYPTO
-Version: 3.6.5 (stdlib only)
-
-Changes in 3.6.5:
-  - Safety fix: the status can no longer step DOWN on fallback data. In 3.6.4 an
-    outage of the Yahoo or Hyperliquid feed fed neutral default values into the
-    thresholds, so two bad runs could release PAUSED. While the VIX or crypto feed
-    is on fallback, the market state can get worse but not better.
-  - The market state (what the scores say) and the data quality (whether every feed
-    delivered) are tracked separately. A data hiccup only shows ACTIVE as CAUTION; it
-    no longer counts as a market CAUTION that has to be left through the stricter
-    return band. After the feeds are healthy again, ACTIVE returns after the same
-    number of clean runs as for any other step down (OMW_RECOVERY_CONFIRMATIONS).
-  - transition has two new fields: market_status and clean_runs. status_changed now
-    refers to the published grid status. State written by older versions is read
-    without trouble.
-
-Changes in 3.6.4:
-  - Wikipedia: a missing day is no longer always read as zero views. Whether an
-    article has enough traffic is decided on the series with gaps counted as zero.
-    For an article above that line a genuine zero day is practically impossible, so
-    its gaps are treated as gaps: the z-score is computed from the days that are
-    there, and the article is skipped when too many are missing. One missing day no
-    longer collapses the z-score of a busy article.
-  - Return-band text names data quality as well when both hold the status back.
-  - Posture wording: the action texts describe reference settings instead of giving
-    orders, and "Standard grid parameters" is now "No change to your usual grid
-    settings". Status values and JSON structure are unchanged.
-
-Changes in 3.6.3:
-  - Wikipedia: the series is aligned by calendar day instead of by list position, and
-    articles with too little traffic for a meaningful z-score are skipped with a log line.
-  - Cold start: when no recent state exists, the assumed status (OMW_COLD_START_STATUS)
-    now also decides which threshold band applies, not only the confirmation count.
-  - Return-band text names every condition that holds the status back.
-  - data_quality: fallback_count counts only fallback feeds, stale feeds have their
-    own stale_count.
-
-Optional environment variables:
-  OMW_CONTACT                  Contact string for the User-Agent sent to SEC EDGAR and
-                               Wikimedia. Both ask for a real contact, ideally an e-mail.
-  OMW_BASE_URL                 Public URL of your deployment. Used to read the previous
-                               state when there is no recent local weather.json.
-  OMW_REPO_URL                 Direct link to the public GitHub repository.
-  OMW_VALID_FOR_HOURS          How long a result is valid (default 2.5).
-  OMW_STATE_MAX_AGE_HOURS      Previous state older than this is ignored (default 4).
-  OMW_RECOVERY_CONFIRMATIONS   Consecutive runs needed to step the grid status down
-                               (default 2, minimum 1).
-  OMW_COLD_START_STATUS        Grid status assumed when no recent state exists
-                               (ACTIVE, CAUTION or PAUSED; default CAUTION).
+EARTH WATCH OBSERVATORY // MODULAR PLANETARY & AIRSPACE TELEMETRY
+Version: 0.1.0 (stdlib only)
 """
 
 import csv
@@ -83,7 +35,7 @@ def log(level, source, message):
 
 
 def env_number(name, default, cast=float, minimum=None):
-    """Read a number from the environment. Bad values fall back to the default."""
+    """Read a numeric environment variable with fallback on invalid values."""
     raw = os.environ.get(name)
     if raw is None or not raw.strip():
         return default
@@ -98,95 +50,75 @@ def env_number(name, default, cast=float, minimum=None):
     return value
 
 
-VERSION = "3.6.5"
+VERSION = "0.1.0"
 SCHEMA_VERSION = 1
-BASE_URL = os.environ.get(
-    "OMW_BASE_URL", "https://open-market-weather.hartmut-nese.workers.dev"
-).rstrip("/")
-REPO_URL = os.environ.get(
-    "OMW_REPO_URL", "https://github.com/hartmutnese-stack/open-market-weather"
-)
-CONTACT = os.environ.get("OMW_CONTACT", "admin@marktwetter.org")
-VALID_FOR_HOURS = env_number("OMW_VALID_FOR_HOURS", 2.5, float, 0.1)
-STATE_MAX_AGE_HOURS = env_number("OMW_STATE_MAX_AGE_HOURS", 4.0, float, 0.1)
-RECOVERY_CONFIRMATIONS = env_number("OMW_RECOVERY_CONFIRMATIONS", 2, int, 1)
-MAX_JSON_BYTES = 5_000_000
+BASE_URL = os.environ.get("EWO_BASE_URL", "https://earth-watch.example.workers.dev").rstrip("/")
+REPO_URL = os.environ.get("EWO_REPO_URL", "https://github.com/your-org/earth-watch-observatory")
+OMW_URL = os.environ.get("EWO_OMW_URL", "https://omw.hartmut-nese.workers.dev")
+CONTACT = os.environ.get("EWO_CONTACT", "admin@example.org")
+ALERTS_TOKEN = os.environ.get("EWO_ALERTS_TOKEN", "").strip()
+VALID_FOR_HOURS = env_number("EWO_VALID_FOR_HOURS", 1.5, float, 0.1)
+MAX_JSON_BYTES = 10_000_000
 
-# Market feeds get a browser UA (some of them block unknown clients).
-# SEC EDGAR and Wikimedia ask for an identified client with a real contact.
+# Browser-like User-Agent prevents overly aggressive WAF blocks on community ADS-B APIs
 DEFAULT_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Accept": "application/json",
 }
-COMPLIANT_HEADERS = {"User-Agent": f"MarketWeatherObservatory/{VERSION} ({CONTACT})"}
-
-# Hyperliquid pays a fixed baseline of 0.01% per 8h, which is about 10.95% APR.
-# Only deviations from it are treated as stress.
-FUNDING_BASELINE_APR = 10.95
-# The NY Fed "latest" file can list small routine operations. Below this
-# amount (in billions USD) swap usage counts as noise, not as stress.
-SWAP_NOISE_B = 1.0
-
-# Grid bot thresholds. All comparisons are >= for "hot" and < for "calm".
-PAUSE_ENTER = 65.0   # composite or crypto score at/above this -> PAUSED
-PAUSE_STAY = 58.0    # once PAUSED, stay until both are below this
-CALM_ENTER = {"composite": 35.0, "vix": 20.0, "crypto": 40.0}
-CALM_RETURN = {"composite": 28.0, "vix": 18.5, "crypto": 35.0}
-
-GRID_SEVERITY = {"ACTIVE": 0, "CAUTION": 1, "PAUSED": 2}
-GRID_COLORS = {"ACTIVE": "#00ff66", "CAUTION": "#ffcc00", "PAUSED": "#ff0033"}
-_cold = os.environ.get("OMW_COLD_START_STATUS", "CAUTION").strip().upper()
-COLD_START_STATUS = _cold if _cold in GRID_SEVERITY else "CAUTION"
-
-# A feed whose newest data point is older than this (days) counts as STALE.
-MAX_AGE_DAYS = {"yahoo": 5, "finra": 4, "tga": 6}
-
-# Wikipedia. Below this average of daily views (missing days counted as zero) a
-# z-score is mostly noise. For articles above it, missing days are gaps: the 24-day
-# baseline needs at least WIKI_MIN_BASELINE_DAYS and the last 7 days at least
-# WIKI_MIN_RECENT_DAYS observed days.
-WIKI_MIN_BASELINE_AVG = 20.0
-WIKI_MIN_BASELINE_DAYS = 18
-WIKI_MIN_RECENT_DAYS = 5
+COMPLIANT_HEADERS = {
+    "User-Agent": f"EarthWatchObservatory/{VERSION} ({CONTACT})",
+    "Accept": "application/json",
+}
 
 HISTORY_FILE = "history.csv"
 HISTORY_HEADER = [
-    "timestamp", "composite", "vix", "move", "btc_funding", "dvol", "spy_svr",
-    "tga_bal", "tga_flow", "swaps_b", "sec_8k", "wiki_z", "cbp_wait",
+    "timestamp", "composite", "airspace_load", "isr_count", "tanker_count",
+    "logistics_count", "gnss_pct", "quake_count_m45", "quake_max_mag",
+    "kp_index", "ua_oblasts_active",
 ]
 
-WEIGHTS = {
-    "market_volatility": 0.20,
-    "crypto_leverage": 0.20,
-    "short_volume": 0.15,
-    "dollar_liquidity": 0.20,
-    "credit_stress": 0.15,
-    "odds_and_ends": 0.10,
-}
-
-# Old pillar names, still written to the JSON for existing consumers.
-LEGACY_KEYS = {
-    "market_implied": "market_volatility",
-    "crypto_247": "crypto_leverage",
-    "dark_pool_finra": "short_volume",
-    "liquidity_plumbing": "dollar_liquidity",
-    "credit_statutory": "credit_stress",
-    "cognitive_physical": "odds_and_ends",
-}
-
-FALLBACK_PARTS = {
-    "market_volatility": [("fallback", "yahoo")],
-    "crypto_leverage": [("hl_fallback", "hyperliquid"), ("dvol_fallback", "deribit")],
-    "short_volume": [("fallback", "finra")],
-    "dollar_liquidity": [("tga_fallback", "tga"), ("swaps_fallback", "ny_fed")],
-    "credit_stress": [("fallback", "sec")],
-    "odds_and_ends": [("wiki_fallback", "wikipedia"), ("cbp_fallback", "cbp")],
+# Dynamic weights: enabled sectors are normalized by their sum so optional feeds scale cleanly
+BASE_WEIGHTS = {
+    "airspace_east": 0.35,
+    "ew_gnss": 0.25,
+    "seismic": 0.20,
+    "space_weather": 0.20,
+    "ua_alerts": 0.20,
 }
 
 QUALITY_PENALTIES = {
-    "yahoo": 25, "hyperliquid": 25, "deribit": 25,
-    "tga": 15, "ny_fed": 15, "finra": 10, "sec": 10,
-    "wikipedia": 5, "cbp": 5,
+    "adsb_mil": 30,
+    "adsb_gnss": 25,
+    "usgs_seismic": 20,
+    "noaa_swpc": 15,
+    "alerts_ua": 15,
 }
+
+# Non-overlapping bounding boxes checked in order: (key, label, lat_min, lat_max, lon_min, lon_max)
+EAST_ZONES = [
+    ("black_sea", "Black Sea", 40.8, 46.6, 27.5, 41.5),
+    ("romania_flank", "Romania / Danube", 43.6, 48.5, 21.5, 29.8),
+    ("poland_flank", "Poland / East", 49.0, 54.0, 17.5, 24.5),
+    ("baltic_corridor", "Baltic / Kaliningrad", 54.0, 60.0, 15.0, 28.5),
+]
+
+# GNSS monitoring circles (max 250 nm radius for public ADS-B endpoints)
+GNSS_ZONES = [
+    ("black_sea_west", "Black Sea Coast", 43.8, 28.8, 250),
+    ("baltic_suwalki", "Baltic / Suwalki", 54.6, 21.0, 250),
+]
+MIN_GNSS_SAMPLES = 8
+GNSS_DEGRADED_NACP = 8
+
+# Aircraft classification heuristics for military-flagged ADS-B targets
+ISR_TYPES = {
+    "RQ4", "Q4", "RC35", "R135", "E3CF", "E3TF", "E3", "P8", "E8",
+    "U2", "CL60", "GLEX", "GLF5", "B350", "MQ9", "S100", "G550", "E737", "E7WW",
+}
+ISR_CALLSIGN_PREFIXES = ("FORTE", "HOMER", "JAKE", "REDEYE", "BRIO", "SENTRY", "OLIVE", "DUKE")
+TANKER_TYPES = {"K35R", "K35E", "KC35", "KC46", "KC10", "A332", "A333", "KC30", "MRTT", "A310"}
+TANKER_CALLSIGN_PREFIXES = ("LAGR", "HOBO", "NCHO", "QID", "PACK", "GOLD", "TEAL")
+LOGISTICS_TYPES = {"C17", "C5M", "C130", "C30J", "A400", "A124", "IL76", "C295", "CN35"}
 
 
 # ==============================================================================
@@ -197,17 +129,16 @@ def clamp(value, lo=0, hi=100):
 
 
 def to_float(x):
-    """float(x) or None. Accepts numbers and strings like '1,234.5'."""
     if x is None or isinstance(x, bool):
         return None
     try:
-        return float(str(x).replace(",", "").strip())
+        val = float(str(x).replace(",", "").strip())
+        return val if math.isfinite(val) else None
     except (ValueError, TypeError):
         return None
 
 
 def dig(obj, *path, default=None):
-    """Safe nested lookup: dig(data, 'a', 0, 'b')."""
     for key in path:
         try:
             obj = obj[key]
@@ -216,28 +147,12 @@ def dig(obj, *path, default=None):
     return obj
 
 
-def find_list(obj, key):
-    """First list stored under `key` anywhere inside obj, or None."""
-    if isinstance(obj, dict):
-        if isinstance(obj.get(key), list):
-            return obj[key]
-        children = obj.values()
-    elif isinstance(obj, list):
-        children = obj
-    else:
+def parse_ts(value):
+    if not value or not isinstance(value, str):
         return None
-    for child in children:
-        found = find_list(child, key)
-        if found is not None:
-            return found
-    return None
-
-
-def parse_date(value):
-    """'YYYY-MM-DD' -> date, or None."""
     try:
-        return datetime.strptime(str(value), "%Y-%m-%d").date()
-    except (TypeError, ValueError):
+        return datetime.strptime(value, "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
+    except ValueError:
         return None
 
 
@@ -250,12 +165,11 @@ class FetchResult:
     error_message: Optional[str] = None
 
 
-def fetch_json(url, source, timeout=10, headers=None, data=None, retries=1):
-    """GET (or POST with data) and parse JSON. Always returns a FetchResult."""
+def fetch_json(url, source, timeout=12, headers=None, retries=1):
     req_headers = headers or DEFAULT_HEADERS
     last = FetchResult(error_type="UNKNOWN")
     for attempt in range(retries + 1):
-        req = urllib.request.Request(url, data=data, headers=req_headers)
+        req = urllib.request.Request(url, headers=req_headers)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as response:
                 status = getattr(response, "status", 200)
@@ -265,18 +179,11 @@ def fetch_json(url, source, timeout=10, headers=None, data=None, retries=1):
                                        error_message="JSON response exceeds limit")
                 else:
                     try:
-                        return FetchResult(data=json.loads(raw.decode("utf-8")), ok=True,
-                                           status_code=status)
+                        return FetchResult(data=json.loads(raw.decode("utf-8")), ok=True, status_code=status)
                     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-                        last = FetchResult(status_code=status, error_type="INVALID_JSON",
-                                           error_message=str(exc))
+                        last = FetchResult(status_code=status, error_type="INVALID_JSON", error_message=str(exc))
         except urllib.error.HTTPError as exc:
-            if exc.code == 429:
-                err = "HTTP_429"
-            elif exc.code >= 500:
-                err = "HTTP_5XX"
-            else:
-                err = f"HTTP_{exc.code}"
+            err = "HTTP_429" if exc.code == 429 else ("HTTP_5XX" if exc.code >= 500 else f"HTTP_{exc.code}")
             last = FetchResult(status_code=exc.code, error_type=err, error_message=str(exc))
             if exc.code < 500 and exc.code != 429:
                 break
@@ -295,7 +202,6 @@ def fetch_json(url, source, timeout=10, headers=None, data=None, retries=1):
 
 
 def health(status="OK", error_type=None, detail=None):
-    """One feed_health entry. status: OK | FALLBACK | STALE | CLOSED."""
     item = {"status": status}
     if error_type:
         item["error_type"] = error_type
@@ -304,730 +210,439 @@ def health(status="OK", error_type=None, detail=None):
     return item
 
 
+def fetch_adsb(lol_url, fi_url, source):
+    """Query adsb.lol first and fall back to adsb.fi using the compatible readsb v2/v3 schema."""
+    for provider, url in (("adsb.lol", lol_url), ("adsb.fi", fi_url)):
+        res = fetch_json(url, f"{source}:{provider}", timeout=12)
+        if res.ok and isinstance(res.data, dict):
+            ac = res.data.get("ac")
+            if ac is None:
+                ac = res.data.get("aircraft")
+            if isinstance(ac, list):
+                return ac, provider, None
+        time.sleep(1.1)
+    return None, None, "UPSTREAM_UNAVAILABLE"
+
+
+def load_recent_history(days=7):
+    """Load numeric columns from the last N days of history.csv for baseline comparisons."""
+    cols = {"airspace_load": [], "gnss_pct": []}
+    if not os.path.exists(HISTORY_FILE):
+        return cols
+    cutoff = utc_now() - timedelta(days=days)
+    try:
+        with open(HISTORY_FILE, "r", encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                ts = parse_ts(row.get("timestamp"))
+                if ts is None or ts < cutoff:
+                    continue
+                for col in cols:
+                    val = to_float(row.get(col))
+                    if val is not None:
+                        cols[col].append(val)
+    except OSError as exc:
+        log("WARN", "HISTORY", f"could not read {HISTORY_FILE}: {exc}")
+    return cols
+
+
+def baseline_stats(current, series):
+    if len(series) < 12:
+        return None, None
+    avg = sum(series) / len(series)
+    ratio = round(current / avg, 2) if avg > 0 else None
+    return round(avg, 2), ratio
+
+
 # ==============================================================================
-# PILLAR 1: MARKET VOLATILITY (VIX & MOVE)
+# SECTOR 1: EASTERN FLANK & BLACK SEA AIRSPACE (ADS-B MILITARY / ISR)
 # ==============================================================================
-def yahoo_last_price(ticker):
-    """Returns (price, error_type, age_in_days). price is None on any problem."""
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?interval=1d&range=5d"
-    result = fetch_json(url, "YAHOO")
-    if not result.ok:
-        return None, result.error_type, None
-    meta = dig(result.data, "chart", "result", 0, "meta")
-    price = to_float(dig(meta, "regularMarketPrice"))
-    if price is None:
-        log("WARN", "YAHOO", f"{ticker}: response has no regularMarketPrice")
-        return None, "INVALID_RESPONSE", None
-    quote_ts = to_float(dig(meta, "regularMarketTime"))
-    age = (utc_now().timestamp() - quote_ts) / 86400.0 if quote_ts else None
-    return price, None, age
+def assign_east_zone(lat, lon):
+    for key, _, lat_min, lat_max, lon_min, lon_max in EAST_ZONES:
+        if lat_min <= lat <= lat_max and lon_min <= lon <= lon_max:
+            return key
+    return None
 
 
-def get_market_volatility(feed_health):
-    vix, vix_err, vix_age = yahoo_last_price("%5EVIX")
-    move, move_err, move_age = yahoo_last_price("%5EMOVE")
-    fallback = vix is None or move is None
-    if vix is None:
-        vix = 16.5
-    if move is None:
-        move = 95.0
+def classify_mil_aircraft(ac):
+    ac_type = str(ac.get("t") or "").strip().upper()
+    callsign = str(ac.get("flight") or "").strip().upper()
+    if ac_type in ISR_TYPES or callsign.startswith(ISR_CALLSIGN_PREFIXES):
+        return "isr"
+    if ac_type in TANKER_TYPES or callsign.startswith(TANKER_CALLSIGN_PREFIXES):
+        return "tanker"
+    if ac_type in LOGISTICS_TYPES:
+        return "logistics"
+    return "other"
 
-    ages = [a for a in (vix_age, move_age) if a is not None]
-    oldest = max(ages) if ages else None
-    if fallback:
-        feed_health["yahoo"] = health("FALLBACK", vix_err or move_err)
-    elif oldest is not None and oldest > MAX_AGE_DAYS["yahoo"]:
-        feed_health["yahoo"] = health("STALE", None, f"oldest quote is {oldest:.1f} days old")
-    else:
-        feed_health["yahoo"] = health("OK")
 
-    vix_score = clamp(int((vix - 12) * (100 / 23)))      # 12..35
-    move_score = clamp(int((move - 70) * (100 / 80)))    # 70..150
+def get_airspace_east(feed_health, history):
+    ac_list, provider, err = fetch_adsb(
+        "https://api.adsb.lol/v2/mil",
+        "https://opendata.adsb.fi/api/v2/mil",
+        "ADSB_MIL",
+    )
+    if ac_list is None:
+        feed_health["adsb_mil"] = health("FALLBACK", err)
+        return {
+            "score": 20,
+            "provider": "fallback",
+            "total_airborne": 0,
+            "load": 0.0,
+            "baseline_7d": None,
+            "ratio_vs_7d": None,
+            "roles": {"isr": 0, "tanker": 0, "logistics": 0, "other": 0},
+            "zones": {k: {"label": lbl, "count": 0, "isr": 0} for k, lbl, *_ in EAST_ZONES},
+            "notable": [],
+            "fallback": True,
+        }
+
+    roles = {"isr": 0, "tanker": 0, "logistics": 0, "other": 0}
+    zones = {k: {"label": lbl, "count": 0, "isr": 0} for k, lbl, *_ in EAST_ZONES}
+    notable = []
+    seen_hex = set()
+
+    for ac in ac_list:
+        if not isinstance(ac, dict):
+            continue
+        hex_id = str(ac.get("hex") or "").strip().lower()
+        if not hex_id or hex_id in seen_hex:
+            continue
+        if ac.get("alt_baro") == "ground":
+            continue
+        seen_pos = to_float(ac.get("seen_pos"))
+        if seen_pos is not None and seen_pos > 180:
+            continue
+        lat, lon = to_float(ac.get("lat")), to_float(ac.get("lon"))
+        if lat is None or lon is None:
+            continue
+        zone_key = assign_east_zone(lat, lon)
+        if zone_key is None:
+            continue
+
+        seen_hex.add(hex_id)
+        role = classify_mil_aircraft(ac)
+        roles[role] += 1
+        zones[zone_key]["count"] += 1
+        if role == "isr":
+            zones[zone_key]["isr"] += 1
+        if role in ("isr", "tanker") and len(notable) < 8:
+            callsign = str(ac.get("flight") or "").strip() or hex_id.upper()
+            ac_type = str(ac.get("t") or "").strip() or "MIL"
+            notable.append(f"{callsign} ({ac_type})")
+
+    load = round(roles["isr"] * 3.0 + roles["tanker"] * 2.0 + roles["logistics"] * 1.0 + roles["other"] * 0.5, 1)
+    score = clamp(int(load * 5))
+    avg_7d, ratio_7d = baseline_stats(load, history.get("airspace_load", []))
+    detail = f"source: {provider}"
+    if provider != "adsb.lol":
+        detail += " (failover)"
+    feed_health["adsb_mil"] = health("OK", None, detail)
+
     return {
-        "score": int(vix_score * 0.5 + move_score * 0.5),
-        "vix": round(vix, 2),
-        "move_index": round(move, 2),
+        "score": score,
+        "provider": provider,
+        "total_airborne": len(seen_hex),
+        "load": load,
+        "baseline_7d": avg_7d,
+        "ratio_vs_7d": ratio_7d,
+        "roles": roles,
+        "zones": zones,
+        "notable": notable,
+        "fallback": False,
+    }
+
+
+# ==============================================================================
+# SECTOR 2: GNSS / ELECTRONIC WARFARE INTERFERENCE PROXY
+# ==============================================================================
+def get_ew_gnss(feed_health, history):
+    zone_results = {}
+    valid_pcts = []
+    providers = set()
+    any_fail = False
+
+    for key, label, lat, lon, dist in GNSS_ZONES:
+        # Respect public ADS-B rate limits (~1 req/sec) between regional lookups
+        time.sleep(1.1)
+        ac_list, provider, err = fetch_adsb(
+            f"https://api.adsb.lol/v2/point/{lat}/{lon}/{dist}",
+            f"https://opendata.adsb.fi/api/v3/lat/{lat}/lon/{lon}/dist/{dist}",
+            f"ADSB_GNSS_{key.upper()}",
+        )
+        if ac_list is None:
+            any_fail = True
+            zone_results[key] = {"label": label, "samples": 0, "degraded": 0, "pct": None, "status": "FALLBACK"}
+            continue
+
+        providers.add(provider)
+        samples = 0
+        degraded = 0
+        for ac in ac_list:
+            if not isinstance(ac, dict):
+                continue
+            # Restrict to civilian ADS-B targets to avoid false positives from mil/MLAT transponders
+            if ac.get("type") != "adsb_icao":
+                continue
+            db_flags = ac.get("dbFlags") or 0
+            if isinstance(db_flags, int) and (db_flags & 1) != 0:
+                continue
+            if ac.get("alt_baro") == "ground":
+                continue
+            seen_pos = to_float(ac.get("seen_pos"))
+            if seen_pos is not None and seen_pos > 120:
+                continue
+            nac_p = ac.get("nac_p")
+            if isinstance(nac_p, bool) or not isinstance(nac_p, (int, float)):
+                continue
+            samples += 1
+            if nac_p < GNSS_DEGRADED_NACP:
+                degraded += 1
+
+        if samples >= MIN_GNSS_SAMPLES:
+            pct = round((degraded / samples) * 100.0, 1)
+            valid_pcts.append(pct)
+            status = "OBSERVED"
+        else:
+            pct = None
+            status = "LOW_TRAFFIC"
+        zone_results[key] = {"label": label, "samples": samples, "degraded": degraded, "pct": pct, "status": status}
+
+    all_failed = any_fail and not providers
+    if all_failed:
+        feed_health["adsb_gnss"] = health("FALLBACK", "UPSTREAM_UNAVAILABLE")
+        return {
+            "score": 15,
+            "max_degraded_pct": None,
+            "baseline_7d": None,
+            "zones": zone_results,
+            "fallback": True,
+        }
+
+    max_pct = max(valid_pcts) if valid_pcts else None
+    score = clamp(int(max_pct * 1.8)) if max_pct is not None else 0
+    avg_7d, _ = baseline_stats(max_pct, history.get("gnss_pct", [])) if max_pct is not None else (None, None)
+
+    if any_fail:
+        feed_health["adsb_gnss"] = health("FALLBACK", "PARTIAL_OUTAGE", "one GNSS zone unavailable")
+    elif max_pct is None:
+        feed_health["adsb_gnss"] = health("OK", None, f"fewer than {MIN_GNSS_SAMPLES} civilian targets/zone")
+    else:
+        feed_health["adsb_gnss"] = health("OK", None, f"source: {', '.join(sorted(providers))}")
+
+    return {
+        "score": score,
+        "max_degraded_pct": max_pct,
+        "baseline_7d": avg_7d,
+        "zones": zone_results,
+        "fallback": any_fail,
+    }
+
+
+# ==============================================================================
+# SECTOR 3: GLOBAL SEISMIC ACTIVITY (USGS M4.5+ 24H)
+# ==============================================================================
+def get_seismic(feed_health):
+    url = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson"
+    res = fetch_json(url, "USGS_SEISMIC", timeout=10)
+    features = dig(res.data, "features") if res.ok else None
+    if not isinstance(features, list):
+        feed_health["usgs_seismic"] = health("FALLBACK", res.error_type or "INVALID_RESPONSE")
+        return {
+            "score": 15,
+            "count_m45": 12,
+            "count_m60": 0,
+            "tsunami_flags": 0,
+            "max_mag": 5.0,
+            "top_event": "Fallback baseline",
+            "fallback": True,
+        }
+
+    count_m45 = len(features)
+    count_m60 = 0
+    tsunami_flags = 0
+    max_mag = 0.0
+    top_event = "None"
+
+    for feat in features:
+        props = feat.get("properties") if isinstance(feat, dict) else None
+        if not isinstance(props, dict):
+            continue
+        mag = to_float(props.get("mag"))
+        if mag is None:
+            continue
+        if mag >= 6.0:
+            count_m60 += 1
+        if props.get("tsunami") == 1:
+            tsunami_flags += 1
+        if mag > max_mag:
+            max_mag = mag
+            top_event = str(props.get("place") or "Unknown location")
+
+    # Scale combines peak magnitude, major quakes, tsunami flags, and 24h event count
+    mag_term = max(0.0, max_mag - 4.5) * 20.0
+    score = clamp(int(mag_term + count_m60 * 15 + tsunami_flags * 25 + min(count_m45, 30) * 0.8))
+    feed_health["usgs_seismic"] = health("OK")
+    return {
+        "score": score,
+        "count_m45": count_m45,
+        "count_m60": count_m60,
+        "tsunami_flags": tsunami_flags,
+        "max_mag": round(max_mag, 1),
+        "top_event": top_event,
+        "fallback": False,
+    }
+
+
+# ==============================================================================
+# SECTOR 4: SPACE WEATHER (NOAA SWPC KP & R/S/G SCALES)
+# ==============================================================================
+def get_space_weather(feed_health):
+    kp_res = fetch_json("https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json", "NOAA_KP", timeout=10)
+    sc_res = fetch_json("https://services.swpc.noaa.gov/products/noaa-scales.json", "NOAA_SCALES", timeout=10)
+
+    kp = None
+    if kp_res.ok and isinstance(kp_res.data, list) and kp_res.data:
+        last = kp_res.data[-1]
+        # Support both the newer array-of-dicts format and legacy array-of-lists format
+        if isinstance(last, dict):
+            kp = to_float(last.get("Kp"))
+        elif isinstance(last, list) and len(last) >= 2:
+            kp = to_float(last[1])
+
+    r_scale = s_scale = g_scale = None
+    if sc_res.ok and isinstance(sc_res.data, dict):
+        cur = sc_res.data.get("0")
+        if isinstance(cur, dict):
+            r_scale = int(to_float(dig(cur, "R", "Scale")) or 0)
+            s_scale = int(to_float(dig(cur, "S", "Scale")) or 0)
+            g_scale = int(to_float(dig(cur, "G", "Scale")) or 0)
+
+    fallback = kp is None or r_scale is None
+    if fallback:
+        feed_health["noaa_swpc"] = health("FALLBACK", kp_res.error_type or sc_res.error_type or "INVALID_RESPONSE")
+        kp = kp if kp is not None else 2.0
+        r_scale = r_scale if r_scale is not None else 0
+        s_scale = s_scale if s_scale is not None else 0
+        g_scale = g_scale if g_scale is not None else 0
+    else:
+        feed_health["noaa_swpc"] = health("OK")
+
+    score = clamp(int(max(0.0, kp - 1.5) * 12 + max(r_scale, s_scale, g_scale) * 15))
+    return {
+        "score": score,
+        "kp_index": round(kp, 2),
+        "r_scale": r_scale,
+        "s_scale": s_scale,
+        "g_scale": g_scale,
         "fallback": fallback,
     }
 
 
 # ==============================================================================
-# PILLAR 2: CRYPTO LEVERAGE (HYPERLIQUID FUNDING & DERIBIT DVOL)
+# SECTOR 5 (OPTIONAL): UKRAINE AIR RAID ALERTS (ALERTS.IN.UA)
 # ==============================================================================
-def funding_stress(apr):
-    """Stress from the deviation to the baseline. Continuous (no cliffs)."""
-    dev = apr - FUNDING_BASELINE_APR
-    limit, steep = (14.0, 3.0) if dev >= 0 else (18.0, 3.5)
-    d = abs(dev)
-    return clamp(int(8 + min(d, limit) * 1.2 + max(0.0, d - limit) * steep))
-
-
-def get_crypto_leverage(feed_health):
-    funding_apr, oi_mil, dvol = FUNDING_BASELINE_APR, 0.0, 52.0
-    hl_fallback = dvol_fallback = True
-
-    payload = json.dumps({"type": "metaAndAssetCtxs"}).encode("utf-8")
-    hr = fetch_json(
-        "https://api.hyperliquid.xyz/info", "HYPERLIQUID", timeout=6,
-        headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"},
-        data=payload,
-    )
-    hl_error = hr.error_type
-    if hr.ok:
-        try:
-            universe, ctxs = hr.data[0]["universe"], hr.data[1]
-            idx = next(i for i, c in enumerate(universe) if c.get("name") == "BTC")
-            ctx = ctxs[idx]
-            funding_apr = round(float(ctx["funding"]) * 24 * 365 * 100, 1)
-            oi_mil = round(float(ctx["openInterest"]) * float(ctx["oraclePx"]) / 1_000_000, 1)
-            hl_fallback, hl_error = False, None
-        except (TypeError, KeyError, IndexError, StopIteration, ValueError, AttributeError):
-            hl_error = "INVALID_RESPONSE"
-            log("WARN", "HYPERLIQUID", "response not usable, using fallback funding")
-    feed_health["hyperliquid"] = health("FALLBACK" if hl_fallback else "OK", hl_error)
-
-    dr = fetch_json(
-        "https://www.deribit.com/api/v2/public/get_index_price?index_name=btcdvol_usdc",
-        "DERIBIT", timeout=6,
-    )
-    value = to_float(dig(dr.data, "result", "index_price")) if dr.ok else None
-    dvol_error = dr.error_type
-    if value is not None:
-        dvol, dvol_fallback, dvol_error = round(value, 1), False, None
-    elif dr.ok:
-        dvol_error = "INVALID_RESPONSE"
-        log("WARN", "DERIBIT", "response has no index_price, using fallback DVOL")
-    feed_health["deribit"] = health("FALLBACK" if dvol_fallback else "OK", dvol_error)
-
-    vola_stress = clamp(int((dvol - 42.0) * (100 / 38)))   # 42..80
-    return {
-        "score": int(funding_stress(funding_apr) * 0.6 + vola_stress * 0.4),
-        "btc_funding_apr": funding_apr,
-        "btc_oi_mil": oi_mil,
-        "dvol_index": dvol,
-        "fallback": hl_fallback or dvol_fallback,
-        "hl_fallback": hl_fallback,
-        "dvol_fallback": dvol_fallback,
-    }
-
-
-# ==============================================================================
-# PILLAR 3: SHORT VOLUME (FINRA REG SHO, SPY)
-# ==============================================================================
-def short_volume_score(ratio):
-    """Roughly 50% -> 18, 55% -> 43, 60% -> 68, 65% -> 93. Below ~46% -> 0."""
-    return clamp(int((ratio - 46.4) * 5))
-
-
-def finra_spy_ratio(date_str):
-    url = f"https://cdn.finra.org/equity/regsho/daily/CNMSshvol{date_str}.txt"
-    try:
-        req = urllib.request.Request(url, headers=DEFAULT_HEADERS)
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            for raw_line in resp:
-                line = raw_line.decode("utf-8", errors="ignore")
-                if "|SPY|" not in line:
-                    continue
-                parts = line.strip().split("|")
-                if len(parts) >= 5 and parts[1] == "SPY":
-                    try:
-                        short_vol, total_vol = float(parts[2]), float(parts[4])
-                    except ValueError:
-                        continue
-                    if total_vol > 0:
-                        return round(short_vol / total_vol * 100, 1), "OK"
-        return None, "MISSING"
-    except urllib.error.HTTPError as exc:
-        return None, ("MISSING" if exc.code in (403, 404) else "ERROR")
-    except Exception:
-        return None, "ERROR"
-
-
-def get_short_volume(feed_health):
-    today = utc_now()
-    consecutive_errors = 0
-    for i in range(7):
-        day = today - timedelta(days=i)
-        date_str = day.strftime("%Y%m%d")
-        ratio, state = finra_spy_ratio(date_str)
-        if state == "ERROR":
-            consecutive_errors += 1
-            if consecutive_errors >= 2:
-                break
-            continue
-        consecutive_errors = 0
-        if ratio is not None:
-            age = i
-            if age > MAX_AGE_DAYS["finra"]:
-                feed_health["finra"] = health("STALE", None, f"newest file is {age} days old")
-            else:
-                feed_health["finra"] = health("OK")
-            return {
-                "score": short_volume_score(ratio),
-                "spy_short_volume_ratio": ratio,
-                "report_date": date_str,
-                "fallback": False,
-            }
-    error = "NETWORK_ERROR" if consecutive_errors >= 2 else "NO_RECENT_FILE"
-    log("WARN", "FINRA", f"{error}: no usable Reg SHO file, using fallback ratio")
-    feed_health["finra"] = health("FALLBACK", error)
-    return {
-        "score": short_volume_score(49.0),
-        "spy_short_volume_ratio": 49.0,
-        "report_date": "Fallback",
-        "fallback": True,
-    }
-
-
-# ==============================================================================
-# PILLAR 4: DOLLAR LIQUIDITY (TREASURY GENERAL ACCOUNT & NY FED SWAP LINES)
-# ==============================================================================
-def get_dollar_liquidity(feed_health):
-    tga_url = (
-        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/"
-        "operating_cash_balance?filter=account_type:eq:Treasury%20General%20Account%20(TGA)"
-        "%20Closing%20Balance&sort=-record_date&page%5Bsize%5D=10"
-    )
-    tr = fetch_json(tga_url, "TGA")
-    rows = dig(tr.data, "data", default=[]) if tr.ok else []
-    if not isinstance(rows, list):
-        rows = []
-    values = []
-    latest_date = None
-    for row in rows:
-        if not isinstance(row, dict):
-            continue
-        val = to_float(row.get("open_today_bal"))
-        if val is None:
-            val = to_float(row.get("close_today_bal"))
-        if val is None:
-            continue
-        if not values:
-            latest_date = parse_date(row.get("record_date"))
-        values.append(val)
-
-    tga_bal, tga_change, tga_score, tga_fallback = 850.0, 0.0, 15, True
-    if len(values) >= 2:
-        latest, prev = values[0], values[min(4, len(values) - 1)]
-        tga_bal = latest / 1000.0                    # millions -> billions
-        tga_change = (latest - prev) / 1000.0
-        tga_score = clamp(int(abs(tga_change) * 1.5))
-        tga_fallback = False
-
-    if tga_fallback:
-        feed_health["tga"] = health("FALLBACK", tr.error_type or "INVALID_RESPONSE")
-    else:
-        age = (utc_now().date() - latest_date).days if latest_date else None
-        if age is not None and age > MAX_AGE_DAYS["tga"]:
-            feed_health["tga"] = health("STALE", None, f"latest record is {age} days old")
-        else:
-            feed_health["tga"] = health("OK")
-
-    sr = fetch_json("https://markets.newyorkfed.org/api/fxs/all/latest.json", "NY_FED")
-    operations = find_list(sr.data, "operations") if sr.ok else None
-    swap_b, swaps_fallback = 0.0, True
-    if operations is not None:
-        swaps_fallback = False
-        for op in operations:
-            amount = to_float(op.get("amount")) if isinstance(op, dict) else None
-            if amount is not None:
-                swap_b += amount / 1_000_000_000.0   # assumes USD
-    feed_health["ny_fed"] = health(
-        "FALLBACK" if swaps_fallback else "OK",
-        (sr.error_type or "INVALID_RESPONSE") if swaps_fallback else None,
-    )
-
-    swap_score = clamp(int(swap_b * 10))
-    return {
-        "score": int(tga_score * 0.7 + swap_score * 0.3),
-        "tga_billions": round(tga_bal, 1),
-        "tga_5d_flow": round(tga_change, 1),
-        "swaps_billions": round(swap_b, 2),
-        "fallback": tga_fallback or swaps_fallback,
-        "tga_fallback": tga_fallback,
-        "swaps_fallback": swaps_fallback,
-    }
-
-
-# ==============================================================================
-# PILLAR 5: CREDIT STRESS (SEC 8-K, ITEM 2.04, LAST 14 DAYS)
-# ==============================================================================
-def credit_score_from_count(count):
-    """Roughly 10 filings -> 14, 12 -> 23, 15 -> 36, 25 -> 80. Floor of 5."""
-    return clamp(int((count - 6.8) * 4.4), 5, 100)
-
-
-def get_credit_stress(feed_health):
-    today = utc_now()
-    start = (today - timedelta(days=14)).strftime("%Y-%m-%d")
-    end = today.strftime("%Y-%m-%d")
-    url = (
-        "https://efts.sec.gov/LATEST/search-index?q=%22Item+2.04%22&forms=8-K"
-        f"&dateRange=custom&startdt={start}&enddt={end}"
-    )
-    result = fetch_json(url, "SEC", timeout=8, headers=COMPLIANT_HEADERS)
-    total = dig(result.data, "hits", "total") if result.ok else None
-    if isinstance(total, dict):
-        total = total.get("value")
-    valid = isinstance(total, int) and not isinstance(total, bool)
-    count = total if valid else 11
-    feed_health["sec"] = health(
-        "OK" if valid else "FALLBACK",
-        None if valid else (result.error_type or "INVALID_RESPONSE"),
-    )
-    return {
-        "score": credit_score_from_count(count),
-        "sec_8k_filings": count,
-        "fallback": not valid,
-    }
-
-
-# ==============================================================================
-# PILLAR 6: ODDS AND ENDS (WIKIPEDIA CRISIS TRAFFIC 6% & CBP LAREDO TRUCKS 4%)
-# ==============================================================================
-WIKI_ARTICLES = [
-    "Bank_run", "Credit_default_swap", "Circuit_breaker_(stock_market)",
-    "Force_majeure", "Bail-in", "Insolvency",
-]
-
-
-def wikipedia_zscore(article, start, end):
-    """Mean of the last 7 days against the 3+ weeks before. `start` and `end` are
-    dates. The series is built per calendar day. The API leaves out days it has no
-    data for, and how such a day is read depends on the traffic:
-
-    - The average over the window with missing days counted as zero decides whether
-      the article has enough traffic at all (WIKI_MIN_BASELINE_AVG). A quiet article
-      has many genuine zero days and is skipped.
-    - For an article above that line a genuine zero day is practically impossible,
-      so a missing day is a gap in the data. The statistics use the days that are
-      there, and the article is skipped when too many are missing."""
-    url = (
-        "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/"
-        f"all-access/user/{article}/daily/{start.strftime('%Y%m%d')}/{end.strftime('%Y%m%d')}"
-    )
-    result = fetch_json(url, "WIKIPEDIA", timeout=5, headers=COMPLIANT_HEADERS)
-    if not result.ok:
-        log("WARN", "WIKIPEDIA", f"{article}: fetch failed ({result.error_type})")
-        return None
-    items = dig(result.data, "items")
-    if not isinstance(items, list) or not items:
-        log("WARN", "WIKIPEDIA", f"{article}: response has no observations")
+def get_ua_alerts(feed_health):
+    if not ALERTS_TOKEN:
+        feed_health["alerts_ua"] = health("DISABLED", None, "EWO_ALERTS_TOKEN not set")
         return None
 
-    by_day = {}
-    for item in items:
+    headers = {**COMPLIANT_HEADERS, "Authorization": f"Bearer {ALERTS_TOKEN}"}
+    res = fetch_json("https://api.alerts.in.ua/v1/alerts/active.json", "ALERTS_UA", timeout=10, headers=headers)
+    if not res.ok:
+        feed_health["alerts_ua"] = health("FALLBACK", res.error_type)
+        return {
+            "score": 25,
+            "active_oblasts": None,
+            "air_raids": None,
+            "fallback": True,
+        }
+
+    alerts = res.data if isinstance(res.data, list) else dig(res.data, "alerts")
+    if not isinstance(alerts, list):
+        feed_health["alerts_ua"] = health("FALLBACK", "INVALID_RESPONSE")
+        return {
+            "score": 25,
+            "active_oblasts": None,
+            "air_raids": None,
+            "fallback": True,
+        }
+
+    oblasts = set()
+    air_raids = 0
+    for item in alerts:
         if not isinstance(item, dict):
             continue
-        stamp = str(item.get("timestamp", ""))[:8]
-        views = to_float(item.get("views"))
-        if len(stamp) == 8 and views is not None:
-            by_day[stamp] = views
-    n_days = (end - start).days + 1
-    if n_days < 21:
-        log("WARN", "WIKIPEDIA", f"{article}: window has only {n_days} days (needs 21)")
-        return None
-    series = [by_day.get((start + timedelta(days=i)).strftime("%Y%m%d"))
-              for i in range(n_days)]                     # None = no entry for that day
-    days_with_data = sum(1 for v in series if v is not None)
+        oblast_id = item.get("location_oblast_uid") or item.get("location_oblast")
+        if oblast_id:
+            oblasts.add(str(oblast_id))
+        if item.get("alert_type") == "air_raid":
+            air_raids += 1
 
-    baseline_all, recent_all = series[:-7], series[-7:]
-    zero_filled_avg = sum(v or 0.0 for v in baseline_all) / len(baseline_all)
-    if zero_filled_avg < WIKI_MIN_BASELINE_AVG:
-        log("WARN", "WIKIPEDIA",
-            f"{article}: low traffic ({zero_filled_avg:.1f} views/day with gaps as zero, "
-            f"{days_with_data}/{n_days} days with data), skipped")
-        return None
-
-    baseline = [v for v in baseline_all if v is not None]
-    recent = [v for v in recent_all if v is not None]
-    if len(baseline) < WIKI_MIN_BASELINE_DAYS or len(recent) < WIKI_MIN_RECENT_DAYS:
-        log("WARN", "WIKIPEDIA",
-            f"{article}: too many gaps (baseline {len(baseline)}/{len(baseline_all)} days, "
-            f"recent {len(recent)}/7 days), skipped")
-        return None
-
-    avg_base = sum(baseline) / len(baseline)
-    std_base = math.sqrt(sum((x - avg_base) ** 2 for x in baseline) / len(baseline)) or 1
-    return max(0.0, (sum(recent) / len(recent) - avg_base) / std_base)
-
-
-def laredo_truck_wait():
-    result = fetch_json("https://bwt.cbp.gov/api/bwtpublicmod", "CBP", timeout=8)
-    data = result.data if result.ok else None
-    if not isinstance(data, list):
-        return None, False, (result.error_type or "INVALID_RESPONSE")
-    found_laredo = False
-    delays = []
-    for port in data:
-        if not isinstance(port, dict):
-            continue
-        name = f"{port.get('port_name', '')} {port.get('crossing_name', '')}"
-        if "Laredo" not in name:
-            continue
-        found_laredo = True
-        comm = port.get("commercial_vehicle_lanes") or port.get("commercial_lanes") or {}
-        if not isinstance(comm, dict):
-            continue
-        for lane_key in ("standard_lanes", "FAST_lanes", "lanes"):
-            lane = comm.get(lane_key)
-            if isinstance(lane, dict):
-                delay = lane.get("delay_minutes")
-                if delay is not None and str(delay).strip().isdigit():
-                    delays.append(int(delay))
-    error = None if found_laredo else "NO_LAREDO_ENTRY"
-    return (max(delays) if delays else None), found_laredo, error
-
-
-def get_odds_and_ends(feed_health):
-    today = utc_now()
-    end = (today - timedelta(days=2)).date()      # latency buffer
-    start = (today - timedelta(days=32)).date()
-
-    zscores = []
-    for article in WIKI_ARTICLES:
-        z = wikipedia_zscore(article, start, end)
-        if z is not None:
-            zscores.append(z)
-    wiki_fallback = not zscores
-    avg_z = sum(zscores) / len(zscores) if zscores else 0.0
-    if wiki_fallback:
-        feed_health["wikipedia"] = health("FALLBACK", "INSUFFICIENT_DATA")
-    else:
-        detail = None
-        if len(zscores) < len(WIKI_ARTICLES):
-            detail = f"{len(zscores)}/{len(WIKI_ARTICLES)} articles usable"
-        feed_health["wikipedia"] = health("OK", None, detail)
-    wiki_score = clamp(int(avg_z * 25))
-
-    wait, cbp_ok, cbp_error = laredo_truck_wait()
-    cbp_fallback = not cbp_ok
-    phys_score = clamp(int((wait - 15) * (100 / 105))) if wait is not None else 0
-    if cbp_fallback:
-        feed_health["cbp"] = health("FALLBACK", cbp_error)
-        border_state = "UNKNOWN"
-    elif wait is None:
-        feed_health["cbp"] = health("CLOSED", None, "Laredo feed reachable; no delay value")
-        border_state = "CLOSED"
-    else:
-        feed_health["cbp"] = health("OK")
-        border_state = "OBSERVED"
-
+    active_oblasts = len(oblasts)
+    score = clamp(int(active_oblasts * 4.5))
+    feed_health["alerts_ua"] = health("OK")
     return {
-        "score": int(wiki_score * 0.6 + phys_score * 0.4),
-        "wiki_z": round(avg_z, 2),
-        "wiki_articles_ok": len(zscores),
-        "border_wait_m": wait,
-        "border_state": border_state,
-        "fallback": wiki_fallback or cbp_fallback,
-        "wiki_fallback": wiki_fallback,
-        "cbp_fallback": cbp_fallback,
+        "score": score,
+        "active_oblasts": active_oblasts,
+        "air_raids": air_raids,
+        "fallback": False,
     }
 
 
 # ==============================================================================
-# PREVIOUS STATE (for hysteresis)
-# ==============================================================================
-def parse_ts(value):
-    """Accepts '2026-01-01T12:00:00Z' and '2026-01-01 12:00 UTC'."""
-    if not value or not isinstance(value, str):
-        return None
-    try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
-    except ValueError:
-        pass
-    try:
-        return datetime.strptime(value, "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
-    except ValueError:
-        return None
-
-
-def read_local_state():
-    try:
-        with open("weather.json", "r", encoding="utf-8") as f:
-            return json.load(f)
-    except (OSError, ValueError):
-        return None
-
-
-def previous_state():
-    """The last run's weather.json (local file first, then the live site)."""
-    loaders = (
-        read_local_state,
-        lambda: fetch_json(f"{BASE_URL}/weather.json", "PREVIOUS_STATE", timeout=6, retries=0).data,
-    )
-    for load in loaders:
-        try:
-            prev = load()
-        except Exception:
-            prev = None
-        ts = parse_ts(dig(prev, "generated_at") or dig(prev, "timestamp"))
-        if ts and utc_now() - ts <= timedelta(hours=STATE_MAX_AGE_HOURS):
-            return prev
-    return None
-
-
-def previous_grid_status(prev):
-    status = dig(prev, "tactical_posture", "grid_bots", "status")
-    return status if isinstance(status, str) and status in GRID_SEVERITY else None
-
-
-# ==============================================================================
-# DATA QUALITY
+# DATA QUALITY & MAIN ENGINE
 # ==============================================================================
 def data_quality(feed_health):
     score = 100
-    fallback, stale = [], []
+    fallback = []
     for name, item in feed_health.items():
-        penalty = QUALITY_PENALTIES.get(name, 5)
         if item["status"] == "FALLBACK":
-            score -= penalty
+            score -= QUALITY_PENALTIES.get(name, 10)
             fallback.append(name)
-        elif item["status"] == "STALE":
-            score -= max(1, penalty // 2)
-            stale.append(name)
     score = clamp(score)
     status = "HIGH" if score >= 90 else ("MEDIUM" if score >= 70 else "LOW")
-    degraded = [n for n in feed_health if n in fallback or n in stale]
-    return {"status": status, "score": score, "fallback_count": len(fallback),
-            "stale_count": len(stale), "degraded_feeds": degraded}
-
-
-# ==============================================================================
-# GRID STATUS (level bands + run-count confirmation)
-# ==============================================================================
-def raw_grid_candidate(composite, p, clean, band_status):
-    """What the grid status would be without confirmation delay.
-    band_status decides which threshold band applies."""
-    vix = p["market_volatility"]["vix"]
-    crypto = p["crypto_leverage"]["score"]
-    pause_limit = PAUSE_STAY if band_status == "PAUSED" else PAUSE_ENTER
-    if crypto >= pause_limit or composite >= pause_limit:
-        return "PAUSED"
-    band = CALM_RETURN if band_status in ("CAUTION", "PAUSED") else CALM_ENTER
-    calm = composite < band["composite"] and vix < band["vix"] and crypto < band["crypto"]
-    return "ACTIVE" if calm and clean else "CAUTION"
-
-
-def resolve_grid_status(candidate, prev_status, prev_transition):
-    """Apply confirmation to a raw candidate. Returns (status, transition)."""
-    cold_start = prev_status is None
-    previous = prev_status or COLD_START_STATUS
-    required = RECOVERY_CONFIRMATIONS
-    base = {
-        "previous_status": previous,
-        "candidate_status": candidate,
-        "required_runs": required,
-        "cold_start": cold_start,
-    }
-    cand_sev, prev_sev = GRID_SEVERITY[candidate], GRID_SEVERITY[previous]
-
-    if cand_sev >= prev_sev:
-        return candidate, {**base, "confirmed_runs": 0, "recovering": False,
-                           "recovery_target": None, "status_changed": candidate != previous}
-
-    streak, target = 0, candidate
-    old = prev_transition if isinstance(prev_transition, dict) else {}
-    if old.get("recovering") and old.get("previous_status") == previous:
-        streak = int(to_float(old.get("confirmed_runs")) or 0)
-        old_target = old.get("recovery_target")
-        if isinstance(old_target, str) and old_target in GRID_SEVERITY \
-                and GRID_SEVERITY[old_target] > GRID_SEVERITY[target]:
-            target = old_target
-    streak += 1
-
-    if streak >= required:
-        done = streak if target == candidate else 0
-        return target, {**base, "confirmed_runs": done, "recovering": False,
-                        "recovery_target": None, "status_changed": True}
-    return previous, {**base, "confirmed_runs": streak, "recovering": True,
-                      "recovery_target": target, "status_changed": False}
-
-
-def return_band_blockers(composite, vix, crypto_score):
-    """Conditions that keep the status out of ACTIVE under the stricter return band."""
-    blockers = []
-    if composite >= CALM_RETURN["composite"]:
-        blockers.append(f"overall {composite:.1f} >= {CALM_RETURN['composite']:g}")
-    if vix >= CALM_RETURN["vix"]:
-        blockers.append(f"VIX {vix:.2f} >= {CALM_RETURN['vix']:g}")
-    if crypto_score >= CALM_RETURN["crypto"]:
-        blockers.append(f"crypto {crypto_score} >= {CALM_RETURN['crypto']:g}")
-    return blockers
-
-
-# ==============================================================================
-# TACTICAL POSTURE
-# ==============================================================================
-def generate_tactical_posture(composite, p, quality, prev):
-    vix = p["market_volatility"]["vix"]
-    crypto_score = p["crypto_leverage"]["score"]
-    funding = p["crypto_leverage"]["btc_funding_apr"]
-    svr = p["short_volume"]["spy_short_volume_ratio"]
-    swaps = p["dollar_liquidity"]["swaps_billions"]
-    clean = quality["status"] == "HIGH" and not quality["degraded_feeds"]
-    # The VIX and crypto feeds drive the thresholds. While one of them is on fallback
-    # its numbers are neutral defaults, so they must not be allowed to improve the status.
-    market_inputs_ok = not (p["market_volatility"]["fallback"] or p["crypto_leverage"]["fallback"])
-    required = RECOVERY_CONFIRMATIONS
-    posture = {}
-
-    # 1. Grid bots.
-    # Two things are tracked separately. The market state is what the scores say
-    # (with its bands and confirmation). Data quality only decides whether ACTIVE may
-    # be shown: a feed problem shows ACTIVE as CAUTION, but it is not a market CAUTION
-    # and does not move the market state onto the stricter return band.
-    prev_published = previous_grid_status(prev)
-    prev_transition = dig(prev, "transition", default={})
-    prev_market = dig(prev_transition, "market_status")
-    if prev_market not in GRID_SEVERITY:
-        prev_market = prev_published            # state written by an older version
-    # Without a recent state the assumed cold-start status also picks the band.
-    band_status = prev_market or COLD_START_STATUS
-
-    calm_enter = composite < CALM_ENTER["composite"] and vix < CALM_ENTER["vix"] and crypto_score < CALM_ENTER["crypto"]
-    calm_return = composite < CALM_RETURN["composite"] and vix < CALM_RETURN["vix"] and crypto_score < CALM_RETURN["crypto"]
-    band_held_calm = band_status in ("CAUTION", "PAUSED") and calm_enter and not calm_return
-
-    hot_enter = crypto_score >= PAUSE_ENTER or composite >= PAUSE_ENTER
-    hot_stay = crypto_score >= PAUSE_STAY or composite >= PAUSE_STAY
-    band_held_pause = band_status == "PAUSED" and not hot_enter and hot_stay
-
-    candidate = raw_grid_candidate(composite, p, True, band_status)
-    frozen = False
-    if not market_inputs_ok and GRID_SEVERITY[candidate] < GRID_SEVERITY[band_status]:
-        candidate, frozen = band_status, True   # no step down on fallback data
-    market_status, transition = resolve_grid_status(candidate, prev_market, prev_transition)
-
-    prev_clean = to_float(dig(prev_transition, "clean_runs"))
-    if prev_clean is None:
-        # No counter yet: a fresh start or a state from an older version.
-        prev_clean = required if (prev is None or not dig(prev, "data_quality", "degraded_feeds")) else 0
-    clean_runs = int(min(required, prev_clean + 1)) if clean else 0
-    data_hold = market_status == "ACTIVE" and clean_runs < required
-    grid_status = "CAUTION" if data_hold else market_status
-
-    transition["market_status"] = market_status
-    transition["clean_runs"] = clean_runs
-    transition["status_changed"] = grid_status != (prev_published or COLD_START_STATUS)
-
-    streak_held = market_status != candidate
-    data_recovering = data_hold and clean
-    held = band_held_calm or band_held_pause or streak_held or data_recovering or frozen
-
-    pending = f"{transition['confirmed_runs']}/{required} confirmations"
-    if transition["cold_start"]:
-        pending += ", no recent previous state"
-    caution_ref = "Reference: wider grid bands (+15-25%)"
-
-    if grid_status == "PAUSED" and frozen:
-        action = "Staying paused: market feeds on fallback data, no step down on fallback data."
-    elif grid_status == "PAUSED" and streak_held:
-        action = f"Staying paused: recovery pending ({pending})."
-    elif grid_status == "PAUSED" and band_status == "PAUSED" and not hot_enter:
-        action = f"Staying paused until the overall and crypto scores fall below {PAUSE_STAY:g}."
-    elif grid_status == "PAUSED":
-        action = (f"Dislocation risk elevated (overall {composite:.1f}, crypto {crypto_score}). "
-                  f"Reference: pause new grid bids.")
-    elif grid_status == "ACTIVE":
-        action = "Calm conditions. No change to your usual grid settings."
-    elif data_hold and not clean:
-        action = f"{caution_ref}. Upstream data quality is degraded."
-    elif data_hold:
-        action = f"{caution_ref}. Data quality recovering ({clean_runs}/{required} clean runs)."
-    elif frozen:
-        action = f"{caution_ref}. Market feeds on fallback data, no step down on fallback data."
-    elif band_held_calm:
-        reasons = return_band_blockers(composite, vix, crypto_score)
-        if not clean:
-            reasons.append("upstream data quality is degraded")
-        action = f"{caution_ref}. Return band active ({', '.join(reasons)})."
-    elif streak_held:
-        action = f"{caution_ref}. Recovery pending ({pending})."
-    elif not clean:
-        action = f"{caution_ref}. Upstream data quality is degraded."
-    else:
-        action = f"{caution_ref}, smaller sizes or leverage."
-
-    posture["grid_bots"] = {
-        "status": grid_status, "color": GRID_COLORS[grid_status], "action": action,
-        "hysteresis": held, "confirmed_runs": transition["confirmed_runs"],
+    return {
+        "status": status,
+        "score": score,
+        "fallback_count": len(fallback),
+        "degraded_feeds": fallback,
     }
 
-    # 2. Dip buying
-    if composite < 45 and svr < 55.0 and crypto_score < 50 and clean:
-        posture["dip_buying"] = {"status": "FAVORABLE", "color": "#00ff66", "action": "Orderly pullbacks. Liquidity supports absorption."}
-    else:
-        posture["dip_buying"] = {"status": "DEFENSIVE", "color": "#ff6600", "action": "Support looks fragile; falling-knife risk is elevated."}
 
-    # 3. Crypto perps
-    apr = f"{funding:+.1f}%"
-    if funding > 25.0:
-        posture["crypto_perps"] = {"status": "OVERHEATED", "color": "#ff0033", "action": f"High perp funding ({apr} APR). Long squeeze risk."}
-    elif funding < -7.0:
-        posture["crypto_perps"] = {"status": "HEAVY SHORT", "color": "#ff6600", "action": f"Negative perp funding ({apr} APR). Potential short squeeze."}
-    elif abs(funding - FUNDING_BASELINE_APR) < 3.0:
-        posture["crypto_perps"] = {"status": "NOMINAL", "color": "#00ff66", "action": f"Neutral baseline funding ({apr} APR)."}
-    else:
-        posture["crypto_perps"] = {"status": "NOMINAL", "color": "#00ff66", "action": f"Moderate derivatives bias ({apr} APR)."}
-
-    # 4. Short volume
-    if svr < 52.0:
-        posture["dark_pool"] = {"status": "NOMINAL", "color": "#00ff66", "action": f"Normal short volume share on SPY ({svr}%)."}
-    elif svr < 59.0:
-        posture["dark_pool"] = {"status": "ELEVATED", "color": "#ffcc00", "action": f"Elevated short volume share on SPY ({svr}%)."}
-    else:
-        posture["dark_pool"] = {"status": "HIGH", "color": "#ff0033", "action": f"High short volume share on SPY ({svr}%)."}
-
-    # 5. Central bank swap lines
-    if swaps >= SWAP_NOISE_B:
-        posture["collateral"] = {"status": "FRICTION DETECTED", "color": "#ff0033", "action": f"Central bank swap operations: ${swaps}B."}
-    elif composite >= 50:
-        posture["collateral"] = {"status": "WATCH", "color": "#ffcc00", "action": "Swap operations quiet, but overall market friction is elevated."}
-    else:
-        posture["collateral"] = {"status": "STABLE", "color": "#00ff66", "action": "No meaningful central bank swap operations."}
-
-    return posture, transition
-
-
-# ==============================================================================
-# MAIN ENGINE
-# ==============================================================================
-def calculate_systemic_weather():
+def calculate_earth_watch():
     started = utc_now()
-    prev = previous_state()
+    history = load_recent_history(days=7)
     feed_health = {}
 
-    pillars = {
-        "market_volatility": get_market_volatility(feed_health),
-        "crypto_leverage": get_crypto_leverage(feed_health),
-        "short_volume": get_short_volume(feed_health),
-        "dollar_liquidity": get_dollar_liquidity(feed_health),
-        "credit_stress": get_credit_stress(feed_health),
-        "odds_and_ends": get_odds_and_ends(feed_health),
+    sectors = {
+        "airspace_east": get_airspace_east(feed_health, history),
+        "ew_gnss": get_ew_gnss(feed_health, history),
+        "seismic": get_seismic(feed_health),
+        "space_weather": get_space_weather(feed_health),
     }
-    composite = round(sum(pillars[k]["score"] * w for k, w in WEIGHTS.items()), 2)
+    ua_data = get_ua_alerts(feed_health)
+    if ua_data is not None:
+        sectors["ua_alerts"] = ua_data
+
+    # Normalize weights across currently enabled sectors
+    weight_sum = sum(BASE_WEIGHTS[k] for k in sectors)
+    composite = round(sum(sectors[k]["score"] * BASE_WEIGHTS[k] for k in sectors) / weight_sum, 2)
     composite_score = int(math.floor(composite + 1e-9))
-    fallback_flags = {k: v["fallback"] for k, v in pillars.items()}
     quality = data_quality(feed_health)
 
     if composite < 25:
-        symbol, status, color = "☀️", "CLEAR SKIES", "#00ff66"
-        desc = "Systemic friction minimal. Normal market conditions across macro and crypto feeds."
+        status, color = "BASELINE", "#00ff66"
+        desc = "Monitored global and Eastern Flank telemetry within routine baseline bounds."
     elif composite < 50:
-        symbol, status, color = "⛅", "SCATTERED CLOUDS", "#ffcc00"
-        desc = "Operational noise within standard ranges. No immediate systemic fracture."
+        status, color = "ELEVATED", "#ffcc00"
+        desc = "Moderate activity spike in one or more airspace, EW, tectonic or solar sectors."
     elif composite < 75:
-        symbol, status, color = "🌧️", "SQUALL / DOWNPOUR", "#ff6600"
-        desc = "Elevated friction: notable divergence in crypto leverage, options or liquidity plumbing."
+        status, color = "HIGH ACTIVITY", "#ff6600"
+        desc = "Sustained multi-sector elevation across monitored public telemetry feeds."
     else:
-        symbol, status, color = "⛈️", "SEVERE GALE / SYSTEMIC SHOCK", "#ff0033"
-        desc = "High alert: widespread dislocation across multiple operational feeds."
-
-    tactical, transition = generate_tactical_posture(composite, pillars, quality, prev)
-
-    for old_key, new_key in LEGACY_KEYS.items():
-        pillars[old_key] = pillars[new_key]
+        status, color = "CRITICAL", "#ff0033"
+        desc = "Extreme simultaneous activity across multiple planetary and regional sensors."
 
     generated = utc_now()
     result = {
@@ -1038,151 +653,199 @@ def calculate_systemic_weather():
         "valid_until": iso_utc(generated + timedelta(hours=VALID_FOR_HOURS)),
         "run_status": "COMPLETE" if not quality["degraded_feeds"] else "DEGRADED",
         "run_duration_seconds": round((generated - started).total_seconds(), 2),
-        "symbol": symbol,
         "composite_score": composite_score,
         "composite_raw": composite,
-        "display_score": composite_score,
         "status": status,
         "desc": desc,
         "color": color,
         "data_quality": quality,
-        "fallback_flags": fallback_flags,
         "feed_health": feed_health,
-        "transition": transition,
-        "tactical_posture": tactical,
-        "pillars": pillars,
+        "active_weights": {k: round(BASE_WEIGHTS[k] / weight_sum, 3) for k in sectors},
+        "sectors": sectors,
     }
     log("INFO", "ENGINE",
-        f"Composite={composite:.2f} Quality={quality['score']} "
-        f"Degraded={','.join(quality['degraded_feeds']) or 'none'} "
-        f"Grid={tactical['grid_bots']['status']}")
+        f"Composite={composite:.2f} Status={status} Quality={quality['score']} "
+        f"Airspace={sectors['airspace_east']['total_airborne']} GNSS={sectors['ew_gnss']['max_degraded_pct']}")
     return result
 
 
 # ==============================================================================
-# EXPORT
+# EXPORT & RENDERING
 # ==============================================================================
-def fb_tag(pillar_key, pillar, feed_health):
-    """'fallback: tga, ny fed; stale: yahoo' or ''."""
-    parts = FALLBACK_PARTS[pillar_key]
-    fallback = [feed.replace("_", " ") for flag, feed in parts if pillar.get(flag)]
-    stale = [feed.replace("_", " ") for _, feed in parts
-             if dig(feed_health, feed, "status") == "STALE"]
-    tags = []
-    if fallback:
-        tags.append(f"fallback: {', '.join(fallback)}")
-    if stale:
-        tags.append(f"stale: {', '.join(stale)}")
-    return "; ".join(tags)
+def zone_color(score):
+    if score < 25:
+        return "#1f6f43"
+    if score < 50:
+        return "#9c7a16"
+    if score < 75:
+        return "#b84b14"
+    return "#9e1c2c"
 
 
-def pillar_rows(p, feed_health):
-    mv, cl, sv = p["market_volatility"], p["crypto_leverage"], p["short_volume"]
-    dl, cs, oe = p["dollar_liquidity"], p["credit_stress"], p["odds_and_ends"]
-    funding_str = f"{cl['btc_funding_apr']:+.1f}%"
-    if oe["border_wait_m"] is not None:
-        border = f"{oe['border_wait_m']}m"
-    elif oe.get("border_state") == "UNKNOWN":
-        border = "unknown"
-    else:
-        border = "closed / no data"
+def render_sector_svg(sectors):
+    """Render a schematic inline SVG of the Eastern Flank sectors plus the unmonitored zone."""
+    air = sectors["airspace_east"]
+    ew = sectors["ew_gnss"]
+    zones = air["zones"]
+    ew_zones = ew["zones"]
+
+    def box_style(air_key, gnss_key=None):
+        z = zones[air_key]
+        local_score = clamp(int((z["isr"] * 3.0 + z["count"] * 0.8) * 6))
+        if gnss_key and ew_zones[gnss_key]["pct"] is not None:
+            local_score = max(local_score, clamp(int(ew_zones[gnss_key]["pct"] * 1.8)))
+        return zone_color(local_score), z["count"], z["isr"]
+
+    bs_col, bs_cnt, bs_isr = box_style("black_sea", "black_sea_west")
+    ro_col, ro_cnt, ro_isr = box_style("romania_flank")
+    pl_col, pl_cnt, pl_isr = box_style("poland_flank")
+    ba_col, ba_cnt, ba_isr = box_style("baltic_corridor", "baltic_suwalki")
+
+    gnss_bs = ew_zones["black_sea_west"]["pct"]
+    gnss_ba = ew_zones["baltic_suwalki"]["pct"]
+    gnss_bs_txt = f"{gnss_bs}% GNSS" if gnss_bs is not None else "GNSS low sample"
+    gnss_ba_txt = f"{gnss_ba}% GNSS" if gnss_ba is not None else "GNSS low sample"
+
+    ua = sectors.get("ua_alerts")
+    ua_txt = "UNMONITORED (NO CIVIL ADS-B)"
+    ua_col = "#161b22"
+    if ua and not ua.get("fallback") and ua.get("active_oblasts") is not None:
+        ua_txt = f"NO ADS-B // ALERTS: {ua['active_oblasts']} OBLASTS"
+        ua_col = "#3b171c" if ua["active_oblasts"] > 0 else "#161b22"
+
+    return f"""
+    <div class="posture-card">
+        <div class="posture-title">Eastern Flank Schematic // Public ADS-B Perimeter &amp; Blind Spot</div>
+        <svg viewBox="0 0 720 260" width="100%" style="display:block;max-width:720px;margin:auto;font-family:monospace;">
+            <rect x="0" y="0" width="720" height="260" rx="6" fill="#090b0e"/>
+            <!-- Baltic / Kaliningrad -->
+            <rect x="40" y="20" width="210" height="80" rx="4" fill="{ba_col}" fill-opacity="0.35" stroke="{ba_col}" stroke-width="1.5"/>
+            <text x="52" y="42" fill="#e2e8f0" font-size="12" font-weight="bold">BALTIC / KALININGRAD</text>
+            <text x="52" y="62" fill="#cbd5e0" font-size="11">Mil: {ba_cnt} (ISR: {ba_isr})</text>
+            <text x="52" y="80" fill="#a0aec0" font-size="11">{html_lib.escape(gnss_ba_txt)}</text>
+
+            <!-- Poland East -->
+            <rect x="40" y="112" width="170" height="120" rx="4" fill="{pl_col}" fill-opacity="0.35" stroke="{pl_col}" stroke-width="1.5"/>
+            <text x="52" y="136" fill="#e2e8f0" font-size="12" font-weight="bold">POLAND / EAST</text>
+            <text x="52" y="158" fill="#cbd5e0" font-size="11">Mil: {pl_cnt} (ISR: {pl_isr})</text>
+            <text x="52" y="178" fill="#718096" font-size="10">Rzeszow corridor</text>
+
+            <!-- Ukraine (unmonitored ADS-B blind spot) -->
+            <rect x="225" y="65" width="250" height="105" rx="4" fill="{ua_col}" stroke="#4a5568" stroke-dasharray="5,4" stroke-width="1.5"/>
+            <text x="350" y="112" text-anchor="middle" fill="#a0aec0" font-size="12" font-weight="bold">UKRAINE AIRSPACE</text>
+            <text x="350" y="132" text-anchor="middle" fill="#718096" font-size="10">{html_lib.escape(ua_txt)}</text>
+
+            <!-- Romania / Danube -->
+            <rect x="225" y="182" width="180" height="60" rx="4" fill="{ro_col}" fill-opacity="0.35" stroke="{ro_col}" stroke-width="1.5"/>
+            <text x="237" y="204" fill="#e2e8f0" font-size="12" font-weight="bold">ROMANIA / DANUBE</text>
+            <text x="237" y="224" fill="#cbd5e0" font-size="11">Mil: {ro_cnt} (ISR: {ro_isr})</text>
+
+            <!-- Black Sea -->
+            <rect x="420" y="182" width="260" height="60" rx="4" fill="{bs_col}" fill-opacity="0.35" stroke="{bs_col}" stroke-width="1.5"/>
+            <text x="432" y="204" fill="#e2e8f0" font-size="12" font-weight="bold">BLACK SEA PERIMETER</text>
+            <text x="432" y="224" fill="#cbd5e0" font-size="11">Mil: {bs_cnt} (ISR: {bs_isr}) · {html_lib.escape(gnss_bs_txt)}</text>
+        </svg>
+    </div>"""
+
+
+def sector_rows(s):
+    air = s["airspace_east"]
+    ew = s["ew_gnss"]
+    eq = s["seismic"]
+    sw = s["space_weather"]
+
+    ratio_str = f" | {air['ratio_vs_7d']}x 7d avg" if air["ratio_vs_7d"] is not None else ""
+    air_val = (
+        f"Airborne: {air['total_airborne']} (ISR: {air['roles']['isr']}, "
+        f"Tankers: {air['roles']['tanker']}, Log: {air['roles']['logistics']}){ratio_str}"
+    )
+    gnss_val = (
+        f"Max degraded: {ew['max_degraded_pct']}% civilian ADS-B"
+        if ew["max_degraded_pct"] is not None
+        else "Insufficient civilian sample size"
+    )
+    eq_val = f"M4.5+ (24h): {eq['count_m45']} | Max: M{eq['max_mag']} ({eq['top_event']})"
+    sw_val = f"Kp: {sw['kp_index']} | NOAA R{sw['r_scale']} S{sw['s_scale']} G{sw['g_scale']}"
+
     rows = [
-        ("market_volatility", "Market Volatility", "S&P 500 VIX + Treasury MOVE Index",
-         f"VIX: {mv['vix']} | MOVE: {mv['move_index']}"),
-        ("crypto_leverage", "Crypto Leverage", "Hyperliquid BTC funding + Deribit DVOL",
-         f"Funding: {funding_str} APR | DVOL: {cl['dvol_index']}%"),
-        ("short_volume", "Short Volume", "FINRA Reg SHO daily file (SPY)",
-         f"Short ratio: {sv['spy_short_volume_ratio']}% ({sv['report_date']})"),
-        ("dollar_liquidity", "Dollar Liquidity", "U.S. TGA cash + NY Fed swap lines",
-         f"TGA: ${dl['tga_billions']}B | Swaps: ${dl['swaps_billions']}B"),
-        ("credit_stress", "Credit Stress", "SEC 8-K filings mentioning Item 2.04 (14 days)",
-         f"Filings: {cs['sec_8k_filings']}"),
-        ("odds_and_ends", "Odds and Ends", "Wikipedia crisis traffic (6%) + CBP Laredo truck waits (4%)",
-         f"Wiki Z: +{oe['wiki_z']}σ | Border: {border}"),
+        ("airspace_east", "Eastern Flank Airspace", f"Public mil ADS-B ({air['provider']})", air_val, air["score"], air["fallback"]),
+        ("ew_gnss", "GNSS / EW Interference", "Civilian ADS-B NACp < 8 (Black Sea & Baltic)", gnss_val, ew["score"], ew["fallback"]),
+        ("seismic", "Global Tectonic Activity", "USGS M4.5+ 24h GeoJSON", eq_val, eq["score"], eq["fallback"]),
+        ("space_weather", "Space Weather", "NOAA SWPC Kp & R/S/G scales", sw_val, sw["score"], sw["fallback"]),
     ]
-    return [(key, title, feed, values, p[key]["score"], fb_tag(key, p[key], feed_health))
-            for key, title, feed, values in rows]
-
-
-def blank_if(pillar, flag, field):
-    """Value for the history CSV, empty when that feed was on fallback data."""
-    value = pillar[field]
-    return "" if pillar.get(flag) or value is None else value
-
-
-def history_row(data):
-    p = data["pillars"]
-    mv, cl, sv = p["market_volatility"], p["crypto_leverage"], p["short_volume"]
-    dl, cs, oe = p["dollar_liquidity"], p["credit_stress"], p["odds_and_ends"]
-    return [
-        data["timestamp"], data["composite_raw"],
-        blank_if(mv, "fallback", "vix"), blank_if(mv, "fallback", "move_index"),
-        blank_if(cl, "hl_fallback", "btc_funding_apr"), blank_if(cl, "dvol_fallback", "dvol_index"),
-        blank_if(sv, "fallback", "spy_short_volume_ratio"),
-        blank_if(dl, "tga_fallback", "tga_billions"), blank_if(dl, "tga_fallback", "tga_5d_flow"),
-        blank_if(dl, "swaps_fallback", "swaps_billions"),
-        blank_if(cs, "fallback", "sec_8k_filings"),
-        blank_if(oe, "wiki_fallback", "wiki_z"), blank_if(oe, "cbp_fallback", "border_wait_m"),
-    ]
+    if "ua_alerts" in s:
+        ua = s["ua_alerts"]
+        ua_val = (
+            f"Active oblasts: {ua['active_oblasts']} (air raids: {ua['air_raids']})"
+            if not ua["fallback"] else "Fallback baseline"
+        )
+        rows.append(("ua_alerts", "Ukraine Air Alerts", "alerts.in.ua active feed", ua_val, ua["score"], ua["fallback"]))
+    return rows
 
 
 def append_history(data):
-    """Append raw values to history.csv for later percentile calibration."""
+    s = data["sectors"]
+    air = s["airspace_east"]
+    ew = s["ew_gnss"]
+    eq = s["seismic"]
+    sw = s["space_weather"]
+    ua = s.get("ua_alerts")
+
+    row = [
+        data["timestamp"],
+        data["composite_raw"],
+        "" if air["fallback"] else air["load"],
+        "" if air["fallback"] else air["roles"]["isr"],
+        "" if air["fallback"] else air["roles"]["tanker"],
+        "" if air["fallback"] else air["roles"]["logistics"],
+        "" if ew["fallback"] or ew["max_degraded_pct"] is None else ew["max_degraded_pct"],
+        "" if eq["fallback"] else eq["count_m45"],
+        "" if eq["fallback"] else eq["max_mag"],
+        "" if sw["fallback"] else sw["kp_index"],
+        "" if (ua is None or ua["fallback"] or ua["active_oblasts"] is None) else ua["active_oblasts"],
+    ]
+
     exists = os.path.exists(HISTORY_FILE) and os.path.getsize(HISTORY_FILE) > 0
-    rows_before = 0
-    if exists:
-        with open(HISTORY_FILE, "r", encoding="utf-8", newline="") as f:
-            reader = csv.reader(f)
-            header = next(reader, None)
-            rows_before = sum(1 for _ in reader)
-        if header != HISTORY_HEADER:
-            log("WARN", "HISTORY", f"unexpected header in {HISTORY_FILE}, appending anyway")
     with open(HISTORY_FILE, "a", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         if not exists:
             writer.writerow(HISTORY_HEADER)
-        writer.writerow(history_row(data))
+        writer.writerow(row)
         f.flush()
         os.fsync(f.fileno())
-    log("INFO", "HISTORY", f"loaded {rows_before} observations; appended observation {rows_before + 1}")
 
 
 def render_text(data, rows):
-    t = data["tactical_posture"]
     q = data["data_quality"]
     lines = [
         "",
-        "=" * 70,
-        f" OPEN MARKET WEATHER OBSERVATORY // HYBRID MACRO & CRYPTO // v{data['version']}",
+        "=" * 72,
+        f" EARTH WATCH OBSERVATORY // PLANETARY & AIRSPACE TELEMETRY // v{data['version']}",
         f" {data['timestamp']} // {data['run_status']} // VALID UNTIL {data['valid_until']}",
-        "=" * 70,
+        "=" * 72,
         "",
-        " SCOPE: Experimental rule-based macro regime observer.",
-        " NOTICE: Purely heuristic. Not an investment signal, solicitation, or advice.",
+        " SCOPE  : Experimental OSINT & planetary telemetry observer.",
+        " NOTICE : Measures public transponder, seismic, solar & optional alert feeds.",
+        "          Covert/transponder-off operations are invisible by design.",
         "",
         f" OVERALL STATUS : {data['status']} [Score: {data['composite_score']}/100]",
         f" DATA QUALITY   : {q['status']} [{q['score']}/100]",
-    ]
-    if q["degraded_feeds"]:
-        lines.append(f" DEGRADED FEEDS : {', '.join(q['degraded_feeds'])}")
-    lines += [
-        f" CURRENT REGIME : {data['desc']}",
+        f" SUMMARY        : {data['desc']}",
         "",
-        " --- OPERATIONAL POSTURE (RULE-BASED REFERENCE HEURISTICS) ---",
+        " --- SECTORS ---",
     ]
-    for label, key in (("GRID BOTS", "grid_bots"), ("DIP BUYING", "dip_buying"),
-                       ("CRYPTO PERPS", "crypto_perps"), ("SHORT VOLUME", "dark_pool"),
-                       ("COLLATERAL", "collateral")):
-        lines.append(f" [*] {label:<13}: {t[key]['status']} -> {t[key]['action']}")
-    lines += ["", " --- 6 PILLARS ---"]
-    for i, (key, title, feed, values, score, fb) in enumerate(rows, 1):
-        tag = f" [{fb}]" if fb else ""
-        lines.append(f" [{i}] {title:<18}: Score {score}/100 ({values}){tag}")
+    for i, (key, title, feed, val, score, fb) in enumerate(rows, 1):
+        tag = " [fallback]" if fb else ""
+        lines.append(f" [{i}] {title:<24}: {score:>3}/100 | {val}{tag}")
+    notable = data["sectors"]["airspace_east"]["notable"]
+    if notable:
+        lines += ["", f" NOTABLE ISR/TANKER TRACKS: {', '.join(notable)}"]
     lines += [
         "",
-        f" API: curl -sL {BASE_URL}/weather.json",
-        f" REPO: {REPO_URL}",
-        "=" * 70,
+        " ATTRIBUTION: ADS-B data via adsb.lol / adsb.fi (ODbL 1.0); USGS; NOAA SWPC.",
+        f" API  : curl -sL {BASE_URL}/earth.json",
+        f" REPO : {REPO_URL}",
+        "=" * 72,
         "",
     ]
     return "\n".join(lines)
@@ -1196,7 +859,7 @@ def render_badge(data):
         <path fill="{data['color']}" d="M95 0h65v20H95z"/>
     </g>
     <g fill="#fff" text-anchor="middle" font-family="monospace" font-size="11">
-        <text x="47" y="14">MarketWeather</text>
+        <text x="47" y="14">EarthWatch</text>
         <text x="127" y="14" fill="#000" font-weight="bold">{data['composite_score']}/100</text>
     </g>
 </svg>"""
@@ -1205,138 +868,106 @@ def render_badge(data):
 HTML_CSS = """
         * { box-sizing: border-box; }
         body {
-            background: #090b0e;
-            color: #d1d5db;
+            background: #090b0e; color: #d1d5db;
             font-family: 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace;
-            padding: 1.5rem 1rem;
-            max-width: 920px;
-            margin: auto;
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
+            padding: 1.5rem 1rem; max-width: 920px; margin: auto; line-height: 1.5;
         }
         .header { border-bottom: 1px dashed #2d3748; padding-bottom: 1rem; margin-bottom: 1.5rem; }
         .header-links { margin-top: 0.8rem; font-size: 0.9rem; word-break: break-all; }
         .badge-sub { color: #718096; font-size: 0.8rem; }
         .scope-notice { color: #a0aec0; font-size: 0.8rem; margin-top: 0.3rem; }
-        .status-box { border: 2px solid __COLOR__; background: #111419; padding: 1.5rem 1rem; margin-bottom: 2rem; text-align: center; border-radius: 4px; }
-        .status-symbol { font-size: 3.8rem; line-height: 1; margin-bottom: 0.6rem; display: block; }
-        .status-title { font-size: 1.5rem; color: __COLOR__; margin: 0 0 0.5rem 0; font-weight: bold; }
-        .status-desc { color: #9ca3af; font-size: 0.95rem; max-width: 650px; margin: auto; }
+        .status-box { border: 2px solid __COLOR__; background: #111419; padding: 1.4rem 1rem; margin-bottom: 1.5rem; text-align: center; border-radius: 4px; }
+        .status-title { font-size: 1.5rem; color: __COLOR__; margin: 0 0 0.4rem 0; font-weight: bold; }
+        .status-desc { color: #9ca3af; font-size: 0.95rem; max-width: 680px; margin: auto; }
         .quality { margin-top: 0.8rem; font-size: 0.85rem; font-weight: bold; }
-        .q-high { color: #00ff66; }
-        .q-medium { color: #ffcc00; }
-        .q-low { color: #ff6600; }
-        .posture-card { border: 1px solid #2d3748; background: #0d1117; padding: 1.25rem; margin-bottom: 2rem; border-radius: 4px; }
-        .posture-title { font-size: 0.9rem; font-weight: bold; color: #e2e8f0; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px dashed #2d3748; padding-bottom: 0.5rem; margin-bottom: 0.75rem; }
-        .posture-item { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #161b22; font-size: 0.9rem; }
-        .posture-item:last-child { border-bottom: none; }
-        .posture-label { font-weight: bold; color: #a0aec0; width: 140px; flex-shrink: 0; }
-        .posture-status { font-weight: bold; width: 150px; flex-shrink: 0; }
-        .posture-action { color: #cbd5e0; flex: 1; text-align: right; }
-        .table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1rem; border: 1px solid #1a202c; border-radius: 4px; }
+        .q-high { color: #00ff66; } .q-medium { color: #ffcc00; } .q-low { color: #ff6600; }
+        .posture-card { border: 1px solid #2d3748; background: #0d1117; padding: 1.25rem; margin-bottom: 1.5rem; border-radius: 4px; }
+        .posture-title { font-size: 0.9rem; font-weight: bold; color: #e2e8f0; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px dashed #2d3748; padding-bottom: 0.5rem; margin-bottom: 0.9rem; }
+        .table-container { width: 100%; overflow-x: auto; border: 1px solid #1a202c; border-radius: 4px; }
         .table { width: 100%; border-collapse: collapse; min-width: 640px; }
         .table td, .table th { padding: 0.75rem 0.6rem; text-align: left; border-bottom: 1px solid #1a202c; }
         .table th { color: #718096; font-size: 0.8rem; text-transform: uppercase; background: #0d1117; }
+        .score-pill { font-weight: bold; padding: 2px 8px; border-radius: 3px; background: #1a202c; white-space: nowrap; }
+        .tag-fallback { color: #f59e0b; font-size: 0.75rem; margin-left: 6px; }
         a { color: #63b3ed; text-decoration: none; }
         a:hover { text-decoration: underline; }
-        .footer { margin-top: 2.5rem; border-top: 1px dashed #2d3748; padding-top: 1rem; font-size: 0.75rem; color: #718096; line-height: 1.6; }
-        .score-pill { font-weight: bold; padding: 2px 8px; border-radius: 3px; background: #1a202c; white-space: nowrap; }
-        .tag-fallback { color: #f59e0b; font-size: 0.75rem; margin-left: 6px; font-weight: normal; }
+        .footer { margin-top: 2rem; border-top: 1px dashed #2d3748; padding-top: 1rem; font-size: 0.75rem; color: #718096; line-height: 1.6; }
         code { background: #1a202c; padding: 2px 6px; border-radius: 3px; color: #e2e8f0; }
-        @media (max-width: 640px) {
-            body { padding: 1rem 0.75rem; }
-            .posture-item { flex-direction: column; align-items: flex-start; gap: 4px; padding: 0.6rem 0; }
-            .posture-label, .posture-status { width: 100%; }
-            .posture-action { text-align: left; font-size: 0.85rem; color: #a0aec0; }
-        }
 """
-
-
-def fb_html(fb):
-    return f'<span class="tag-fallback">[{html_lib.escape(fb)}]</span>' if fb else ""
 
 
 def render_html(data, rows):
     esc = html_lib.escape
-    t = data["tactical_posture"]
     q = data["data_quality"]
-    score, symbol, status = data["composite_score"], data["symbol"], esc(data["status"])
-    timestamp, desc = data["timestamp"], esc(data["desc"])
+    score = data["composite_score"]
     css = HTML_CSS.replace("__COLOR__", data["color"])
     quality_class = "q-" + q["status"].lower()
     degraded = f" // degraded: {esc(', '.join(q['degraded_feeds']))}" if q["degraded_feeds"] else ""
+    omw_link = f' &nbsp;|&nbsp; <a href="{esc(OMW_URL)}" target="_blank" rel="noopener">[Market Weather]</a>' if OMW_URL else ""
 
-    posture_html = "".join(
-        f"""
-        <div class="posture-item">
-            <span class="posture-label">{label}</span>
-            <span class="posture-status" style="color: {t[key]['color']}">{esc(t[key]['status'])}</span>
-            <span class="posture-action">{esc(t[key]['action'])}</span>
-        </div>"""
-        for label, key in (("GRID BOTS", "grid_bots"), ("DIP BUYING", "dip_buying"),
-                           ("CRYPTO PERPS", "crypto_perps"), ("SHORT VOLUME", "dark_pool"),
-                           ("COLLATERAL", "collateral"))
-    )
     rows_html = "".join(
         f"""
                 <tr>
                     <td><strong>{i}. {esc(title)}</strong></td>
                     <td>{esc(feed)}</td>
-                    <td>{esc(values)}{fb_html(fb)}</td>
+                    <td>{esc(val)}{'<span class="tag-fallback">[fallback]</span>' if fb else ''}</td>
                     <td><span class="score-pill">{pscore}/100</span></td>
                 </tr>"""
-        for i, (key, title, feed, values, pscore, fb) in enumerate(rows, 1)
+        for i, (key, title, feed, val, pscore, fb) in enumerate(rows, 1)
     )
+
+    notable = data["sectors"]["airspace_east"]["notable"]
+    notable_html = (
+        f'<div class="badge-sub" style="margin-top:0.8rem;">Notable ISR / Tanker tracks observed: {esc(", ".join(notable))}</div>'
+        if notable else ""
+    )
+    svg_html = render_sector_svg(data["sectors"])
 
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Market Weather ({score}/100)</title>
-    <meta name="description" content="A heuristic macro- and crypto-regime observer aggregating public operational feeds.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E{symbol}%3C/text%3E%3C/svg%3E">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earth Watch ({score}/100)</title>
     <style>{css}</style>
 </head>
 <body>
     <div class="header">
-        <strong>OPEN MARKET WEATHER OBSERVATORY</strong><br>
-        <span class="badge-sub">TIMESTAMP: {timestamp} // {esc(data['run_status'])} // v{data['version']}</span><br>
-        <div class="scope-notice">SCOPE: Rule-based environmental regime observer. Not an investment signal or advisory tool.</div>
+        <strong>EARTH WATCH OBSERVATORY</strong><br>
+        <span class="badge-sub">TIMESTAMP: {esc(data['timestamp'])} // {esc(data['run_status'])} // v{esc(data['version'])}</span><br>
+        <div class="scope-notice">SCOPE: Modular OSINT &amp; planetary telemetry monitor. Unmonitored/transponder-off flights are invisible by design.</div>
         <div class="header-links">
-            <a href="weather.json">[Raw JSON API]</a> &nbsp;|&nbsp;
-            <a href="weather.txt">[Plaintext for cURL]</a> &nbsp;|&nbsp;
+            <a href="earth.json">[Raw JSON API]</a> &nbsp;|&nbsp;
+            <a href="earth.txt">[Plaintext for cURL]</a> &nbsp;|&nbsp;
             <a href="badge.svg">[Live SVG Badge]</a> &nbsp;|&nbsp;
-            <a href="{esc(REPO_URL)}" target="_blank" rel="noopener">[GitHub Repository]</a>
+            <a href="{esc(REPO_URL)}" target="_blank" rel="noopener">[GitHub Repository]</a>{omw_link}
         </div>
     </div>
 
     <div class="status-box">
-        <span class="status-symbol">{symbol}</span>
-        <div class="status-title">{status} (SCORE: {score}/100)</div>
-        <div class="status-desc">{desc}</div>
-        <div class="quality {quality_class}">DATA QUALITY: {q['status']} ({q['score']}/100){degraded}</div>
+        <div class="status-title">{esc(data['status'])} (INDEX: {score}/100)</div>
+        <div class="status-desc">{esc(data['desc'])}</div>
+        <div class="quality {quality_class}">DATA QUALITY: {esc(q['status'])} ({q['score']}/100){degraded}</div>
     </div>
 
-    <div class="posture-card">
-        <div class="posture-title">Operational Posture // Rule-Based Reference Heuristics</div>{posture_html}
-    </div>
+    {svg_html}
 
-    <h3>THE 6 PILLARS</h3>
+    <h3>MONITORED GLOBAL SECTORS</h3>
     <div class="table-container">
         <table class="table">
             <thead>
-                <tr><th>Pillar</th><th>Underlying Feed</th><th>Live Values</th><th>Friction Score</th></tr>
+                <tr><th>Sector</th><th>Public Telemetry Source</th><th>Live Observation</th><th>Activity Index</th></tr>
             </thead>
             <tbody>{rows_html}
             </tbody>
         </table>
     </div>
+    {notable_html}
 
     <div class="footer">
-        Open market metrics. Built with Python stdlib on Cloudflare and GitHub Actions.<br>
-        STRICTLY INFORMATIONAL &amp; EXPERIMENTAL. No investment advice, trade signals, or commercial solicitation. All metrics are heuristic, derived, and subject to latency.<br>
-        CLI access: <code>curl -sL {esc(BASE_URL)}/weather.txt</code>
+        Open planetary telemetry built with Python stdlib, GitHub Actions and Cloudflare Workers.<br>
+        ATTRIBUTION: ADS-B data from adsb.lol / adsb.fi (ODbL 1.0); Seismic GeoJSON from USGS; Space Weather from NOAA SWPC.<br>
+        CLI access: <code>curl -sL {esc(BASE_URL)}/earth.txt</code>
     </div>
 </body>
 </html>
@@ -1344,19 +975,15 @@ def render_html(data, rows):
 
 
 def atomic_write(path, content):
-    """Write via temp file + os.replace so readers never see a half-written file."""
+    """Write atomically via temp file + os.replace so readers never see partial files."""
     directory = os.path.dirname(os.path.abspath(path)) or "."
-    try:
-        mode = os.stat(path).st_mode & 0o777
-    except OSError:
-        mode = 0o644
     fd, tmp = tempfile.mkstemp(prefix=f".{os.path.basename(path)}.", suffix=".tmp", dir=directory)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(content)
             f.flush()
             os.fsync(f.fileno())
-        os.chmod(tmp, mode)
+        os.chmod(tmp, 0o644)
         os.replace(tmp, path)
     except Exception:
         try:
@@ -1366,34 +993,15 @@ def atomic_write(path, content):
         raise
 
 
-def validate_output(data):
-    required = ("schema_version", "generated_at", "valid_until", "run_status",
-                "composite_score", "composite_raw", "data_quality", "feed_health",
-                "tactical_posture", "pillars")
-    missing = [k for k in required if k not in data]
-    if missing:
-        raise ValueError(f"Output validation failed; missing: {', '.join(missing)}")
-    if not isinstance(data["composite_score"], int) or isinstance(data["composite_score"], bool):
-        raise ValueError("composite_score must be an int")
-    if not isinstance(data["composite_raw"], (int, float)) or not 0 <= data["composite_raw"] <= 100:
-        raise ValueError("composite_raw must be a number between 0 and 100")
-    if data["tactical_posture"]["grid_bots"]["status"] not in GRID_SEVERITY:
-        raise ValueError("Invalid grid status")
-    absent = [k for k in WEIGHTS if k not in data["pillars"]]
-    if absent:
-        raise ValueError(f"Output validation failed; pillars missing: {', '.join(absent)}")
-
-
 def export_files(data):
-    validate_output(data)
-    rows = pillar_rows(data["pillars"], data["feed_health"])
+    rows = sector_rows(data["sectors"])
     outputs = {
-        "weather.txt": render_text(data, rows),
+        "earth.txt": render_text(data, rows),
         "badge.svg": render_badge(data),
         "index.html": render_html(data, rows),
-        "weather.json": json.dumps(data, indent=2, ensure_ascii=False),
+        "earth.json": json.dumps(data, indent=2, ensure_ascii=False),
     }
-    for name in ("weather.txt", "badge.svg", "index.html", "weather.json"):
+    for name in ("earth.txt", "badge.svg", "index.html", "earth.json"):
         atomic_write(name, outputs[name])
     try:
         append_history(data)
@@ -1402,13 +1010,7 @@ def export_files(data):
 
 
 if __name__ == "__main__":
-    log("INFO", "ENGINE", f"Running Market Weather Engine v{VERSION}")
-    try:
-        weather = calculate_systemic_weather()
-        export_files(weather)
-        log("INFO", "ENGINE",
-            f"Complete: {weather['composite_score']}/100 -> {weather['status']} / "
-            f"{weather['tactical_posture']['grid_bots']['status']}")
-    except Exception as exc:
-        log("ERROR", "ENGINE", f"Run failed, previous outputs stay in place: {type(exc).__name__}: {exc}")
-        raise
+    log("INFO", "ENGINE", f"Running Earth Watch Observatory v{VERSION}")
+    snapshot = calculate_earth_watch()
+    export_files(snapshot)
+    log("INFO", "ENGINE", f"Complete: {snapshot['composite_score']}/100 -> {snapshot['status']}")
