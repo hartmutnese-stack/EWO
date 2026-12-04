@@ -12,7 +12,7 @@ Changes in 0.5.0:
   - Caps cold-start escalations (>4h gap without state) at ELEVATED until a
     second run confirms HIGH ACTIVITY or CRITICAL.
 """
-import urllib.parse
+
 import csv
 import html as html_lib
 import json
@@ -21,6 +21,7 @@ import os
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -1491,6 +1492,19 @@ def render_table_rows(rows):
                 </tr>"""
         for i, (key, title, feed, val, pscore, fb) in enumerate(rows, 1)
     )
+
+
+def render_favicon_href(color):
+    """Build a status-colored radar/earth SVG data URI for the browser tab."""
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+        f'<rect width="64" height="64" rx="14" fill="#090b0e"/>'
+        f'<circle cx="32" cy="32" r="22" fill="none" stroke="{color}" stroke-width="5" stroke-opacity="0.45"/>'
+        f'<circle cx="32" cy="32" r="12" fill="none" stroke="{color}" stroke-width="4.5"/>'
+        f'<circle cx="32" cy="32" r="5" fill="{color}"/>'
+        f'</svg>'
+    )
+    return "data:image/svg+xml," + urllib.parse.quote(svg, safe="")
 
 
 def render_html(data, t_rows, c_rows):
