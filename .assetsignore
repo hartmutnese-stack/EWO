@@ -4,4 +4,5 @@ engine.py
 README.md
 wrangler.jsonc
 history.csv
+history_legacy.csv
 state.json
