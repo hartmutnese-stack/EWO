@@ -2,16 +2,15 @@
 # -*- coding: utf-8 -*-
 """
 EARTH WATCH OBSERVATORY // MODULAR PLANETARY & AIRSPACE TELEMETRY
-Version: 0.4.1 (stdlib only)
+Version: 0.5.0 (stdlib only)
 
-Changes in 0.4.1:
-  - Requires 2-run confirmation (min(raw, prev_raw)) before escalating status and
-    raises ELEVATED enter/stay thresholds to 30/24 to cut noise false alarms.
-  - Fixes adsb.fi failover point endpoint to /api/v2/lat/{lat}/lon/{lon}/dist/{dist}
-    and links https://adsb.fi and https://adsb.lol in outputs.
-  - Bounds LOW_COVERAGE step-down freezes to 6 consecutive runs so night-time
-    thin civilian traffic does not lock an evening status indefinitely.
-  - Preserves existing history_legacy.csv files by appending a timestamp on rotation.
+Changes in 0.5.0:
+  - Uses dynamic ELEVATED thresholds (45/36) in single-sector mode (when GNSS
+    is excluded due to LOW_COVERAGE or outage) to cut single-sector false alarms.
+  - Logs per-sector scores and active_sectors in history.csv (schema_ver 0.5)
+    for empirical threshold calibration.
+  - Caps cold-start escalations (>4h gap without state) at ELEVATED until a
+    second run confirms HIGH ACTIVITY or CRITICAL.
 """
 
 import csv
@@ -59,9 +58,9 @@ def env_number(name, default, cast=float, minimum=None):
     return value
 
 
-VERSION = "0.4.1"
+VERSION = "0.5.0"
 SCHEMA_VERSION = 1
-HISTORY_SCHEMA_VERSION = "0.4"
+HISTORY_SCHEMA_VERSION = "0.5"
 BASE_URL = os.environ.get("EWO_BASE_URL", "https://ewo.hartmut-nese.workers.dev").rstrip("/")
 REPO_URL = os.environ.get("EWO_REPO_URL", "https://github.com/your-org/earth-watch-observatory")
 OMW_URL = os.environ.get("EWO_OMW_URL", "https://omw.hartmut-nese.workers.dev")
@@ -89,8 +88,9 @@ STATE_FILE = "state.json"
 HISTORY_FILE = "history.csv"
 HISTORY_LEGACY_FILE = "history_legacy.csv"
 HISTORY_HEADER = [
-    "timestamp", "schema_ver", "composite", "airspace_load", "isr_count",
-    "tanker_count", "logistics_count", "gnss_pct", "gnss_ci_low",
+    "timestamp", "schema_ver", "composite", "active_sectors",
+    "airspace_score", "airspace_load", "isr_count", "tanker_count",
+    "logistics_count", "gnss_score", "gnss_pct", "gnss_ci_low",
     "quake_count_m45", "quake_max_mag", "kp_index", "ua_oblasts_active",
 ]
 
@@ -109,8 +109,11 @@ STATUS_STYLE = {
     "HIGH ACTIVITY": ("#ff6600", "Sustained multi-sector elevation across Eastern Flank telemetry feeds."),
     "CRITICAL": ("#ff0033", "Extreme simultaneous elevation across Eastern Flank airspace, EW or alert sensors."),
 }
-ENTER_BANDS = [("CRITICAL", 75.0), ("HIGH ACTIVITY", 50.0), ("ELEVATED", 30.0)]
-STAY_THRESHOLDS = {"CRITICAL": 68.0, "HIGH ACTIVITY": 44.0, "ELEVATED": 24.0}
+
+ELEVATED_ENTER_BASE = 30.0
+ELEVATED_STAY_BASE = 24.0
+ELEVATED_ENTER_SINGLE_SHIFT = 15.0
+ELEVATED_STAY_SINGLE_SHIFT = 12.0
 
 QUALITY_PENALTIES = {
     "adsb_mil": 35,
@@ -920,15 +923,24 @@ def data_quality(feed_health, ew_gnss):
     }
 
 
-def band_for_score(val):
-    for label, enter_limit in ENTER_BANDS:
+def make_thresholds(single_sector):
+    """Build dynamic enter/stay bands; shift ELEVATED upward when only one sector is active."""
+    enter_el = ELEVATED_ENTER_BASE + (ELEVATED_ENTER_SINGLE_SHIFT if single_sector else 0.0)
+    stay_el = ELEVATED_STAY_BASE + (ELEVATED_STAY_SINGLE_SHIFT if single_sector else 0.0)
+    enter_bands = [("CRITICAL", 75.0), ("HIGH ACTIVITY", 50.0), ("ELEVATED", enter_el)]
+    stay_thresholds = {"CRITICAL": 68.0, "HIGH ACTIVITY": 44.0, "ELEVATED": stay_el}
+    return enter_bands, stay_thresholds
+
+
+def band_for_score(val, enter_bands):
+    for label, enter_limit in enter_bands:
         if val >= enter_limit:
             return label
     return "BASELINE"
 
 
-def classify_with_hysteresis(confirmed_raw, smoothed_raw, prev, hard_fallback, low_cov_only):
-    """Escalate on 2-run confirmed score; step down on smoothed score after confirmations."""
+def classify_with_hysteresis(confirmed_raw, smoothed_raw, prev, hard_fallback, low_cov_only, enter_bands, stay_thresholds):
+    """Escalate on 2-run confirmed score; cap cold starts at ELEVATED; step down after confirmations."""
     prev_trans = dig(prev, "transition", default={})
     prev_status = dig(prev, "status")
     if prev_status not in STATUS_SEVERITY:
@@ -941,20 +953,26 @@ def classify_with_hysteresis(confirmed_raw, smoothed_raw, prev, hard_fallback, l
     prev_sev = STATUS_SEVERITY[prev_status]
 
     candidate = "BASELINE"
-    for label, enter_limit in ENTER_BANDS:
+    for label, enter_limit in enter_bands:
         lbl_sev = STATUS_SEVERITY[label]
         if lbl_sev > prev_sev:
             if up_score >= enter_limit:
                 candidate = label
                 break
         elif lbl_sev == prev_sev:
-            if smoothed_raw >= STAY_THRESHOLDS[label] or confirmed_raw >= enter_limit:
+            if smoothed_raw >= stay_thresholds[label] or confirmed_raw >= enter_limit:
                 candidate = label
                 break
         else:
             if smoothed_raw >= enter_limit:
                 candidate = label
                 break
+
+    # Cap cold-start escalation at ELEVATED until a second run confirms higher severity
+    capped_cold_start = False
+    if cold_start and STATUS_SEVERITY[candidate] > STATUS_SEVERITY["ELEVATED"]:
+        candidate = "ELEVATED"
+        capped_cold_start = True
 
     cand_sev = STATUS_SEVERITY[candidate]
     prev_freeze_runs = int(to_float(prev_trans.get("low_cov_freeze_runs")) or 0)
@@ -975,7 +993,6 @@ def classify_with_hysteresis(confirmed_raw, smoothed_raw, prev, hard_fallback, l
             frozen_low_cov = True
             low_cov_freeze_runs = prev_freeze_runs + 1
         else:
-            # Cap reached: allow step-down to proceed and mark recovery as uncertain
             low_cov_freeze_runs = prev_freeze_runs
             uncertain_recovery = True
 
@@ -994,6 +1011,7 @@ def classify_with_hysteresis(confirmed_raw, smoothed_raw, prev, hard_fallback, l
             "low_cov_freeze_runs": low_cov_freeze_runs,
             "uncertain_recovery": False,
             "cold_start": cold_start,
+            "capped_cold_start": capped_cold_start,
             "status_changed": (not cold_start) and (candidate != prev_status),
         }
 
@@ -1020,6 +1038,7 @@ def classify_with_hysteresis(confirmed_raw, smoothed_raw, prev, hard_fallback, l
             "low_cov_freeze_runs": 0,
             "uncertain_recovery": uncertain_recovery,
             "cold_start": False,
+            "capped_cold_start": False,
             "status_changed": True,
         }
 
@@ -1035,6 +1054,7 @@ def classify_with_hysteresis(confirmed_raw, smoothed_raw, prev, hard_fallback, l
         "low_cov_freeze_runs": low_cov_freeze_runs,
         "uncertain_recovery": uncertain_recovery,
         "cold_start": False,
+        "capped_cold_start": False,
         "status_changed": False,
     }
 
@@ -1088,6 +1108,9 @@ def calculate_earth_watch():
         active_weights = {}
         all_theater_fallback = True
 
+    single_sector = len(active) < 2
+    enter_bands, stay_thresholds = make_thresholds(single_sector)
+
     # Require 2 consecutive elevated runs (confirmed_raw) to cut single-run noise escalations
     prev_raw = to_float(dig(prev, "composite_raw"))
     confirmed_raw = round(min(composite_raw, prev_raw), 2) if prev_raw is not None else composite_raw
@@ -1104,12 +1127,18 @@ def calculate_earth_watch():
     )
     status, transition = classify_with_hysteresis(
         confirmed_raw, smoothed_raw, prev, hard_fallback, low_cov_only,
+        enter_bands, stay_thresholds,
     )
     transition["recent_composites"] = recent_composites
     transition["confirmed_raw"] = confirmed_raw
+    transition["elevated_thresholds"] = {
+        "enter": enter_bands[2][1],
+        "stay": stay_thresholds["ELEVATED"],
+        "single_sector": single_sector,
+    }
 
     # Show max(confirmed, smoothed) when a 2-run escalation places status above smoothed_raw's band
-    if STATUS_SEVERITY[status] > STATUS_SEVERITY[band_for_score(smoothed_raw)] and confirmed_raw > smoothed_raw:
+    if STATUS_SEVERITY[status] > STATUS_SEVERITY[band_for_score(smoothed_raw, enter_bands)] and confirmed_raw > smoothed_raw:
         display_raw = max(confirmed_raw, smoothed_raw)
     else:
         display_raw = smoothed_raw
@@ -1154,7 +1183,7 @@ def calculate_earth_watch():
     }
     log("INFO", "ENGINE",
         f"TheaterRaw={composite_raw:.2f} Confirmed={confirmed_raw:.2f} Smoothed={smoothed_raw:.2f} "
-        f"Display={composite_score} Status={status} Quality={quality['score']} "
+        f"Display={composite_score} Status={status} Single={single_sector} Quality={quality['score']} "
         f"Airspace={airspace['total_airborne']} GNSS_CI_Low={ew_gnss['max_ci_low']}")
     return result, state_payload
 
@@ -1315,10 +1344,13 @@ def append_history(data):
         data["timestamp"],
         HISTORY_SCHEMA_VERSION,
         "" if data["all_theater_fallback"] else data["composite_raw"],
+        "+".join(data["active_weights"].keys()),
+        "" if air["fallback"] or air["score"] is None else air["score"],
         "" if air["fallback"] else air["load"],
         "" if air["fallback"] else air["roles"]["isr"],
         "" if air["fallback"] else air["roles"]["tanker"],
         "" if air["fallback"] else air["roles"]["logistics"],
+        "" if ew["fallback"] or ew["score"] is None else ew["score"],
         "" if ew["fallback"] or ew["max_degraded_pct"] is None else ew["max_degraded_pct"],
         "" if ew["fallback"] or ew["max_ci_low"] is None else ew["max_ci_low"],
         "" if eq["fallback"] else eq["count_m45"],
@@ -1352,6 +1384,8 @@ def append_history(data):
 def render_text(data, t_rows, c_rows):
     q = data["data_quality"]
     tr = data["transition"]
+    th = tr.get("elevated_thresholds", {})
+    mode_tag = f" [single-sector {th.get('enter', 45):g}/{th.get('stay', 36):g}]" if th.get("single_sector") else ""
     lines = [
         "",
         "=" * 74,
@@ -1363,10 +1397,12 @@ def render_text(data, t_rows, c_rows):
         " NOTICE : Measures public transponder, seismic, solar & optional alert feeds.",
         "          Covert/transponder-off operations are invisible by design.",
         "",
-        f" THEATER STATUS : {data['status']} [Index: {data['composite_score']}/100 | Raw: {data['composite_raw']} | Confirmed: {data['confirmed_raw']} | Smoothed: {data['smoothed_raw']}]",
+        f" THEATER STATUS : {data['status']} [Index: {data['composite_score']}/100 | Raw: {data['composite_raw']} | Confirmed: {data['confirmed_raw']} | Smoothed: {data['smoothed_raw']}]{mode_tag}",
         f" DATA QUALITY   : {q['status']} [{q['score']}/100]",
         f" SUMMARY        : {data['desc']}",
     ]
+    if tr.get("capped_cold_start"):
+        lines.append(" COLD START     : Capped at ELEVATED until a second run confirms higher severity")
     if tr.get("frozen_on_low_coverage"):
         lines.append(f" HOLD           : Low GNSS coverage freeze ({tr['low_cov_freeze_runs']}/{MAX_LOW_COV_FREEZE_RUNS} runs)")
     elif tr.get("recovering"):
@@ -1461,20 +1497,26 @@ def render_html(data, t_rows, c_rows):
     esc = html_lib.escape
     q = data["data_quality"]
     tr = data["transition"]
+    th = tr.get("elevated_thresholds", {})
     score = data["composite_score"]
     css = HTML_CSS.replace("__COLOR__", data["color"])
     quality_class = "q-" + q["status"].lower()
     degraded = f" // degraded: {esc(', '.join(q['degraded_feeds']))}" if q["degraded_feeds"] else ""
     omw_link = f' &nbsp;|&nbsp; <a href="{esc(OMW_URL)}" target="_blank" rel="noopener">[Market Weather]</a>' if OMW_URL else ""
 
-    hyst_line = ""
+    notes_lines = []
+    if th.get("single_sector"):
+        notes_lines.append(f'Single-sector mode active (ELEVATED thresholds shifted to {th.get("enter", 45):g}/{th.get("stay", 36):g})')
+    if tr.get("capped_cold_start"):
+        notes_lines.append("Cold start: status capped at ELEVATED until a second run confirms higher severity")
     if tr.get("frozen_on_low_coverage"):
-        hyst_line = f'<div class="badge-sub" style="margin-top:0.4rem;">Hold: low GNSS coverage ({tr["low_cov_freeze_runs"]}/{MAX_LOW_COV_FREEZE_RUNS} runs)</div>'
+        notes_lines.append(f'Hold: low GNSS coverage ({tr["low_cov_freeze_runs"]}/{MAX_LOW_COV_FREEZE_RUNS} runs)')
     elif tr.get("recovering"):
         unc = " · uncertain (low GNSS)" if tr.get("uncertain_recovery") else ""
-        hyst_line = f'<div class="badge-sub" style="margin-top:0.4rem;">Hysteresis: recovery pending ({tr["confirmed_runs"]}/{tr["required_runs"]} runs toward {esc(tr["recovery_target"])}{unc})</div>'
+        notes_lines.append(f'Hysteresis: recovery pending ({tr["confirmed_runs"]}/{tr["required_runs"]} runs toward {esc(tr["recovery_target"])}{unc})')
     elif tr.get("uncertain_recovery"):
-        hyst_line = '<div class="badge-sub" style="margin-top:0.4rem;">Step-down completed under prolonged low GNSS coverage (uncertain)</div>'
+        notes_lines.append("Step-down completed under prolonged low GNSS coverage (uncertain)")
+    hyst_line = "".join(f'<div class="badge-sub" style="margin-top:0.35rem;">{line}</div>' for line in notes_lines)
 
     notable = data["sectors"]["airspace_east"]["notable"]
     notable_html = (
