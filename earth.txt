@@ -1,26 +1,26 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.0
- 2026-12-04 15:01 UTC // COMPLETE // VALID UNTIL 2026-12-04T16:31:18Z
+ 2026-12-04 15:48 UTC // COMPLETE // VALID UNTIL 2026-12-04T17:18:41Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 16/100 | Raw: 17.53 | Confirmed: 15.18 | Smoothed: 16.45]
+ THEATER STATUS : BASELINE [Index: 16/100 | Raw: 15.47 | Confirmed: 15.47 | Smoothed: 16.06]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
  [1] Eastern Flank Airspace  :  20/100 | Airborne: 5 (ISR: 2, Tankers: 0, Log: 1) | collecting baseline
- [2] GNSS / EW Interference  :  14/100 | Danube / West Black Sea: 14.1% [95% CI: 8.3-23.1%] (3/4 cells, 65 live)
+ [2] GNSS / EW Interference  :   9/100 | Danube / West Black Sea: 9.6% [95% CI: 5.1-17.2%] (2/4 cells, 45 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
  [1] Global Tectonic Activity:  25/100 | M4.5+ (24h): 9 | Max: M5.4 (121 km S of Unalaska, Alaska)
- [2] Space Weather           :   9/100 | Kp: 2.33 | NOAA R0 S0 G0
+ [2] Space Weather           :   6/100 | Kp: 2.0 | NOAA R0 S0 G0
 
- NOTABLE ISR/TANKER TRACKS: PLF105 (GLF5), NATO09 (E3TF)
+ NOTABLE ISR/TANKER TRACKS: NATO09 (E3TF), CHAMA26 (B350)
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
  API  : curl -sL https://earth-watch.your-subdomain.workers.dev/earth.json
