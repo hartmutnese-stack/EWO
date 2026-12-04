@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "version": "3.6.5",
-  "timestamp": "2026-12-04 05:00 UTC",
-  "generated_at": "2026-12-04T05:00:53Z",
-  "valid_until": "2026-12-04T07:30:53Z",
+  "timestamp": "2026-12-04 05:30 UTC",
+  "generated_at": "2026-12-04T05:30:42Z",
+  "valid_until": "2026-12-04T08:00:42Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 3.84,
+  "run_duration_seconds": 3.65,
   "symbol": "☀️",
-  "composite_score": 22,
-  "composite_raw": 22.95,
-  "display_score": 22,
+  "composite_score": 23,
+  "composite_raw": 23.75,
+  "display_score": 23,
   "status": "CLEAR SKIES",
   "desc": "Systemic friction minimal. Normal market conditions across macro and crypto feeds.",
   "color": "#00ff66",
@@ -86,7 +86,7 @@
     "crypto_perps": {
       "status": "NOMINAL",
       "color": "#00ff66",
-      "action": "Neutral baseline funding (+11.0% APR)."
+      "action": "Moderate derivatives bias (+4.4% APR)."
     },
     "dark_pool": {
       "status": "NOMINAL",
@@ -107,10 +107,10 @@
       "fallback": false
     },
     "crypto_leverage": {
-      "score": 42,
-      "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2242.2,
-      "dvol_index": 78.0,
+      "score": 47,
+      "btc_funding_apr": 4.4,
+      "btc_oi_mil": 2260.7,
+      "dvol_index": 78.4,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -122,10 +122,10 @@
       "fallback": false
     },
     "dollar_liquidity": {
-      "score": 22,
+      "score": 21,
       "tga_billions": 944.7,
       "tga_5d_flow": 21.1,
-      "swaps_billions": 0.12,
+      "swaps_billions": 0.0,
       "fallback": false,
       "tga_fallback": false,
       "swaps_fallback": false
@@ -152,10 +152,10 @@
       "fallback": false
     },
     "crypto_247": {
-      "score": 42,
-      "btc_funding_apr": 11.0,
-      "btc_oi_mil": 2242.2,
-      "dvol_index": 78.0,
+      "score": 47,
+      "btc_funding_apr": 4.4,
+      "btc_oi_mil": 2260.7,
+      "dvol_index": 78.4,
       "fallback": false,
       "hl_fallback": false,
       "dvol_fallback": false
@@ -167,10 +167,10 @@
       "fallback": false
     },
     "liquidity_plumbing": {
-      "score": 22,
+      "score": 21,
       "tga_billions": 944.7,
       "tga_5d_flow": 21.1,
-      "swaps_billions": 0.12,
+      "swaps_billions": 0.0,
       "fallback": false,
       "tga_fallback": false,
       "swaps_fallback": false
