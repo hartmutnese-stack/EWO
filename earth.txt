@@ -1,24 +1,24 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.0
- 2026-12-04 18:01 UTC // COMPLETE // VALID UNTIL 2026-12-04T19:31:18Z
+ 2026-12-04 18:30 UTC // COMPLETE // VALID UNTIL 2026-12-04T20:00:43Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 4/100 | Raw: 1.41 | Confirmed: 1.41 | Smoothed: 4.86]
+ THEATER STATUS : BASELINE [Index: 3/100 | Raw: 1.41 | Confirmed: 1.41 | Smoothed: 3.29]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
  [1] Eastern Flank Airspace  :   1/100 | Airborne: 1 (ISR: 0, Tankers: 0, Log: 0) | collecting baseline
- [2] GNSS / EW Interference  :   2/100 | Central Baltic: 5.9% [95% CI: 1.6-19.1%] (3/4 cells, 22 live)
+ [2] GNSS / EW Interference  :   2/100 | Kaliningrad / Suwalki: 9.1% [95% CI: 1.6-37.7%] (3/4 cells, 38 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
  [1] Global Tectonic Activity:  23/100 | M4.5+ (24h): 7 | Max: M5.4 (121 km S of Unalaska, Alaska)
- [2] Space Weather           :   6/100 | Kp: 2.0 | NOAA R0 S0 G0
+ [2] Space Weather           :   2/100 | Kp: 1.67 | NOAA R0 S0 G0
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
  API  : curl -sL https://earth-watch.your-subdomain.workers.dev/earth.json
