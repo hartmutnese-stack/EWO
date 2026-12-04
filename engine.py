@@ -2,7 +2,16 @@
 # -*- coding: utf-8 -*-
 """
 EARTH WATCH OBSERVATORY // MODULAR PLANETARY & AIRSPACE TELEMETRY
-Version: 0.1.0 (stdlib only)
+Version: 0.4.1 (stdlib only)
+
+Changes in 0.4.1:
+  - Requires 2-run confirmation (min(raw, prev_raw)) before escalating status and
+    raises ELEVATED enter/stay thresholds to 30/24 to cut noise false alarms.
+  - Fixes adsb.fi failover point endpoint to /api/v2/lat/{lat}/lon/{lon}/dist/{dist}
+    and links https://adsb.fi and https://adsb.lol in outputs.
+  - Bounds LOW_COVERAGE step-down freezes to 6 consecutive runs so night-time
+    thin civilian traffic does not lock an evening status indefinitely.
+  - Preserves existing history_legacy.csv files by appending a timestamp on rotation.
 """
 
 import csv
@@ -50,65 +59,101 @@ def env_number(name, default, cast=float, minimum=None):
     return value
 
 
-VERSION = "0.1.0"
+VERSION = "0.4.1"
 SCHEMA_VERSION = 1
-BASE_URL = os.environ.get("EWO_BASE_URL", "https://earth-watch.example.workers.dev").rstrip("/")
+HISTORY_SCHEMA_VERSION = "0.4"
+BASE_URL = os.environ.get("EWO_BASE_URL", "https://ewo.hartmut-nese.workers.dev").rstrip("/")
 REPO_URL = os.environ.get("EWO_REPO_URL", "https://github.com/your-org/earth-watch-observatory")
 OMW_URL = os.environ.get("EWO_OMW_URL", "https://omw.hartmut-nese.workers.dev")
-CONTACT = os.environ.get("EWO_CONTACT", "admin@example.org")
+CONTACT_ENV = os.environ.get("EWO_CONTACT", "").strip()
+CONTACT = CONTACT_ENV or "https://ewo.hartmut-nese.workers.dev"
+ADSB_UA = os.environ.get("EWO_ADSB_UA", "").strip() or f"EarthWatchObservatory/{VERSION} ({CONTACT})"
 ALERTS_TOKEN = os.environ.get("EWO_ALERTS_TOKEN", "").strip()
+
 VALID_FOR_HOURS = env_number("EWO_VALID_FOR_HOURS", 1.5, float, 0.1)
+STATE_MAX_AGE_HOURS = env_number("EWO_STATE_MAX_AGE_HOURS", 4.0, float, 0.1)
+RECOVERY_CONFIRMATIONS = env_number("EWO_RECOVERY_CONFIRMATIONS", 2, int, 1)
+MAX_LOW_COV_FREEZE_RUNS = env_number("EWO_MAX_LOW_COV_FREEZE_RUNS", 6, int, 1)
 MAX_JSON_BYTES = 10_000_000
 
-# Browser-like User-Agent prevents overly aggressive WAF blocks on community ADS-B APIs
-DEFAULT_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-    "Accept": "application/json",
-}
 COMPLIANT_HEADERS = {
     "User-Agent": f"EarthWatchObservatory/{VERSION} ({CONTACT})",
     "Accept": "application/json",
 }
+ADSB_HEADERS = {
+    "User-Agent": ADSB_UA,
+    "Accept": "application/json",
+}
 
+STATE_FILE = "state.json"
 HISTORY_FILE = "history.csv"
+HISTORY_LEGACY_FILE = "history_legacy.csv"
 HISTORY_HEADER = [
-    "timestamp", "composite", "airspace_load", "isr_count", "tanker_count",
-    "logistics_count", "gnss_pct", "quake_count_m45", "quake_max_mag",
-    "kp_index", "ua_oblasts_active",
+    "timestamp", "schema_ver", "composite", "airspace_load", "isr_count",
+    "tanker_count", "logistics_count", "gnss_pct", "gnss_ci_low",
+    "quake_count_m45", "quake_max_mag", "kp_index", "ua_oblasts_active",
 ]
 
-# Dynamic weights: enabled sectors are normalized by their sum so optional feeds scale cleanly
-BASE_WEIGHTS = {
-    "airspace_east": 0.35,
-    "ew_gnss": 0.25,
-    "seismic": 0.20,
-    "space_weather": 0.20,
-    "ua_alerts": 0.20,
+# Theater composite weights (normalized dynamically across active sectors with a valid score)
+THEATER_WEIGHTS = {
+    "airspace_east": 0.50,
+    "ew_gnss": 0.35,
+    "ua_alerts": 0.30,
 }
 
-QUALITY_PENALTIES = {
-    "adsb_mil": 30,
-    "adsb_gnss": 25,
-    "usgs_seismic": 20,
-    "noaa_swpc": 15,
-    "alerts_ua": 15,
+# Hysteresis bands for theater status transitions
+STATUS_SEVERITY = {"BASELINE": 0, "ELEVATED": 1, "HIGH ACTIVITY": 2, "CRITICAL": 3}
+STATUS_STYLE = {
+    "BASELINE": ("#00ff66", "Monitored Eastern Flank telemetry within routine baseline bounds."),
+    "ELEVATED": ("#ffcc00", "Moderate activity spike in one or more theater telemetry sectors."),
+    "HIGH ACTIVITY": ("#ff6600", "Sustained multi-sector elevation across Eastern Flank telemetry feeds."),
+    "CRITICAL": ("#ff0033", "Extreme simultaneous elevation across Eastern Flank airspace, EW or alert sensors."),
 }
+ENTER_BANDS = [("CRITICAL", 75.0), ("HIGH ACTIVITY", 50.0), ("ELEVATED", 30.0)]
+STAY_THRESHOLDS = {"CRITICAL": 68.0, "HIGH ACTIVITY": 44.0, "ELEVATED": 24.0}
+
+QUALITY_PENALTIES = {
+    "adsb_mil": 35,
+    "adsb_gnss": 30,
+    "alerts_ua": 20,
+    "usgs_seismic": 10,
+    "noaa_swpc": 10,
+}
+
+MIN_GLOBAL_MIL_TARGETS = 5
+MIN_GNSS_SAMPLES = 8
+GNSS_DEGRADED_NACP = 8
+GNSS_WINDOW_HOURS = 2.0
+GNSS_WINDOW_RUNS = 3
+SMOOTHING_WINDOW_RUNS = 3
+BASELINE_EXCLUDE_HOURS = 8
+TIME_BUCKET_MIN_SAMPLES = 8
 
 # Non-overlapping bounding boxes checked in order: (key, label, lat_min, lat_max, lon_min, lon_max)
 EAST_ZONES = [
-    ("black_sea", "Black Sea", 40.8, 46.6, 27.5, 41.5),
-    ("romania_flank", "Romania / Danube", 43.6, 48.5, 21.5, 29.8),
-    ("poland_flank", "Poland / East", 49.0, 54.0, 17.5, 24.5),
-    ("baltic_corridor", "Baltic / Kaliningrad", 54.0, 60.0, 15.0, 28.5),
+    ("romania_flank", "Romania / Danube", 43.6, 48.3, 22.0, 28.5),
+    ("black_sea", "Black Sea", 41.1, 46.4, 28.5, 41.5),
+    ("poland_flank", "Poland / East", 49.3, 54.0, 20.5, 24.5),
+    ("baltic_corridor", "Baltic / Kaliningrad", 54.0, 59.5, 17.5, 28.5),
 ]
 
-# GNSS monitoring circles (max 250 nm radius for public ADS-B endpoints)
-GNSS_ZONES = [
-    ("black_sea_west", "Black Sea Coast", 43.8, 28.8, 250),
-    ("baltic_suwalki", "Baltic / Suwalki", 54.6, 21.0, 250),
+# Regional ADS-B point queries (250 nm = 463 km radius); all sub-cell corners fit inside the circle
+GNSS_QUERIES = [
+    (
+        "black_sea_query", 43.2, 30.8, 250,
+        [
+            ("black_sea_south", "South Crimea / Black Sea", 41.2, 45.5, 30.5, 34.5),
+            ("danube_west", "Danube / West Black Sea", 41.2, 45.5, 26.8, 30.5),
+        ],
+    ),
+    (
+        "baltic_query", 55.5, 20.5, 250,
+        [
+            ("kaliningrad_suwalki", "Kaliningrad / Suwalki", 53.2, 56.0, 18.0, 24.2),
+            ("baltic_sea", "Central Baltic", 56.0, 58.8, 16.5, 24.2),
+        ],
+    ),
 ]
-MIN_GNSS_SAMPLES = 8
-GNSS_DEGRADED_NACP = 8
 
 # Aircraft classification heuristics for military-flagged ADS-B targets
 ISR_TYPES = {
@@ -138,6 +183,15 @@ def to_float(x):
         return None
 
 
+def median(values):
+    if not values:
+        return None
+    s = sorted(values)
+    n = len(s)
+    mid = n // 2
+    return s[mid] if n % 2 == 1 else (s[mid - 1] + s[mid]) / 2.0
+
+
 def dig(obj, *path, default=None):
     for key in path:
         try:
@@ -150,6 +204,10 @@ def dig(obj, *path, default=None):
 def parse_ts(value):
     if not value or not isinstance(value, str):
         return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+    except ValueError:
+        pass
     try:
         return datetime.strptime(value, "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
     except ValueError:
@@ -166,7 +224,7 @@ class FetchResult:
 
 
 def fetch_json(url, source, timeout=12, headers=None, retries=1):
-    req_headers = headers or DEFAULT_HEADERS
+    req_headers = headers or COMPLIANT_HEADERS
     last = FetchResult(error_type="UNKNOWN")
     for attempt in range(retries + 1):
         req = urllib.request.Request(url, headers=req_headers)
@@ -210,48 +268,148 @@ def health(status="OK", error_type=None, detail=None):
     return item
 
 
-def fetch_adsb(lol_url, fi_url, source):
-    """Query adsb.lol first and fall back to adsb.fi using the compatible readsb v2/v3 schema."""
+def fetch_adsb(lol_url, fi_url, source, min_items=0, allow_empty=False):
+    """Query adsb.lol first and fail over to adsb.fi on errors or suspiciously empty answers."""
+    last_err = "UPSTREAM_UNAVAILABLE"
+    empty_fallback = None
     for provider, url in (("adsb.lol", lol_url), ("adsb.fi", fi_url)):
-        res = fetch_json(url, f"{source}:{provider}", timeout=12)
+        res = fetch_json(url, f"{source}:{provider}", timeout=12, headers=ADSB_HEADERS)
         if res.ok and isinstance(res.data, dict):
             ac = res.data.get("ac")
             if ac is None:
                 ac = res.data.get("aircraft")
             if isinstance(ac, list):
-                return ac, provider, None
+                if len(ac) >= min_items:
+                    return ac, provider, None
+                if allow_empty and empty_fallback is None:
+                    empty_fallback = (ac, provider)
+                last_err = "EMPTY_FEED"
+                log("WARN", f"{source}:{provider}", f"small/empty feed ({len(ac)} items < {min_items})")
+            else:
+                last_err = "INVALID_RESPONSE"
+        elif res.error_type:
+            last_err = res.error_type
         time.sleep(1.1)
-    return None, None, "UPSTREAM_UNAVAILABLE"
+    if empty_fallback is not None:
+        return empty_fallback[0], empty_fallback[1], None
+    return None, None, last_err
 
 
-def load_recent_history(days=7):
-    """Load numeric columns from the last N days of history.csv for baseline comparisons."""
-    cols = {"airspace_load": [], "gnss_pct": []}
+def wilson_ci95(degraded, samples):
+    """Compute percentage and Wilson 95% confidence interval [lo, hi] in percent."""
+    if samples <= 0:
+        return None, None, None
+    z = 1.96
+    p = degraded / samples
+    z2 = z * z
+    denom = 1.0 + z2 / samples
+    center = (p + z2 / (2.0 * samples)) / denom
+    margin = (z * math.sqrt((p * (1.0 - p) + z2 / (4.0 * samples)) / samples)) / denom
+    lo = clamp(round((center - margin) * 100.0, 1), 0.0, 100.0)
+    hi = clamp(round((center + margin) * 100.0, 1), 0.0, 100.0)
+    return round(p * 100.0, 1), lo, hi
+
+
+# ==============================================================================
+# PREVIOUS STATE & TIME-BUCKET MEDIAN BASELINES
+# ==============================================================================
+def read_local_json(path):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def previous_state():
+    """Load recent state, preferring local state.json / earth.json before cache-busted remote fetch."""
+    loaders = (
+        lambda: read_local_json(STATE_FILE),
+        lambda: read_local_json("earth.json"),
+        lambda: fetch_json(
+            f"{BASE_URL}/earth.json?cb={int(time.time())}",
+            "PREVIOUS_STATE",
+            timeout=6,
+            headers={**COMPLIANT_HEADERS, "Cache-Control": "no-cache"},
+            retries=0,
+        ).data,
+    )
+    for load in loaders:
+        try:
+            prev = load()
+        except Exception:
+            prev = None
+        ts = parse_ts(dig(prev, "generated_at") or dig(prev, "timestamp"))
+        if ts and utc_now() - ts <= timedelta(hours=STATE_MAX_AGE_HOURS):
+            return prev
+    return None
+
+
+def load_history_records(days=30):
+    """Load compatible schema_ver history entries from history.csv."""
+    records = []
     if not os.path.exists(HISTORY_FILE):
-        return cols
+        return records
     cutoff = utc_now() - timedelta(days=days)
     try:
         with open(HISTORY_FILE, "r", encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f)
+            if reader.fieldnames != HISTORY_HEADER:
+                log("INFO", "HISTORY", "history.csv header differs from current schema; skipping legacy rows")
+                return records
             for row in reader:
+                if (row.get("schema_ver") or "").strip() != HISTORY_SCHEMA_VERSION:
+                    continue
                 ts = parse_ts(row.get("timestamp"))
                 if ts is None or ts < cutoff:
                     continue
-                for col in cols:
-                    val = to_float(row.get(col))
-                    if val is not None:
-                        cols[col].append(val)
+                records.append({
+                    "ts": ts,
+                    "airspace_load": to_float(row.get("airspace_load")),
+                    "gnss_ci_low": to_float(row.get("gnss_ci_low")),
+                    "ua_oblasts_active": to_float(row.get("ua_oblasts_active")),
+                })
     except OSError as exc:
         log("WARN", "HISTORY", f"could not read {HISTORY_FILE}: {exc}")
-    return cols
+    return records
 
 
-def baseline_stats(current, series):
-    if len(series) < 12:
-        return None, None
-    avg = sum(series) / len(series)
-    ratio = round(current / avg, 2) if avg > 0 else None
-    return round(avg, 2), ratio
+def compute_baseline(current, records, field, now):
+    """Compare against median of matching hour/weekday bucket, excluding the last 8 hours."""
+    if current is None or not records:
+        return None, None, "collecting"
+
+    cur_weekend = now.weekday() >= 5
+    cur_hour = now.hour
+    cutoff_recent = now - timedelta(hours=BASELINE_EXCLUDE_HOURS)
+    cutoff_7d = now - timedelta(days=7)
+    bucket = []
+    rolling_7d = []
+
+    for rec in records:
+        val = rec.get(field)
+        if val is None:
+            continue
+        ts = rec["ts"]
+        # Exclude recent hours so an ongoing escalation does not pull its own baseline up
+        if ts >= cutoff_recent:
+            continue
+        if ts >= cutoff_7d:
+            rolling_7d.append(val)
+        if (ts.weekday() >= 5) == cur_weekend:
+            hour_diff = abs(ts.hour - cur_hour)
+            if min(hour_diff, 24 - hour_diff) <= 2:
+                bucket.append(val)
+
+    if len(bucket) >= TIME_BUCKET_MIN_SAMPLES:
+        med = median(bucket)
+        ratio = round(current / med, 2) if med and med > 0 else None
+        return round(med, 2), ratio, "time_of_week_median"
+    if len(rolling_7d) >= 12:
+        med = median(rolling_7d)
+        ratio = round(current / med, 2) if med and med > 0 else None
+        return round(med, 2), ratio, "rolling_7d_median"
+    return None, None, "collecting"
 
 
 # ==============================================================================
@@ -276,21 +434,37 @@ def classify_mil_aircraft(ac):
     return "other"
 
 
-def get_airspace_east(feed_health, history):
+def score_airspace(load, baseline):
+    """Score airspace load relative to baseline when available, using a floor for quiet hours."""
+    abs_score = clamp(int(load * 2.5))
+    if baseline is None:
+        return abs_score, "absolute_warmup"
+    eff_base = max(baseline, 3.0)
+    ratio = load / eff_base
+    rel_score = clamp(int(ratio * 15) if ratio <= 1.0 else int(15 + (ratio - 1.0) * 35))
+    return clamp(int(0.70 * rel_score + 0.30 * abs_score)), "baseline_relative"
+
+
+def get_airspace_east(feed_health, records, now):
     ac_list, provider, err = fetch_adsb(
         "https://api.adsb.lol/v2/mil",
         "https://opendata.adsb.fi/api/v2/mil",
         "ADSB_MIL",
+        min_items=MIN_GLOBAL_MIL_TARGETS,
+        allow_empty=False,
     )
     if ac_list is None:
         feed_health["adsb_mil"] = health("FALLBACK", err)
         return {
-            "score": 20,
+            "score": None,
+            "score_mode": "fallback",
             "provider": "fallback",
+            "global_mil_targets": 0,
             "total_airborne": 0,
             "load": 0.0,
-            "baseline_7d": None,
-            "ratio_vs_7d": None,
+            "baseline": None,
+            "ratio_vs_baseline": None,
+            "baseline_mode": "fallback",
             "roles": {"isr": 0, "tanker": 0, "logistics": 0, "other": 0},
             "zones": {k: {"label": lbl, "count": 0, "isr": 0} for k, lbl, *_ in EAST_ZONES},
             "notable": [],
@@ -332,20 +506,24 @@ def get_airspace_east(feed_health, history):
             notable.append(f"{callsign} ({ac_type})")
 
     load = round(roles["isr"] * 3.0 + roles["tanker"] * 2.0 + roles["logistics"] * 1.0 + roles["other"] * 0.5, 1)
-    score = clamp(int(load * 5))
-    avg_7d, ratio_7d = baseline_stats(load, history.get("airspace_load", []))
-    detail = f"source: {provider}"
+    avg_base, ratio_base, base_mode = compute_baseline(load, records, "airspace_load", now)
+    score, score_mode = score_airspace(load, avg_base)
+
+    detail = f"source: {provider}; global mil: {len(ac_list)}"
     if provider != "adsb.lol":
         detail += " (failover)"
     feed_health["adsb_mil"] = health("OK", None, detail)
 
     return {
         "score": score,
+        "score_mode": score_mode,
         "provider": provider,
+        "global_mil_targets": len(ac_list),
         "total_airborne": len(seen_hex),
         "load": load,
-        "baseline_7d": avg_7d,
-        "ratio_vs_7d": ratio_7d,
+        "baseline": avg_base,
+        "ratio_vs_baseline": ratio_base,
+        "baseline_mode": base_mode,
         "roles": roles,
         "zones": zones,
         "notable": notable,
@@ -354,34 +532,72 @@ def get_airspace_east(feed_health, history):
 
 
 # ==============================================================================
-# SECTOR 2: GNSS / ELECTRONIC WARFARE INTERFERENCE PROXY
+# SECTOR 2: GNSS / EW INTERFERENCE (UNIQUE HEX UNION + WILSON 95% CI)
 # ==============================================================================
-def get_ew_gnss(feed_health, history):
-    zone_results = {}
-    valid_pcts = []
-    providers = set()
-    any_fail = False
+def valid_recent_gnss_runs(prev, now):
+    runs = dig(prev, "gnss_runs", default=[])
+    if not isinstance(runs, list):
+        return []
+    cutoff = now - timedelta(hours=GNSS_WINDOW_HOURS)
+    kept = []
+    for run in runs:
+        if not isinstance(run, dict):
+            continue
+        ts = parse_ts(run.get("ts"))
+        cells = run.get("cells")
+        if ts and ts >= cutoff and isinstance(cells, dict):
+            kept.append(run)
+    return kept[-(GNSS_WINDOW_RUNS - 1):]
 
-    for key, label, lat, lon, dist in GNSS_ZONES:
-        # Respect public ADS-B rate limits (~1 req/sec) between regional lookups
+
+def score_gnss(ci_low, baseline):
+    """Return None under low coverage; otherwise combine absolute floor with baseline ratio."""
+    if ci_low is None:
+        return None, "low_coverage"
+    abs_score = clamp(int(ci_low * 1.8))
+    if baseline is None:
+        return abs_score, "absolute_warmup"
+    eff_base = max(baseline, 5.0)
+    ratio = ci_low / eff_base
+    rel_score = clamp(int(ratio * 12) if ratio <= 1.0 else int(12 + (ratio - 1.0) * 30))
+    return clamp(int(0.50 * abs_score + 0.50 * rel_score)), "baseline_relative"
+
+
+def get_ew_gnss(feed_health, prev, records, now):
+    prior_runs = valid_recent_gnss_runs(prev, now)
+    current_cells_hex = {}
+    cell_labels = {}
+    providers = set()
+    failed_queries = 0
+
+    for query_name, lat, lon, dist, sub_cells in GNSS_QUERIES:
         time.sleep(1.1)
         ac_list, provider, err = fetch_adsb(
             f"https://api.adsb.lol/v2/point/{lat}/{lon}/{dist}",
-            f"https://opendata.adsb.fi/api/v3/lat/{lat}/lon/{lon}/dist/{dist}",
-            f"ADSB_GNSS_{key.upper()}",
+            f"https://opendata.adsb.fi/api/v2/lat/{lat}/lon/{lon}/dist/{dist}",
+            f"ADSB_GNSS_{query_name.upper()}",
+            min_items=1,
+            allow_empty=True,
         )
+        for ckey, clabel, *_ in sub_cells:
+            cell_labels[ckey] = clabel
+
         if ac_list is None:
-            any_fail = True
-            zone_results[key] = {"label": label, "samples": 0, "degraded": 0, "pct": None, "status": "FALLBACK"}
+            failed_queries += 1
             continue
 
         providers.add(provider)
-        samples = 0
-        degraded = 0
+        for ckey, _, *_ in sub_cells:
+            current_cells_hex[ckey] = {}
+
+        seen_in_query = set()
         for ac in ac_list:
             if not isinstance(ac, dict):
                 continue
-            # Restrict to civilian ADS-B targets to avoid false positives from mil/MLAT transponders
+            hex_id = str(ac.get("hex") or "").strip().lower()
+            if not hex_id or hex_id in seen_in_query:
+                continue
+            # Restrict to civilian ADS-B targets to prevent false positives from mil/MLAT transponders
             if ac.get("type") != "adsb_icao":
                 continue
             db_flags = ac.get("dbFlags") or 0
@@ -395,52 +611,205 @@ def get_ew_gnss(feed_health, history):
             nac_p = ac.get("nac_p")
             if isinstance(nac_p, bool) or not isinstance(nac_p, (int, float)):
                 continue
-            samples += 1
-            if nac_p < GNSS_DEGRADED_NACP:
-                degraded += 1
+            clat, clon = to_float(ac.get("lat")), to_float(ac.get("lon"))
+            if clat is None or clon is None:
+                continue
 
-        if samples >= MIN_GNSS_SAMPLES:
-            pct = round((degraded / samples) * 100.0, 1)
-            valid_pcts.append(pct)
-            status = "OBSERVED"
+            for ckey, _, lat_min, lat_max, lon_min, lon_max in sub_cells:
+                if lat_min <= clat <= lat_max and lon_min <= clon <= lon_max:
+                    seen_in_query.add(hex_id)
+                    current_cells_hex[ckey][hex_id] = bool(nac_p < GNSS_DEGRADED_NACP)
+                    break
+
+    all_failed = failed_queries == len(GNSS_QUERIES)
+    partial_fail = 0 < failed_queries < len(GNSS_QUERIES)
+
+    gnss_runs = prior_runs + ([{"ts": iso_utc(now), "cells": current_cells_hex}] if current_cells_hex else [])
+    gnss_runs = gnss_runs[-GNSS_WINDOW_RUNS:]
+
+    cells_out = {}
+    total_current_samples = 0
+
+    for ckey, clabel in cell_labels.items():
+        cur_map = current_cells_hex.get(ckey)
+        cur_samples = len(cur_map) if isinstance(cur_map, dict) else 0
+        total_current_samples += cur_samples
+
+        # Deduplicate across the window: mark hex degraded if degraded in any run in the cell
+        unique_hex = {}
+        runs_used = 0
+        for run in gnss_runs:
+            c_map = dig(run, "cells", ckey)
+            if isinstance(c_map, dict):
+                runs_used += 1
+                for h_id, is_deg in c_map.items():
+                    unique_hex[h_id] = unique_hex.get(h_id, False) or bool(is_deg)
+
+        agg_samples = len(unique_hex)
+        agg_degraded = sum(1 for deg in unique_hex.values() if deg)
+
+        if cur_map is None and agg_samples < MIN_GNSS_SAMPLES:
+            cells_out[ckey] = {
+                "label": clabel, "samples": 0, "unique_samples": agg_samples,
+                "unique_degraded": agg_degraded, "runs_used": runs_used,
+                "pct": None, "ci_low": None, "ci_high": None, "status": "FALLBACK",
+            }
+            continue
+
+        if agg_samples >= MIN_GNSS_SAMPLES:
+            pct, ci_lo, ci_hi = wilson_ci95(agg_degraded, agg_samples)
+            status = "OBSERVED" if cur_map is not None else "CACHED_WINDOW"
         else:
-            pct = None
-            status = "LOW_TRAFFIC"
-        zone_results[key] = {"label": label, "samples": samples, "degraded": degraded, "pct": pct, "status": status}
+            pct = ci_lo = ci_hi = None
+            status = "LOW_COVERAGE"
 
-    all_failed = any_fail and not providers
+        cells_out[ckey] = {
+            "label": clabel,
+            "samples": cur_samples,
+            "unique_samples": agg_samples,
+            "unique_degraded": agg_degraded,
+            "runs_used": runs_used,
+            "pct": pct,
+            "ci_low": ci_lo,
+            "ci_high": ci_hi,
+            "status": status,
+        }
+
+    # Derive all peak metrics from the same cell so pct always matches [ci_low, ci_high]
+    peak_cell = max(
+        (c for c in cells_out.values() if c["ci_low"] is not None),
+        key=lambda c: c["ci_low"],
+        default=None,
+    )
+    max_pct = peak_cell["pct"] if peak_cell else None
+    max_ci_low = peak_cell["ci_low"] if peak_cell else None
+    max_ci_high = peak_cell["ci_high"] if peak_cell else None
+    peak_label = peak_cell["label"] if peak_cell else None
+
+    observed_count = sum(1 for c in cells_out.values() if c["status"] == "OBSERVED")
+    usable_count = sum(1 for c in cells_out.values() if c["ci_low"] is not None)
+
     if all_failed:
         feed_health["adsb_gnss"] = health("FALLBACK", "UPSTREAM_UNAVAILABLE")
         return {
-            "score": 15,
+            "score": None,
+            "score_mode": "fallback",
             "max_degraded_pct": None,
-            "baseline_7d": None,
-            "zones": zone_results,
+            "max_ci_low": None,
+            "max_ci_high": None,
+            "peak_cell": None,
+            "current_samples": 0,
+            "observed_cells": 0,
+            "total_cells": len(cells_out),
+            "baseline": None,
+            "baseline_mode": "fallback",
+            "zones": cells_out,
             "fallback": True,
-        }
+            "partial_fallback": False,
+        }, prior_runs
 
-    max_pct = max(valid_pcts) if valid_pcts else None
-    score = clamp(int(max_pct * 1.8)) if max_pct is not None else 0
-    avg_7d, _ = baseline_stats(max_pct, history.get("gnss_pct", [])) if max_pct is not None else (None, None)
+    avg_base, _, base_mode = compute_baseline(max_ci_low, records, "gnss_ci_low", now)
+    score, score_mode = score_gnss(max_ci_low, avg_base)
 
-    if any_fail:
-        feed_health["adsb_gnss"] = health("FALLBACK", "PARTIAL_OUTAGE", "one GNSS zone unavailable")
-    elif max_pct is None:
-        feed_health["adsb_gnss"] = health("OK", None, f"fewer than {MIN_GNSS_SAMPLES} civilian targets/zone")
+    if partial_fail:
+        feed_health["adsb_gnss"] = health(
+            "FALLBACK", "PARTIAL_OUTAGE",
+            f"{observed_count}/{len(cells_out)} sub-cells live",
+        )
+    elif observed_count == 0 or observed_count < len(cells_out) / 2:
+        feed_health["adsb_gnss"] = health(
+            "LOW_COVERAGE", None,
+            f"only {observed_count}/{len(cells_out)} sub-cells reached {MIN_GNSS_SAMPLES} unique aircraft",
+        )
     else:
-        feed_health["adsb_gnss"] = health("OK", None, f"source: {', '.join(sorted(providers))}")
+        feed_health["adsb_gnss"] = health(
+            "OK", None,
+            f"{observed_count}/{len(cells_out)} sub-cells observed; source: {', '.join(sorted(providers))}",
+        )
 
+    # Keep partial outage in the composite if at least one sub-cell yielded a score
     return {
         "score": score,
+        "score_mode": score_mode,
         "max_degraded_pct": max_pct,
-        "baseline_7d": avg_7d,
-        "zones": zone_results,
-        "fallback": any_fail,
+        "max_ci_low": max_ci_low,
+        "max_ci_high": max_ci_high,
+        "peak_cell": peak_label,
+        "current_samples": total_current_samples,
+        "observed_cells": usable_count,
+        "total_cells": len(cells_out),
+        "baseline": avg_base,
+        "baseline_mode": base_mode,
+        "zones": cells_out,
+        "fallback": False,
+        "partial_fallback": partial_fail,
+    }, gnss_runs
+
+
+# ==============================================================================
+# SECTOR 3 (OPTIONAL): UKRAINE AIR RAID ALERTS (ALERTS.IN.UA)
+# ==============================================================================
+def score_ua_alerts(active_oblasts, baseline):
+    """Score active Ukrainian oblast alerts relative to baseline when available."""
+    abs_score = clamp(int(active_oblasts * 2.5))
+    if baseline is None:
+        return abs_score, "absolute_warmup"
+    eff_base = max(baseline, 3.0)
+    ratio = active_oblasts / eff_base
+    rel_score = clamp(int(ratio * 15) if ratio <= 1.0 else int(15 + (ratio - 1.0) * 35))
+    return clamp(int(0.65 * rel_score + 0.35 * abs_score)), "baseline_relative"
+
+
+def get_ua_alerts(feed_health, records, now):
+    if not ALERTS_TOKEN:
+        feed_health["alerts_ua"] = health("DISABLED", None, "EWO_ALERTS_TOKEN not set")
+        return None
+
+    headers = {**COMPLIANT_HEADERS, "Authorization": f"Bearer {ALERTS_TOKEN}"}
+    res = fetch_json("https://api.alerts.in.ua/v1/alerts/active.json", "ALERTS_UA", timeout=10, headers=headers)
+    if not res.ok:
+        feed_health["alerts_ua"] = health("FALLBACK", res.error_type)
+        return {
+            "score": None, "score_mode": "fallback", "active_oblasts": None,
+            "air_raids": None, "baseline": None, "baseline_mode": "fallback", "fallback": True,
+        }
+
+    alerts = res.data if isinstance(res.data, list) else dig(res.data, "alerts")
+    if not isinstance(alerts, list):
+        feed_health["alerts_ua"] = health("FALLBACK", "INVALID_RESPONSE")
+        return {
+            "score": None, "score_mode": "fallback", "active_oblasts": None,
+            "air_raids": None, "baseline": None, "baseline_mode": "fallback", "fallback": True,
+        }
+
+    oblasts = set()
+    air_raids = 0
+    for item in alerts:
+        if not isinstance(item, dict):
+            continue
+        oblast_id = item.get("location_oblast_uid") or item.get("location_oblast")
+        if oblast_id:
+            oblasts.add(str(oblast_id))
+        if item.get("alert_type") == "air_raid":
+            air_raids += 1
+
+    active_oblasts = len(oblasts)
+    avg_base, _, base_mode = compute_baseline(active_oblasts, records, "ua_oblasts_active", now)
+    score, score_mode = score_ua_alerts(active_oblasts, avg_base)
+    feed_health["alerts_ua"] = health("OK")
+    return {
+        "score": score,
+        "score_mode": score_mode,
+        "active_oblasts": active_oblasts,
+        "air_raids": air_raids,
+        "baseline": avg_base,
+        "baseline_mode": base_mode,
+        "fallback": False,
     }
 
 
 # ==============================================================================
-# SECTOR 3: GLOBAL SEISMIC ACTIVITY (USGS M4.5+ 24H)
+# PLANETARY CONTEXT (SEISMIC & SPACE WEATHER - EXCLUDED FROM THEATER INDEX)
 # ==============================================================================
 def get_seismic(feed_health):
     url = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson"
@@ -449,21 +818,14 @@ def get_seismic(feed_health):
     if not isinstance(features, list):
         feed_health["usgs_seismic"] = health("FALLBACK", res.error_type or "INVALID_RESPONSE")
         return {
-            "score": 15,
-            "count_m45": 12,
-            "count_m60": 0,
-            "tsunami_flags": 0,
-            "max_mag": 5.0,
-            "top_event": "Fallback baseline",
-            "fallback": True,
+            "score": None, "count_m45": None, "count_m60": None, "tsunami_flags": None,
+            "max_mag": None, "top_event": "Unavailable", "fallback": True,
         }
 
     count_m45 = len(features)
-    count_m60 = 0
-    tsunami_flags = 0
+    count_m60 = tsunami_flags = 0
     max_mag = 0.0
     top_event = "None"
-
     for feat in features:
         props = feat.get("properties") if isinstance(feat, dict) else None
         if not isinstance(props, dict):
@@ -479,24 +841,16 @@ def get_seismic(feed_health):
             max_mag = mag
             top_event = str(props.get("place") or "Unknown location")
 
-    # Scale combines peak magnitude, major quakes, tsunami flags, and 24h event count
     mag_term = max(0.0, max_mag - 4.5) * 20.0
     score = clamp(int(mag_term + count_m60 * 15 + tsunami_flags * 25 + min(count_m45, 30) * 0.8))
     feed_health["usgs_seismic"] = health("OK")
     return {
-        "score": score,
-        "count_m45": count_m45,
-        "count_m60": count_m60,
-        "tsunami_flags": tsunami_flags,
-        "max_mag": round(max_mag, 1),
-        "top_event": top_event,
-        "fallback": False,
+        "score": score, "count_m45": count_m45, "count_m60": count_m60,
+        "tsunami_flags": tsunami_flags, "max_mag": round(max_mag, 1),
+        "top_event": top_event, "fallback": False,
     }
 
 
-# ==============================================================================
-# SECTOR 4: SPACE WEATHER (NOAA SWPC KP & R/S/G SCALES)
-# ==============================================================================
 def get_space_weather(feed_health):
     kp_res = fetch_json("https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json", "NOAA_KP", timeout=10)
     sc_res = fetch_json("https://services.swpc.noaa.gov/products/noaa-scales.json", "NOAA_SCALES", timeout=10)
@@ -504,7 +858,6 @@ def get_space_weather(feed_health):
     kp = None
     if kp_res.ok and isinstance(kp_res.data, list) and kp_res.data:
         last = kp_res.data[-1]
-        # Support both the newer array-of-dicts format and legacy array-of-lists format
         if isinstance(last, dict):
             kp = to_float(last.get("Kp"))
         elif isinstance(last, list) and len(last) >= 2:
@@ -521,130 +874,251 @@ def get_space_weather(feed_health):
     fallback = kp is None or r_scale is None
     if fallback:
         feed_health["noaa_swpc"] = health("FALLBACK", kp_res.error_type or sc_res.error_type or "INVALID_RESPONSE")
-        kp = kp if kp is not None else 2.0
-        r_scale = r_scale if r_scale is not None else 0
-        s_scale = s_scale if s_scale is not None else 0
-        g_scale = g_scale if g_scale is not None else 0
-    else:
-        feed_health["noaa_swpc"] = health("OK")
+        return {
+            "score": None, "kp_index": None,
+            "r_scale": None, "s_scale": None, "g_scale": None, "fallback": True,
+        }
 
+    feed_health["noaa_swpc"] = health("OK")
     score = clamp(int(max(0.0, kp - 1.5) * 12 + max(r_scale, s_scale, g_scale) * 15))
     return {
-        "score": score,
-        "kp_index": round(kp, 2),
-        "r_scale": r_scale,
-        "s_scale": s_scale,
-        "g_scale": g_scale,
-        "fallback": fallback,
+        "score": score, "kp_index": round(kp, 2),
+        "r_scale": r_scale, "s_scale": s_scale, "g_scale": g_scale, "fallback": False,
     }
 
 
 # ==============================================================================
-# SECTOR 5 (OPTIONAL): UKRAINE AIR RAID ALERTS (ALERTS.IN.UA)
+# DATA QUALITY & CONFIRMED-UP / SLOW-DOWN STATUS HYSTERESIS
 # ==============================================================================
-def get_ua_alerts(feed_health):
-    if not ALERTS_TOKEN:
-        feed_health["alerts_ua"] = health("DISABLED", None, "EWO_ALERTS_TOKEN not set")
-        return None
-
-    headers = {**COMPLIANT_HEADERS, "Authorization": f"Bearer {ALERTS_TOKEN}"}
-    res = fetch_json("https://api.alerts.in.ua/v1/alerts/active.json", "ALERTS_UA", timeout=10, headers=headers)
-    if not res.ok:
-        feed_health["alerts_ua"] = health("FALLBACK", res.error_type)
-        return {
-            "score": 25,
-            "active_oblasts": None,
-            "air_raids": None,
-            "fallback": True,
-        }
-
-    alerts = res.data if isinstance(res.data, list) else dig(res.data, "alerts")
-    if not isinstance(alerts, list):
-        feed_health["alerts_ua"] = health("FALLBACK", "INVALID_RESPONSE")
-        return {
-            "score": 25,
-            "active_oblasts": None,
-            "air_raids": None,
-            "fallback": True,
-        }
-
-    oblasts = set()
-    air_raids = 0
-    for item in alerts:
-        if not isinstance(item, dict):
-            continue
-        oblast_id = item.get("location_oblast_uid") or item.get("location_oblast")
-        if oblast_id:
-            oblasts.add(str(oblast_id))
-        if item.get("alert_type") == "air_raid":
-            air_raids += 1
-
-    active_oblasts = len(oblasts)
-    score = clamp(int(active_oblasts * 4.5))
-    feed_health["alerts_ua"] = health("OK")
-    return {
-        "score": score,
-        "active_oblasts": active_oblasts,
-        "air_raids": air_raids,
-        "fallback": False,
-    }
-
-
-# ==============================================================================
-# DATA QUALITY & MAIN ENGINE
-# ==============================================================================
-def data_quality(feed_health):
+def data_quality(feed_health, ew_gnss):
     score = 100
-    fallback = []
+    fallback, low_cov = [], []
     for name, item in feed_health.items():
+        penalty = QUALITY_PENALTIES.get(name, 10)
         if item["status"] == "FALLBACK":
-            score -= QUALITY_PENALTIES.get(name, 10)
+            if name == "adsb_gnss" and ew_gnss.get("partial_fallback"):
+                score -= penalty // 2
+            else:
+                score -= penalty
             fallback.append(name)
+        elif item["status"] == "LOW_COVERAGE":
+            if name == "adsb_gnss":
+                obs = ew_gnss.get("observed_cells", 0)
+                score -= 20 if obs == 0 else 15
+            else:
+                score -= min(15, penalty // 2)
+            low_cov.append(name)
     score = clamp(score)
     status = "HIGH" if score >= 90 else ("MEDIUM" if score >= 70 else "LOW")
+    degraded = [n for n in feed_health if n in fallback or n in low_cov]
     return {
         "status": status,
         "score": score,
         "fallback_count": len(fallback),
-        "degraded_feeds": fallback,
+        "low_coverage_count": len(low_cov),
+        "degraded_feeds": degraded,
     }
 
 
+def band_for_score(val):
+    for label, enter_limit in ENTER_BANDS:
+        if val >= enter_limit:
+            return label
+    return "BASELINE"
+
+
+def classify_with_hysteresis(confirmed_raw, smoothed_raw, prev, hard_fallback, low_cov_only):
+    """Escalate on 2-run confirmed score; step down on smoothed score after confirmations."""
+    prev_trans = dig(prev, "transition", default={})
+    prev_status = dig(prev, "status")
+    if prev_status not in STATUS_SEVERITY:
+        prev_status = "BASELINE"
+        cold_start = True
+    else:
+        cold_start = False
+
+    up_score = max(confirmed_raw, smoothed_raw)
+    prev_sev = STATUS_SEVERITY[prev_status]
+
+    candidate = "BASELINE"
+    for label, enter_limit in ENTER_BANDS:
+        lbl_sev = STATUS_SEVERITY[label]
+        if lbl_sev > prev_sev:
+            if up_score >= enter_limit:
+                candidate = label
+                break
+        elif lbl_sev == prev_sev:
+            if smoothed_raw >= STAY_THRESHOLDS[label] or confirmed_raw >= enter_limit:
+                candidate = label
+                break
+        else:
+            if smoothed_raw >= enter_limit:
+                candidate = label
+                break
+
+    cand_sev = STATUS_SEVERITY[candidate]
+    prev_freeze_runs = int(to_float(prev_trans.get("low_cov_freeze_runs")) or 0)
+    wants_step_down = (not cold_start) and (cand_sev < prev_sev)
+
+    # Hard outages always block step-downs; low GNSS coverage blocks up to MAX_LOW_COV_FREEZE_RUNS
+    frozen_fallback = False
+    frozen_low_cov = False
+    uncertain_recovery = False
+    low_cov_freeze_runs = 0
+
+    if wants_step_down and hard_fallback:
+        candidate = prev_status
+        frozen_fallback = True
+    elif wants_step_down and low_cov_only:
+        if prev_freeze_runs < MAX_LOW_COV_FREEZE_RUNS:
+            candidate = prev_status
+            frozen_low_cov = True
+            low_cov_freeze_runs = prev_freeze_runs + 1
+        else:
+            # Cap reached: allow step-down to proceed and mark recovery as uncertain
+            low_cov_freeze_runs = prev_freeze_runs
+            uncertain_recovery = True
+
+    cand_sev = STATUS_SEVERITY[candidate]
+
+    if cold_start or cand_sev >= prev_sev:
+        return candidate, {
+            "previous_status": prev_status,
+            "candidate_status": candidate,
+            "required_runs": RECOVERY_CONFIRMATIONS,
+            "confirmed_runs": 0,
+            "recovering": False,
+            "recovery_target": None,
+            "frozen_on_fallback": frozen_fallback,
+            "frozen_on_low_coverage": frozen_low_cov,
+            "low_cov_freeze_runs": low_cov_freeze_runs,
+            "uncertain_recovery": False,
+            "cold_start": cold_start,
+            "status_changed": (not cold_start) and (candidate != prev_status),
+        }
+
+    streak = 0
+    target = candidate
+    if prev_trans.get("recovering") and prev_trans.get("previous_status") == prev_status:
+        streak = int(to_float(prev_trans.get("confirmed_runs")) or 0)
+        old_target = prev_trans.get("recovery_target")
+        if old_target in STATUS_SEVERITY and STATUS_SEVERITY[old_target] > STATUS_SEVERITY[target]:
+            target = old_target
+    streak += 1
+
+    if streak >= RECOVERY_CONFIRMATIONS:
+        done = streak if target == candidate else 0
+        return target, {
+            "previous_status": prev_status,
+            "candidate_status": candidate,
+            "required_runs": RECOVERY_CONFIRMATIONS,
+            "confirmed_runs": done,
+            "recovering": False,
+            "recovery_target": None,
+            "frozen_on_fallback": False,
+            "frozen_on_low_coverage": False,
+            "low_cov_freeze_runs": 0,
+            "uncertain_recovery": uncertain_recovery,
+            "cold_start": False,
+            "status_changed": True,
+        }
+
+    return prev_status, {
+        "previous_status": prev_status,
+        "candidate_status": candidate,
+        "required_runs": RECOVERY_CONFIRMATIONS,
+        "confirmed_runs": streak,
+        "recovering": True,
+        "recovery_target": target,
+        "frozen_on_fallback": False,
+        "frozen_on_low_coverage": False,
+        "low_cov_freeze_runs": low_cov_freeze_runs,
+        "uncertain_recovery": uncertain_recovery,
+        "cold_start": False,
+        "status_changed": False,
+    }
+
+
+# ==============================================================================
+# MAIN ENGINE
+# ==============================================================================
 def calculate_earth_watch():
     started = utc_now()
-    history = load_recent_history(days=7)
+    if not CONTACT_ENV:
+        log("WARN", "CONFIG", "EWO_CONTACT not set; using default project URL in User-Agent")
+
+    prev = previous_state()
+    records = load_history_records(days=30)
     feed_health = {}
 
+    airspace = get_airspace_east(feed_health, records, started)
+    ew_gnss, gnss_runs = get_ew_gnss(feed_health, prev, records, started)
     sectors = {
-        "airspace_east": get_airspace_east(feed_health, history),
-        "ew_gnss": get_ew_gnss(feed_health, history),
-        "seismic": get_seismic(feed_health),
-        "space_weather": get_space_weather(feed_health),
+        "airspace_east": airspace,
+        "ew_gnss": ew_gnss,
     }
-    ua_data = get_ua_alerts(feed_health)
+    ua_data = get_ua_alerts(feed_health, records, started)
     if ua_data is not None:
         sectors["ua_alerts"] = ua_data
 
-    # Normalize weights across currently enabled sectors
-    weight_sum = sum(BASE_WEIGHTS[k] for k in sectors)
-    composite = round(sum(sectors[k]["score"] * BASE_WEIGHTS[k] for k in sectors) / weight_sum, 2)
-    composite_score = int(math.floor(composite + 1e-9))
-    quality = data_quality(feed_health)
+    context = {
+        "seismic": get_seismic(feed_health),
+        "space_weather": get_space_weather(feed_health),
+    }
 
-    if composite < 25:
-        status, color = "BASELINE", "#00ff66"
-        desc = "Monitored global and Eastern Flank telemetry within routine baseline bounds."
-    elif composite < 50:
-        status, color = "ELEVATED", "#ffcc00"
-        desc = "Moderate activity spike in one or more airspace, EW, tectonic or solar sectors."
-    elif composite < 75:
-        status, color = "HIGH ACTIVITY", "#ff6600"
-        desc = "Sustained multi-sector elevation across monitored public telemetry feeds."
+    # Exclude fallback or low-coverage sectors (score is None) from weight normalization
+    active = [k for k in sectors if not sectors[k]["fallback"] and sectors[k]["score"] is not None]
+    prev_recent = dig(prev, "transition", "recent_composites", default=[])
+    recent_composites = [to_float(x) for x in prev_recent if to_float(x) is not None] if isinstance(prev_recent, list) else []
+
+    if active:
+        weight_sum = sum(THEATER_WEIGHTS[k] for k in active)
+        composite_raw = round(sum(sectors[k]["score"] * THEATER_WEIGHTS[k] for k in active) / weight_sum, 2)
+        recent_composites = (recent_composites + [composite_raw])[-SMOOTHING_WINDOW_RUNS:]
+        smoothed_raw = round(sum(recent_composites) / len(recent_composites), 2)
+        active_weights = {k: round(THEATER_WEIGHTS[k] / weight_sum, 3) for k in active}
+        all_theater_fallback = False
     else:
-        status, color = "CRITICAL", "#ff0033"
-        desc = "Extreme simultaneous activity across multiple planetary and regional sensors."
+        # Hold the last valid smoothed score when no theater sector has a usable score
+        held = to_float(dig(prev, "smoothed_raw"))
+        if held is None:
+            held = to_float(dig(prev, "composite_raw")) or 0.0
+        composite_raw = round(held, 2)
+        smoothed_raw = round(held, 2)
+        active_weights = {}
+        all_theater_fallback = True
 
+    # Require 2 consecutive elevated runs (confirmed_raw) to cut single-run noise escalations
+    prev_raw = to_float(dig(prev, "composite_raw"))
+    confirmed_raw = round(min(composite_raw, prev_raw), 2) if prev_raw is not None else composite_raw
+
+    hard_fallback = (
+        airspace["fallback"]
+        or airspace["score"] is None
+        or ew_gnss["fallback"]
+        or bool(ew_gnss.get("partial_fallback"))
+    )
+    low_cov_only = (
+        not hard_fallback
+        and (ew_gnss["score"] is None or feed_health.get("adsb_gnss", {}).get("status") == "LOW_COVERAGE")
+    )
+    status, transition = classify_with_hysteresis(
+        confirmed_raw, smoothed_raw, prev, hard_fallback, low_cov_only,
+    )
+    transition["recent_composites"] = recent_composites
+    transition["confirmed_raw"] = confirmed_raw
+
+    # Show max(confirmed, smoothed) when a 2-run escalation places status above smoothed_raw's band
+    if STATUS_SEVERITY[status] > STATUS_SEVERITY[band_for_score(smoothed_raw)] and confirmed_raw > smoothed_raw:
+        display_raw = max(confirmed_raw, smoothed_raw)
+    else:
+        display_raw = smoothed_raw
+    composite_score = int(math.floor(display_raw + 1e-9))
+
+    color, desc = STATUS_STYLE[status]
+    quality = data_quality(feed_health, ew_gnss)
     generated = utc_now()
+
     result = {
         "schema_version": SCHEMA_VERSION,
         "version": VERSION,
@@ -654,19 +1128,35 @@ def calculate_earth_watch():
         "run_status": "COMPLETE" if not quality["degraded_feeds"] else "DEGRADED",
         "run_duration_seconds": round((generated - started).total_seconds(), 2),
         "composite_score": composite_score,
-        "composite_raw": composite,
+        "composite_raw": composite_raw,
+        "confirmed_raw": confirmed_raw,
+        "smoothed_raw": smoothed_raw,
+        "display_raw": display_raw,
+        "all_theater_fallback": all_theater_fallback,
         "status": status,
         "desc": desc,
         "color": color,
         "data_quality": quality,
         "feed_health": feed_health,
-        "active_weights": {k: round(BASE_WEIGHTS[k] / weight_sum, 3) for k in sectors},
+        "transition": transition,
+        "active_weights": active_weights,
         "sectors": sectors,
+        "context": context,
+    }
+    state_payload = {
+        "version": VERSION,
+        "generated_at": result["generated_at"],
+        "composite_raw": composite_raw,
+        "smoothed_raw": smoothed_raw,
+        "status": status,
+        "transition": transition,
+        "gnss_runs": gnss_runs,
     }
     log("INFO", "ENGINE",
-        f"Composite={composite:.2f} Status={status} Quality={quality['score']} "
-        f"Airspace={sectors['airspace_east']['total_airborne']} GNSS={sectors['ew_gnss']['max_degraded_pct']}")
-    return result
+        f"TheaterRaw={composite_raw:.2f} Confirmed={confirmed_raw:.2f} Smoothed={smoothed_raw:.2f} "
+        f"Display={composite_score} Status={status} Quality={quality['score']} "
+        f"Airspace={airspace['total_airborne']} GNSS_CI_Low={ew_gnss['max_ci_low']}")
+    return result, state_payload
 
 
 # ==============================================================================
@@ -682,29 +1172,38 @@ def zone_color(score):
     return "#9e1c2c"
 
 
+def fmt_gnss_cell(cell):
+    if cell["status"] == "FALLBACK":
+        return "fallback"
+    if cell["pct"] is None:
+        return f"low ({cell['unique_samples']})"
+    return f"{cell['pct']}% [{cell['ci_low']}-{cell['ci_high']}%]"
+
+
 def render_sector_svg(sectors):
     """Render a schematic inline SVG of the Eastern Flank sectors plus the unmonitored zone."""
     air = sectors["airspace_east"]
     ew = sectors["ew_gnss"]
     zones = air["zones"]
-    ew_zones = ew["zones"]
+    ew_cells = ew["zones"]
 
-    def box_style(air_key, gnss_key=None):
+    def air_box(air_key, gnss_keys=()):
         z = zones[air_key]
-        local_score = clamp(int((z["isr"] * 3.0 + z["count"] * 0.8) * 6))
-        if gnss_key and ew_zones[gnss_key]["pct"] is not None:
-            local_score = max(local_score, clamp(int(ew_zones[gnss_key]["pct"] * 1.8)))
+        local_score = clamp(int((z["isr"] * 3.0 + z["count"] * 0.8) * 4))
+        for gkey in gnss_keys:
+            c = ew_cells.get(gkey)
+            if c and c.get("ci_low") is not None:
+                local_score = max(local_score, clamp(int(c["ci_low"] * 1.8)))
         return zone_color(local_score), z["count"], z["isr"]
 
-    bs_col, bs_cnt, bs_isr = box_style("black_sea", "black_sea_west")
-    ro_col, ro_cnt, ro_isr = box_style("romania_flank")
-    pl_col, pl_cnt, pl_isr = box_style("poland_flank")
-    ba_col, ba_cnt, ba_isr = box_style("baltic_corridor", "baltic_suwalki")
+    bs_col, bs_cnt, bs_isr = air_box("black_sea", ("black_sea_south",))
+    ro_col, ro_cnt, ro_isr = air_box("romania_flank", ("danube_west",))
+    pl_col, pl_cnt, pl_isr = air_box("poland_flank")
+    ba_col, ba_cnt, ba_isr = air_box("baltic_corridor", ("kaliningrad_suwalki", "baltic_sea"))
 
-    gnss_bs = ew_zones["black_sea_west"]["pct"]
-    gnss_ba = ew_zones["baltic_suwalki"]["pct"]
-    gnss_bs_txt = f"{gnss_bs}% GNSS" if gnss_bs is not None else "GNSS low sample"
-    gnss_ba_txt = f"{gnss_ba}% GNSS" if gnss_ba is not None else "GNSS low sample"
+    gnss_kal = fmt_gnss_cell(ew_cells["kaliningrad_suwalki"])
+    gnss_bs = fmt_gnss_cell(ew_cells["black_sea_south"])
+    gnss_dan = fmt_gnss_cell(ew_cells["danube_west"])
 
     ua = sectors.get("ua_alerts")
     ua_txt = "UNMONITORED (NO CIVIL ADS-B)"
@@ -715,35 +1214,37 @@ def render_sector_svg(sectors):
 
     return f"""
     <div class="posture-card">
-        <div class="posture-title">Eastern Flank Schematic // Public ADS-B Perimeter &amp; Blind Spot</div>
-        <svg viewBox="0 0 720 260" width="100%" style="display:block;max-width:720px;margin:auto;font-family:monospace;">
-            <rect x="0" y="0" width="720" height="260" rx="6" fill="#090b0e"/>
+        <div class="posture-title">Eastern Flank Schematic // Public ADS-B Perimeter &amp; EW Sub-Cells</div>
+        <svg viewBox="0 0 720 265" width="100%" style="display:block;max-width:720px;margin:auto;font-family:monospace;">
+            <rect x="0" y="0" width="720" height="265" rx="6" fill="#090b0e"/>
             <!-- Baltic / Kaliningrad -->
-            <rect x="40" y="20" width="210" height="80" rx="4" fill="{ba_col}" fill-opacity="0.35" stroke="{ba_col}" stroke-width="1.5"/>
-            <text x="52" y="42" fill="#e2e8f0" font-size="12" font-weight="bold">BALTIC / KALININGRAD</text>
-            <text x="52" y="62" fill="#cbd5e0" font-size="11">Mil: {ba_cnt} (ISR: {ba_isr})</text>
-            <text x="52" y="80" fill="#a0aec0" font-size="11">{html_lib.escape(gnss_ba_txt)}</text>
+            <rect x="40" y="18" width="235" height="82" rx="4" fill="{ba_col}" fill-opacity="0.35" stroke="{ba_col}" stroke-width="1.5"/>
+            <text x="52" y="39" fill="#e2e8f0" font-size="12" font-weight="bold">BALTIC / KALININGRAD</text>
+            <text x="52" y="58" fill="#cbd5e0" font-size="11">Mil: {ba_cnt} (ISR: {ba_isr})</text>
+            <text x="52" y="77" fill="#a0aec0" font-size="10">Suwalki GNSS: {html_lib.escape(gnss_kal)}</text>
 
             <!-- Poland East -->
-            <rect x="40" y="112" width="170" height="120" rx="4" fill="{pl_col}" fill-opacity="0.35" stroke="{pl_col}" stroke-width="1.5"/>
+            <rect x="40" y="112" width="170" height="130" rx="4" fill="{pl_col}" fill-opacity="0.35" stroke="{pl_col}" stroke-width="1.5"/>
             <text x="52" y="136" fill="#e2e8f0" font-size="12" font-weight="bold">POLAND / EAST</text>
             <text x="52" y="158" fill="#cbd5e0" font-size="11">Mil: {pl_cnt} (ISR: {pl_isr})</text>
-            <text x="52" y="178" fill="#718096" font-size="10">Rzeszow corridor</text>
+            <text x="52" y="178" fill="#718096" font-size="10">Eastern corridor</text>
 
             <!-- Ukraine (unmonitored ADS-B blind spot) -->
-            <rect x="225" y="65" width="250" height="105" rx="4" fill="{ua_col}" stroke="#4a5568" stroke-dasharray="5,4" stroke-width="1.5"/>
-            <text x="350" y="112" text-anchor="middle" fill="#a0aec0" font-size="12" font-weight="bold">UKRAINE AIRSPACE</text>
-            <text x="350" y="132" text-anchor="middle" fill="#718096" font-size="10">{html_lib.escape(ua_txt)}</text>
+            <rect x="225" y="65" width="250" height="102" rx="4" fill="{ua_col}" stroke="#4a5568" stroke-dasharray="5,4" stroke-width="1.5"/>
+            <text x="350" y="110" text-anchor="middle" fill="#a0aec0" font-size="12" font-weight="bold">UKRAINE AIRSPACE</text>
+            <text x="350" y="130" text-anchor="middle" fill="#718096" font-size="10">{html_lib.escape(ua_txt)}</text>
 
             <!-- Romania / Danube -->
-            <rect x="225" y="182" width="180" height="60" rx="4" fill="{ro_col}" fill-opacity="0.35" stroke="{ro_col}" stroke-width="1.5"/>
-            <text x="237" y="204" fill="#e2e8f0" font-size="12" font-weight="bold">ROMANIA / DANUBE</text>
-            <text x="237" y="224" fill="#cbd5e0" font-size="11">Mil: {ro_cnt} (ISR: {ro_isr})</text>
+            <rect x="225" y="178" width="205" height="68" rx="4" fill="{ro_col}" fill-opacity="0.35" stroke="{ro_col}" stroke-width="1.5"/>
+            <text x="237" y="199" fill="#e2e8f0" font-size="12" font-weight="bold">ROMANIA / DANUBE</text>
+            <text x="237" y="218" fill="#cbd5e0" font-size="11">Mil: {ro_cnt} (ISR: {ro_isr})</text>
+            <text x="237" y="235" fill="#a0aec0" font-size="10">GNSS: {html_lib.escape(gnss_dan)}</text>
 
             <!-- Black Sea -->
-            <rect x="420" y="182" width="260" height="60" rx="4" fill="{bs_col}" fill-opacity="0.35" stroke="{bs_col}" stroke-width="1.5"/>
-            <text x="432" y="204" fill="#e2e8f0" font-size="12" font-weight="bold">BLACK SEA PERIMETER</text>
-            <text x="432" y="224" fill="#cbd5e0" font-size="11">Mil: {bs_cnt} (ISR: {bs_isr}) · {html_lib.escape(gnss_bs_txt)}</text>
+            <rect x="442" y="178" width="238" height="68" rx="4" fill="{bs_col}" fill-opacity="0.35" stroke="{bs_col}" stroke-width="1.5"/>
+            <text x="454" y="199" fill="#e2e8f0" font-size="12" font-weight="bold">BLACK SEA PERIMETER</text>
+            <text x="454" y="218" fill="#cbd5e0" font-size="11">Mil: {bs_cnt} (ISR: {bs_isr})</text>
+            <text x="454" y="235" fill="#a0aec0" font-size="10">South GNSS: {html_lib.escape(gnss_bs)}</text>
         </svg>
     </div>"""
 
@@ -751,61 +1252,94 @@ def render_sector_svg(sectors):
 def sector_rows(s):
     air = s["airspace_east"]
     ew = s["ew_gnss"]
-    eq = s["seismic"]
-    sw = s["space_weather"]
 
-    ratio_str = f" | {air['ratio_vs_7d']}x 7d avg" if air["ratio_vs_7d"] is not None else ""
-    air_val = (
-        f"Airborne: {air['total_airborne']} (ISR: {air['roles']['isr']}, "
-        f"Tankers: {air['roles']['tanker']}, Log: {air['roles']['logistics']}){ratio_str}"
-    )
-    gnss_val = (
-        f"Max degraded: {ew['max_degraded_pct']}% civilian ADS-B"
-        if ew["max_degraded_pct"] is not None
-        else "Insufficient civilian sample size"
-    )
-    eq_val = f"M4.5+ (24h): {eq['count_m45']} | Max: M{eq['max_mag']} ({eq['top_event']})"
-    sw_val = f"Kp: {sw['kp_index']} | NOAA R{sw['r_scale']} S{sw['s_scale']} G{sw['g_scale']}"
+    if air["fallback"]:
+        air_val = "Upstream unavailable (excluded from composite)"
+    else:
+        if air["ratio_vs_baseline"] is not None:
+            base_txt = f" | {air['ratio_vs_baseline']}x ({air['baseline_mode'].replace('_', ' ')})"
+        else:
+            base_txt = " | collecting baseline"
+        air_val = (
+            f"Airborne: {air['total_airborne']} (ISR: {air['roles']['isr']}, "
+            f"Tankers: {air['roles']['tanker']}, Log: {air['roles']['logistics']}){base_txt}"
+        )
+
+    if ew["fallback"]:
+        gnss_val = "Upstream unavailable (excluded from composite)"
+    elif ew["max_degraded_pct"] is not None:
+        part_tag = " [partial outage]" if ew.get("partial_fallback") else ""
+        gnss_val = (
+            f"{ew['peak_cell']}: {ew['max_degraded_pct']}% "
+            f"[95% CI: {ew['max_ci_low']}-{ew['max_ci_high']}%] "
+            f"({ew['observed_cells']}/{ew['total_cells']} cells, {ew['current_samples']} live){part_tag}"
+        )
+    else:
+        gnss_val = f"Low civilian coverage ({ew['current_samples']} live samples across sub-cells; excluded)"
 
     rows = [
         ("airspace_east", "Eastern Flank Airspace", f"Public mil ADS-B ({air['provider']})", air_val, air["score"], air["fallback"]),
-        ("ew_gnss", "GNSS / EW Interference", "Civilian ADS-B NACp < 8 (Black Sea & Baltic)", gnss_val, ew["score"], ew["fallback"]),
-        ("seismic", "Global Tectonic Activity", "USGS M4.5+ 24h GeoJSON", eq_val, eq["score"], eq["fallback"]),
-        ("space_weather", "Space Weather", "NOAA SWPC Kp & R/S/G scales", sw_val, sw["score"], sw["fallback"]),
+        ("ew_gnss", "GNSS / EW Interference", "Civilian ADS-B NACp < 8 (unique hex)", gnss_val, ew["score"], ew["fallback"] or ew.get("partial_fallback")),
     ]
     if "ua_alerts" in s:
         ua = s["ua_alerts"]
         ua_val = (
             f"Active oblasts: {ua['active_oblasts']} (air raids: {ua['air_raids']})"
-            if not ua["fallback"] else "Fallback baseline"
+            if not ua["fallback"] else "Upstream unavailable (excluded from composite)"
         )
         rows.append(("ua_alerts", "Ukraine Air Alerts", "alerts.in.ua active feed", ua_val, ua["score"], ua["fallback"]))
     return rows
 
 
+def context_rows(ctx):
+    eq = ctx["seismic"]
+    sw = ctx["space_weather"]
+    eq_val = "Upstream unavailable" if eq["fallback"] else f"M4.5+ (24h): {eq['count_m45']} | Max: M{eq['max_mag']} ({eq['top_event']})"
+    sw_val = "Upstream unavailable" if sw["fallback"] else f"Kp: {sw['kp_index']} | NOAA R{sw['r_scale']} S{sw['s_scale']} G{sw['g_scale']}"
+    return [
+        ("seismic", "Global Tectonic Activity", "USGS M4.5+ 24h GeoJSON", eq_val, eq["score"], eq["fallback"]),
+        ("space_weather", "Space Weather", "NOAA SWPC Kp & R/S/G scales", sw_val, sw["score"], sw["fallback"]),
+    ]
+
+
 def append_history(data):
     s = data["sectors"]
+    ctx = data["context"]
     air = s["airspace_east"]
     ew = s["ew_gnss"]
-    eq = s["seismic"]
-    sw = s["space_weather"]
+    eq = ctx["seismic"]
+    sw = ctx["space_weather"]
     ua = s.get("ua_alerts")
 
     row = [
         data["timestamp"],
-        data["composite_raw"],
+        HISTORY_SCHEMA_VERSION,
+        "" if data["all_theater_fallback"] else data["composite_raw"],
         "" if air["fallback"] else air["load"],
         "" if air["fallback"] else air["roles"]["isr"],
         "" if air["fallback"] else air["roles"]["tanker"],
         "" if air["fallback"] else air["roles"]["logistics"],
         "" if ew["fallback"] or ew["max_degraded_pct"] is None else ew["max_degraded_pct"],
+        "" if ew["fallback"] or ew["max_ci_low"] is None else ew["max_ci_low"],
         "" if eq["fallback"] else eq["count_m45"],
         "" if eq["fallback"] else eq["max_mag"],
         "" if sw["fallback"] else sw["kp_index"],
         "" if (ua is None or ua["fallback"] or ua["active_oblasts"] is None) else ua["active_oblasts"],
     ]
 
+    # Rotate legacy history.csv safely without overwriting an existing archive file
     exists = os.path.exists(HISTORY_FILE) and os.path.getsize(HISTORY_FILE) > 0
+    if exists:
+        with open(HISTORY_FILE, "r", encoding="utf-8", newline="") as f:
+            header = next(csv.reader(f), None)
+        if header != HISTORY_HEADER:
+            backup = HISTORY_LEGACY_FILE
+            if os.path.exists(backup):
+                backup = f"history_legacy_{utc_now().strftime('%Y%m%d_%H%M%S')}.csv"
+            log("INFO", "HISTORY", f"rotating incompatible {HISTORY_FILE} to {backup}")
+            os.replace(HISTORY_FILE, backup)
+            exists = False
+
     with open(HISTORY_FILE, "a", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         if not exists:
@@ -815,37 +1349,50 @@ def append_history(data):
         os.fsync(f.fileno())
 
 
-def render_text(data, rows):
+def render_text(data, t_rows, c_rows):
     q = data["data_quality"]
+    tr = data["transition"]
     lines = [
         "",
-        "=" * 72,
-        f" EARTH WATCH OBSERVATORY // PLANETARY & AIRSPACE TELEMETRY // v{data['version']}",
+        "=" * 74,
+        f" EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v{data['version']}",
         f" {data['timestamp']} // {data['run_status']} // VALID UNTIL {data['valid_until']}",
-        "=" * 72,
+        "=" * 74,
         "",
         " SCOPE  : Experimental OSINT & planetary telemetry observer.",
         " NOTICE : Measures public transponder, seismic, solar & optional alert feeds.",
         "          Covert/transponder-off operations are invisible by design.",
         "",
-        f" OVERALL STATUS : {data['status']} [Score: {data['composite_score']}/100]",
+        f" THEATER STATUS : {data['status']} [Index: {data['composite_score']}/100 | Raw: {data['composite_raw']} | Confirmed: {data['confirmed_raw']} | Smoothed: {data['smoothed_raw']}]",
         f" DATA QUALITY   : {q['status']} [{q['score']}/100]",
         f" SUMMARY        : {data['desc']}",
-        "",
-        " --- SECTORS ---",
     ]
-    for i, (key, title, feed, val, score, fb) in enumerate(rows, 1):
+    if tr.get("frozen_on_low_coverage"):
+        lines.append(f" HOLD           : Low GNSS coverage freeze ({tr['low_cov_freeze_runs']}/{MAX_LOW_COV_FREEZE_RUNS} runs)")
+    elif tr.get("recovering"):
+        unc = " [uncertain: low GNSS coverage]" if tr.get("uncertain_recovery") else ""
+        lines.append(f" HYSTERESIS     : Recovery pending ({tr['confirmed_runs']}/{tr['required_runs']} confirmations toward {tr['recovery_target']}){unc}")
+    elif tr.get("uncertain_recovery"):
+        lines.append(" HYSTERESIS     : Step-down completed under prolonged low GNSS coverage (uncertain)")
+    lines += ["", " --- THEATER SECTORS (IN COMPOSITE) ---"]
+    for i, (key, title, feed, val, score, fb) in enumerate(t_rows, 1):
         tag = " [fallback]" if fb else ""
-        lines.append(f" [{i}] {title:<24}: {score:>3}/100 | {val}{tag}")
+        score_txt = "  n/a" if score is None else f"{score:>3}/100"
+        lines.append(f" [{i}] {title:<24}: {score_txt} | {val}{tag}")
+    lines += ["", " --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---"]
+    for i, (key, title, feed, val, score, fb) in enumerate(c_rows, 1):
+        tag = " [fallback]" if fb else ""
+        score_txt = "  n/a" if score is None else f"{score:>3}/100"
+        lines.append(f" [{i}] {title:<24}: {score_txt} | {val}{tag}")
     notable = data["sectors"]["airspace_east"]["notable"]
     if notable:
         lines += ["", f" NOTABLE ISR/TANKER TRACKS: {', '.join(notable)}"]
     lines += [
         "",
-        " ATTRIBUTION: ADS-B data via adsb.lol / adsb.fi (ODbL 1.0); USGS; NOAA SWPC.",
+        " ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.",
         f" API  : curl -sL {BASE_URL}/earth.json",
         f" REPO : {REPO_URL}",
-        "=" * 72,
+        "=" * 74,
         "",
     ]
     return "\n".join(lines)
@@ -883,7 +1430,7 @@ HTML_CSS = """
         .q-high { color: #00ff66; } .q-medium { color: #ffcc00; } .q-low { color: #ff6600; }
         .posture-card { border: 1px solid #2d3748; background: #0d1117; padding: 1.25rem; margin-bottom: 1.5rem; border-radius: 4px; }
         .posture-title { font-size: 0.9rem; font-weight: bold; color: #e2e8f0; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px dashed #2d3748; padding-bottom: 0.5rem; margin-bottom: 0.9rem; }
-        .table-container { width: 100%; overflow-x: auto; border: 1px solid #1a202c; border-radius: 4px; }
+        .table-container { width: 100%; overflow-x: auto; border: 1px solid #1a202c; border-radius: 4px; margin-bottom: 1.5rem; }
         .table { width: 100%; border-collapse: collapse; min-width: 640px; }
         .table td, .table th { padding: 0.75rem 0.6rem; text-align: left; border-bottom: 1px solid #1a202c; }
         .table th { color: #718096; font-size: 0.8rem; text-transform: uppercase; background: #0d1117; }
@@ -896,29 +1443,42 @@ HTML_CSS = """
 """
 
 
-def render_html(data, rows):
+def render_table_rows(rows):
+    esc = html_lib.escape
+    return "".join(
+        f"""
+                <tr>
+                    <td><strong>{i}. {esc(title)}</strong></td>
+                    <td>{esc(feed)}</td>
+                    <td>{esc(val)}{'<span class="tag-fallback">[fallback]</span>' if fb else ''}</td>
+                    <td><span class="score-pill">{'n/a' if pscore is None else f'{pscore}/100'}</span></td>
+                </tr>"""
+        for i, (key, title, feed, val, pscore, fb) in enumerate(rows, 1)
+    )
+
+
+def render_html(data, t_rows, c_rows):
     esc = html_lib.escape
     q = data["data_quality"]
+    tr = data["transition"]
     score = data["composite_score"]
     css = HTML_CSS.replace("__COLOR__", data["color"])
     quality_class = "q-" + q["status"].lower()
     degraded = f" // degraded: {esc(', '.join(q['degraded_feeds']))}" if q["degraded_feeds"] else ""
     omw_link = f' &nbsp;|&nbsp; <a href="{esc(OMW_URL)}" target="_blank" rel="noopener">[Market Weather]</a>' if OMW_URL else ""
 
-    rows_html = "".join(
-        f"""
-                <tr>
-                    <td><strong>{i}. {esc(title)}</strong></td>
-                    <td>{esc(feed)}</td>
-                    <td>{esc(val)}{'<span class="tag-fallback">[fallback]</span>' if fb else ''}</td>
-                    <td><span class="score-pill">{pscore}/100</span></td>
-                </tr>"""
-        for i, (key, title, feed, val, pscore, fb) in enumerate(rows, 1)
-    )
+    hyst_line = ""
+    if tr.get("frozen_on_low_coverage"):
+        hyst_line = f'<div class="badge-sub" style="margin-top:0.4rem;">Hold: low GNSS coverage ({tr["low_cov_freeze_runs"]}/{MAX_LOW_COV_FREEZE_RUNS} runs)</div>'
+    elif tr.get("recovering"):
+        unc = " · uncertain (low GNSS)" if tr.get("uncertain_recovery") else ""
+        hyst_line = f'<div class="badge-sub" style="margin-top:0.4rem;">Hysteresis: recovery pending ({tr["confirmed_runs"]}/{tr["required_runs"]} runs toward {esc(tr["recovery_target"])}{unc})</div>'
+    elif tr.get("uncertain_recovery"):
+        hyst_line = '<div class="badge-sub" style="margin-top:0.4rem;">Step-down completed under prolonged low GNSS coverage (uncertain)</div>'
 
     notable = data["sectors"]["airspace_east"]["notable"]
     notable_html = (
-        f'<div class="badge-sub" style="margin-top:0.8rem;">Notable ISR / Tanker tracks observed: {esc(", ".join(notable))}</div>'
+        f'<div class="badge-sub" style="margin-bottom:1.5rem;">Notable ISR / Tanker tracks observed: {esc(", ".join(notable))}</div>'
         if notable else ""
     )
     svg_html = render_sector_svg(data["sectors"])
@@ -945,28 +1505,41 @@ def render_html(data, rows):
     </div>
 
     <div class="status-box">
-        <div class="status-title">{esc(data['status'])} (INDEX: {score}/100)</div>
+        <div class="status-title">{esc(data['status'])} (THEATER INDEX: {score}/100)</div>
         <div class="status-desc">{esc(data['desc'])}</div>
+        <div class="badge-sub" style="margin-top:0.4rem;">Raw: {data['composite_raw']} · Confirmed: {data['confirmed_raw']} · 3-run smoothed: {data['smoothed_raw']}</div>
+        {hyst_line}
         <div class="quality {quality_class}">DATA QUALITY: {esc(q['status'])} ({q['score']}/100){degraded}</div>
     </div>
 
     {svg_html}
 
-    <h3>MONITORED GLOBAL SECTORS</h3>
+    <h3>THEATER SECTORS (IN COMPOSITE INDEX)</h3>
     <div class="table-container">
         <table class="table">
             <thead>
                 <tr><th>Sector</th><th>Public Telemetry Source</th><th>Live Observation</th><th>Activity Index</th></tr>
             </thead>
-            <tbody>{rows_html}
+            <tbody>{render_table_rows(t_rows)}
             </tbody>
         </table>
     </div>
     {notable_html}
 
+    <h3>PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX)</h3>
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr><th>Context Feed</th><th>Source</th><th>Live Observation</th><th>Context Score</th></tr>
+            </thead>
+            <tbody>{render_table_rows(c_rows)}
+            </tbody>
+        </table>
+    </div>
+
     <div class="footer">
         Open planetary telemetry built with Python stdlib, GitHub Actions and Cloudflare Workers.<br>
-        ATTRIBUTION: ADS-B data from adsb.lol / adsb.fi (ODbL 1.0); Seismic GeoJSON from USGS; Space Weather from NOAA SWPC.<br>
+        ATTRIBUTION: ADS-B data via <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (ODbL 1.0) and <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> (non-commercial); Seismic GeoJSON from USGS; Space Weather from NOAA SWPC.<br>
         CLI access: <code>curl -sL {esc(BASE_URL)}/earth.txt</code>
     </div>
 </body>
@@ -993,15 +1566,17 @@ def atomic_write(path, content):
         raise
 
 
-def export_files(data):
-    rows = sector_rows(data["sectors"])
+def export_files(data, state_payload):
+    t_rows = sector_rows(data["sectors"])
+    c_rows = context_rows(data["context"])
     outputs = {
-        "earth.txt": render_text(data, rows),
+        "earth.txt": render_text(data, t_rows, c_rows),
         "badge.svg": render_badge(data),
-        "index.html": render_html(data, rows),
+        "index.html": render_html(data, t_rows, c_rows),
         "earth.json": json.dumps(data, indent=2, ensure_ascii=False),
+        STATE_FILE: json.dumps(state_payload, indent=2, ensure_ascii=False),
     }
-    for name in ("earth.txt", "badge.svg", "index.html", "earth.json"):
+    for name in ("earth.txt", "badge.svg", "index.html", "earth.json", STATE_FILE):
         atomic_write(name, outputs[name])
     try:
         append_history(data)
@@ -1011,6 +1586,6 @@ def export_files(data):
 
 if __name__ == "__main__":
     log("INFO", "ENGINE", f"Running Earth Watch Observatory v{VERSION}")
-    snapshot = calculate_earth_watch()
-    export_files(snapshot)
+    snapshot, state = calculate_earth_watch()
+    export_files(snapshot, state)
     log("INFO", "ENGINE", f"Complete: {snapshot['composite_score']}/100 -> {snapshot['status']}")
