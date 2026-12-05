@@ -1,11 +1,11 @@
 {
   "version": "0.5.0",
-  "generated_at": "2026-12-05T04:00:52Z",
-  "composite_raw": 31.71,
-  "smoothed_raw": 30.47,
+  "generated_at": "2026-12-05T04:30:42Z",
+  "composite_raw": 26.35,
+  "smoothed_raw": 31.02,
   "status": "ELEVATED",
   "transition": {
-    "previous_status": "BASELINE",
+    "previous_status": "ELEVATED",
     "candidate_status": "ELEVATED",
     "required_runs": 2,
     "confirmed_runs": 0,
@@ -17,13 +17,13 @@
     "uncertain_recovery": false,
     "cold_start": false,
     "capped_cold_start": false,
-    "status_changed": true,
+    "status_changed": false,
     "recent_composites": [
-      24.71,
       35.0,
-      31.71
+      31.71,
+      26.35
     ],
-    "confirmed_raw": 31.71,
+    "confirmed_raw": 26.35,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -31,31 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-05T03:00:47Z",
-      "cells": {
-        "black_sea_south": {
-          "4ba9d4": true,
-          "8966c4": false,
-          "4ba9d0": true
-        },
-        "danube_west": {
-          "76cd70": true,
-          "4bb147": false,
-          "50840a": false,
-          "780abb": true,
-          "4bb06f": false,
-          "3c65ae": true,
-          "885113": true,
-          "4bb201": false,
-          "89655d": false
-        },
-        "kaliningrad_suwalki": {},
-        "baltic_sea": {
-          "781b5b": true
-        }
-      }
-    },
     {
       "ts": "2026-12-05T03:30:38Z",
       "cells": {
@@ -112,6 +87,26 @@
           "48c2a8": false,
           "502d0c": false,
           "502da9": false
+        }
+      }
+    },
+    {
+      "ts": "2026-12-05T04:30:38Z",
+      "cells": {
+        "black_sea_south": {},
+        "danube_west": {
+          "896569": false,
+          "789233": true,
+          "4ba9f5": false,
+          "471f03": false,
+          "4520ce": false,
+          "4ba91a": false
+        },
+        "kaliningrad_suwalki": {},
+        "baltic_sea": {
+          "3c6595": false,
+          "4cafd8": false,
+          "502d7a": false
         }
       }
     }
