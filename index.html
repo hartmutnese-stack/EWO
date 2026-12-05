@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Earth Watch (17/100)</title>
+    <title>Earth Watch (21/100)</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23090b0e%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22%2300ff66%22%20stroke-width%3D%225%22%20stroke-opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%2300ff66%22%20stroke-width%3D%224.5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%225%22%20fill%3D%22%2300ff66%22%2F%3E%3C%2Fsvg%3E">
     <style>
         * { box-sizing: border-box; }
@@ -38,7 +38,7 @@
 <body>
     <div class="header">
         <strong>EARTH WATCH OBSERVATORY</strong><br>
-        <span class="badge-sub">TIMESTAMP: 2026-12-05 09:00 UTC // COMPLETE // v0.5.0</span><br>
+        <span class="badge-sub">TIMESTAMP: 2026-12-05 09:30 UTC // COMPLETE // v0.5.0</span><br>
         <div class="scope-notice">SCOPE: Modular OSINT &amp; planetary telemetry monitor. Unmonitored/transponder-off flights are invisible by design.</div>
         <div class="header-links">
             <a href="earth.json">[Raw JSON API]</a> &nbsp;|&nbsp;
@@ -49,9 +49,9 @@
     </div>
 
     <div class="status-box">
-        <div class="status-title">BASELINE (THEATER INDEX: 17/100)</div>
+        <div class="status-title">BASELINE (THEATER INDEX: 21/100)</div>
         <div class="status-desc">Monitored Eastern Flank telemetry within routine baseline bounds.</div>
-        <div class="badge-sub" style="margin-top:0.4rem;">Raw: 32.47 · Confirmed: 10.65 · 3-run smoothed: 17.79</div>
+        <div class="badge-sub" style="margin-top:0.4rem;">Raw: 22.29 · Confirmed: 22.29 · 3-run smoothed: 21.8</div>
         
         <div class="quality q-high">DATA QUALITY: HIGH (100/100)</div>
     </div>
@@ -65,7 +65,7 @@
             <rect x="40" y="18" width="235" height="82" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
             <text x="52" y="39" fill="#e2e8f0" font-size="12" font-weight="bold">BALTIC / KALININGRAD</text>
             <text x="52" y="58" fill="#cbd5e0" font-size="11">Mil: 1 (ISR: 1)</text>
-            <text x="52" y="77" fill="#a0aec0" font-size="10">Suwalki GNSS: 25.0% [7.1-59.1%]</text>
+            <text x="52" y="77" fill="#a0aec0" font-size="10">Suwalki GNSS: low (7)</text>
 
             <!-- Poland East -->
             <rect x="40" y="112" width="170" height="130" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
@@ -81,14 +81,14 @@
             <!-- Romania / Danube -->
             <rect x="225" y="178" width="205" height="68" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
             <text x="237" y="199" fill="#e2e8f0" font-size="12" font-weight="bold">ROMANIA / DANUBE</text>
-            <text x="237" y="218" fill="#cbd5e0" font-size="11">Mil: 1 (ISR: 0)</text>
-            <text x="237" y="235" fill="#a0aec0" font-size="10">GNSS: 8.4% [4.1-16.4%]</text>
+            <text x="237" y="218" fill="#cbd5e0" font-size="11">Mil: 0 (ISR: 0)</text>
+            <text x="237" y="235" fill="#a0aec0" font-size="10">GNSS: 9.7% [5.2-17.4%]</text>
 
             <!-- Black Sea -->
-            <rect x="442" y="178" width="238" height="68" rx="4" fill="#9c7a16" fill-opacity="0.35" stroke="#9c7a16" stroke-width="1.5"/>
+            <rect x="442" y="178" width="238" height="68" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
             <text x="454" y="199" fill="#e2e8f0" font-size="12" font-weight="bold">BLACK SEA PERIMETER</text>
             <text x="454" y="218" fill="#cbd5e0" font-size="11">Mil: 0 (ISR: 0)</text>
-            <text x="454" y="235" fill="#a0aec0" font-size="10">South GNSS: 40.0% [16.8-68.7%]</text>
+            <text x="454" y="235" fill="#a0aec0" font-size="10">South GNSS: 33.3% [12.1-64.6%]</text>
         </svg>
     </div>
 
@@ -102,14 +102,14 @@
                 <tr>
                     <td><strong>1. Eastern Flank Airspace</strong></td>
                     <td>Public mil ADS-B (adsb.lol)</td>
-                    <td>Airborne: 2 (ISR: 1, Tankers: 0, Log: 0) | 7.0x (rolling 7d median)</td>
-                    <td><span class="score-pill">16/100</span></td>
+                    <td>Airborne: 1 (ISR: 1, Tankers: 0, Log: 0) | 6.0x (rolling 7d median)</td>
+                    <td><span class="score-pill">12/100</span></td>
                 </tr>
                 <tr>
                     <td><strong>2. GNSS / EW Interference</strong></td>
                     <td>Civilian ADS-B NACp &lt; 8 (unique hex)</td>
-                    <td>South Crimea / Black Sea: 40.0% [95% CI: 16.8-68.7%] (4/4 cells, 54 live)</td>
-                    <td><span class="score-pill">56/100</span></td>
+                    <td>South Crimea / Black Sea: 33.3% [95% CI: 12.1-64.6%] (3/4 cells, 50 live)</td>
+                    <td><span class="score-pill">37/100</span></td>
                 </tr>
             </tbody>
         </table>
@@ -126,14 +126,14 @@
                 <tr>
                     <td><strong>1. Global Tectonic Activity</strong></td>
                     <td>USGS M4.5+ 24h GeoJSON</td>
-                    <td>M4.5+ (24h): 10 | Max: M6.4 (Fiji region)</td>
-                    <td><span class="score-pill">76/100</span></td>
+                    <td>M4.5+ (24h): 9 | Max: M6.4 (Fiji region)</td>
+                    <td><span class="score-pill">75/100</span></td>
                 </tr>
                 <tr>
                     <td><strong>2. Space Weather</strong></td>
                     <td>NOAA SWPC Kp &amp; R/S/G scales</td>
-                    <td>Kp: 2.33 | NOAA R0 S0 G0</td>
-                    <td><span class="score-pill">9/100</span></td>
+                    <td>Kp: 2.0 | NOAA R0 S0 G0</td>
+                    <td><span class="score-pill">6/100</span></td>
                 </tr>
             </tbody>
         </table>
