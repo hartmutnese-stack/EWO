@@ -1,20 +1,20 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-05 21:30 UTC // DEGRADED // VALID UNTIL 2026-12-05T23:00:40Z
+ 2026-12-05 22:00 UTC // DEGRADED // VALID UNTIL 2026-12-05T23:30:52Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 0/100 | Raw: 2.06 | Confirmed: 0.0 | Smoothed: 0.69]
+ THEATER STATUS : BASELINE [Index: 1/100 | Raw: 2.47 | Confirmed: 2.06 | Smoothed: 1.51]
  DATA QUALITY   : MEDIUM [85/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
  [1] Eastern Flank Airspace  :   0/100 | Airborne: 0 (ISR: 0, Tankers: 0, Log: 0) | 0.0x (rolling 7d median)
- [2] GNSS / EW Interference  :   5/100 | Danube / West Black Sea: 7.9% [95% CI: 2.7-20.8%] (1/4 cells, 13 live)
+ [2] GNSS / EW Interference  :   6/100 | Danube / West Black Sea: 8.8% [95% CI: 3.0-23.0%] (1/4 cells, 13 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
  [1] Global Tectonic Activity:  80/100 | M4.5+ (24h): 16 | Max: M6.4 (Fiji region)
