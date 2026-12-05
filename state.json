@@ -1,8 +1,8 @@
 {
   "version": "0.5.1",
-  "generated_at": "2026-12-05T22:00:52Z",
-  "composite_raw": 2.47,
-  "smoothed_raw": 1.51,
+  "generated_at": "2026-12-05T22:30:40Z",
+  "composite_raw": 4.82,
+  "smoothed_raw": 3.12,
   "status": "BASELINE",
   "transition": {
     "previous_status": "BASELINE",
@@ -19,11 +19,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      0.0,
       2.06,
-      2.47
+      2.47,
+      4.82
     ],
-    "confirmed_raw": 2.06,
+    "confirmed_raw": 2.47,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -31,32 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-05T21:00:45Z",
-      "cells": {
-        "black_sea_south": {},
-        "danube_west": {
-          "71bd79": false,
-          "4baa10": false,
-          "71c521": false,
-          "5140c7": false,
-          "4bb845": false,
-          "50840a": false,
-          "4d2536": false,
-          "4baa6f": false,
-          "896707": false,
-          "4baa72": false,
-          "4bb248": false,
-          "4baa8f": false,
-          "71c361": true,
-          "4a1a61": false
-        },
-        "kaliningrad_suwalki": {},
-        "baltic_sea": {
-          "780561": false
-        }
-      }
-    },
     {
       "ts": "2026-12-05T21:30:36Z",
       "cells": {
@@ -103,6 +77,30 @@
         "kaliningrad_suwalki": {},
         "baltic_sea": {
           "502ce4": false
+        }
+      }
+    },
+    {
+      "ts": "2026-12-05T22:30:35Z",
+      "cells": {
+        "black_sea_south": {},
+        "danube_west": {
+          "4851ae": false,
+          "71c078": false,
+          "4071c7": false,
+          "71ba05": false,
+          "89671c": false,
+          "4bb154": false,
+          "71be24": true,
+          "406a03": false,
+          "71c707": false,
+          "8966fe": false,
+          "8005ee": false
+        },
+        "kaliningrad_suwalki": {},
+        "baltic_sea": {
+          "4d2257": false,
+          "3c64b1": false
         }
       }
     }

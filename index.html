@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Earth Watch (1/100)</title>
+    <title>Earth Watch (3/100)</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23090b0e%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22%2300ff66%22%20stroke-width%3D%225%22%20stroke-opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%2300ff66%22%20stroke-width%3D%224.5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%225%22%20fill%3D%22%2300ff66%22%2F%3E%3C%2Fsvg%3E">
     <style>
         * { box-sizing: border-box; }
@@ -38,7 +38,7 @@
 <body>
     <div class="header">
         <strong>EARTH WATCH OBSERVATORY</strong><br>
-        <span class="badge-sub">TIMESTAMP: 2026-12-05 22:00 UTC // DEGRADED // v0.5.1</span><br>
+        <span class="badge-sub">TIMESTAMP: 2026-12-05 22:30 UTC // DEGRADED // v0.5.1</span><br>
         <div class="scope-notice">SCOPE: Modular OSINT &amp; planetary telemetry monitor. Unmonitored/transponder-off flights are invisible by design.</div>
         <div class="header-links">
             <a href="earth.json">[Raw JSON API]</a> &nbsp;|&nbsp;
@@ -49,9 +49,9 @@
     </div>
 
     <div class="status-box">
-        <div class="status-title">BASELINE (THEATER INDEX: 1/100)</div>
+        <div class="status-title">BASELINE (THEATER INDEX: 3/100)</div>
         <div class="status-desc">Monitored Eastern Flank telemetry within routine baseline bounds.</div>
-        <div class="badge-sub" style="margin-top:0.4rem;">Raw: 2.47 · Confirmed: 2.06 · 3-run smoothed: 1.51</div>
+        <div class="badge-sub" style="margin-top:0.4rem;">Raw: 4.82 · Confirmed: 2.47 · 3-run smoothed: 3.12</div>
         
         <div class="quality q-medium">DATA QUALITY: MEDIUM (85/100) // degraded: adsb_gnss</div>
     </div>
@@ -81,8 +81,8 @@
             <!-- Romania / Danube -->
             <rect x="225" y="178" width="205" height="68" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
             <text x="237" y="199" fill="#e2e8f0" font-size="12" font-weight="bold">ROMANIA / DANUBE</text>
-            <text x="237" y="218" fill="#cbd5e0" font-size="11">Mil: 0 (ISR: 0)</text>
-            <text x="237" y="235" fill="#a0aec0" font-size="10">GNSS: 8.8% [3.0-23.0%]</text>
+            <text x="237" y="218" fill="#cbd5e0" font-size="11">Mil: 1 (ISR: 0)</text>
+            <text x="237" y="235" fill="#a0aec0" font-size="10">GNSS: 9.4% [3.2-24.2%]</text>
 
             <!-- Black Sea -->
             <rect x="442" y="178" width="238" height="68" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
@@ -102,13 +102,13 @@
                 <tr>
                     <td><strong>1. Eastern Flank Airspace</strong></td>
                     <td>Public mil ADS-B (adsb.lol)</td>
-                    <td>Airborne: 0 (ISR: 0, Tankers: 0, Log: 0) | 0.0x (rolling 7d median)</td>
-                    <td><span class="score-pill">0/100</span></td>
+                    <td>Airborne: 1 (ISR: 0, Tankers: 0, Log: 1) | 0.57x (rolling 7d median)</td>
+                    <td><span class="score-pill">4/100</span></td>
                 </tr>
                 <tr>
                     <td><strong>2. GNSS / EW Interference</strong></td>
                     <td>Civilian ADS-B NACp &lt; 8 (unique hex)</td>
-                    <td>Danube / West Black Sea: 8.8% [95% CI: 3.0-23.0%] (1/4 cells, 13 live)</td>
+                    <td>Danube / West Black Sea: 9.4% [95% CI: 3.2-24.2%] (1/4 cells, 13 live)</td>
                     <td><span class="score-pill">6/100</span></td>
                 </tr>
             </tbody>
@@ -126,8 +126,8 @@
                 <tr>
                     <td><strong>1. Global Tectonic Activity</strong></td>
                     <td>USGS M4.5+ 24h GeoJSON</td>
-                    <td>M4.5+ (24h): 16 | Max: M6.4 (Fiji region)</td>
-                    <td><span class="score-pill">80/100</span></td>
+                    <td>M4.5+ (24h): 15 | Max: M6.1 (southern East Pacific Rise)</td>
+                    <td><span class="score-pill">58/100</span></td>
                 </tr>
                 <tr>
                     <td><strong>2. Space Weather</strong></td>
