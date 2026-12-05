@@ -2,15 +2,13 @@
 # -*- coding: utf-8 -*-
 """
 EARTH WATCH OBSERVATORY // MODULAR PLANETARY & AIRSPACE TELEMETRY
-Version: 0.5.0 (stdlib only)
+Version: 0.5.1 (stdlib only)
 
-Changes in 0.5.0:
-  - Uses dynamic ELEVATED thresholds (45/36) in single-sector mode (when GNSS
-    is excluded due to LOW_COVERAGE or outage) to cut single-sector false alarms.
-  - Logs per-sector scores and active_sectors in history.csv (schema_ver 0.5)
-    for empirical threshold calibration.
-  - Caps cold-start escalations (>4h gap without state) at ELEVATED until a
-    second run confirms HIGH ACTIVITY or CRITICAL.
+Changes in 0.5.1:
+  - Migrates history.csv in-place via DictReader/DictWriter (after creating a
+    backup) instead of rotating compatible history on schema additions.
+  - Reads history.csv by column name across COMPATIBLE_SCHEMAS so baselines
+    survive future sector expansions.
 """
 
 import csv
@@ -18,6 +16,7 @@ import html as html_lib
 import json
 import math
 import os
+import shutil
 import tempfile
 import time
 import urllib.error
@@ -59,9 +58,11 @@ def env_number(name, default, cast=float, minimum=None):
     return value
 
 
-VERSION = "0.5.0"
+VERSION = "0.5.1"
 SCHEMA_VERSION = 1
 HISTORY_SCHEMA_VERSION = "0.5"
+COMPATIBLE_SCHEMAS = {"0.4", "0.5"}
+
 BASE_URL = os.environ.get("EWO_BASE_URL", "https://ewo.hartmut-nese.workers.dev").rstrip("/")
 REPO_URL = os.environ.get("EWO_REPO_URL", "https://github.com/your-org/earth-watch-observatory")
 OMW_URL = os.environ.get("EWO_OMW_URL", "https://omw.hartmut-nese.workers.dev")
@@ -87,7 +88,6 @@ ADSB_HEADERS = {
 
 STATE_FILE = "state.json"
 HISTORY_FILE = "history.csv"
-HISTORY_LEGACY_FILE = "history_legacy.csv"
 HISTORY_HEADER = [
     "timestamp", "schema_ver", "composite", "active_sectors",
     "airspace_score", "airspace_load", "isr_count", "tanker_count",
@@ -350,7 +350,7 @@ def previous_state():
 
 
 def load_history_records(days=30):
-    """Load compatible schema_ver history entries from history.csv."""
+    """Load compatible schema_ver history entries from history.csv by column name."""
     records = []
     if not os.path.exists(HISTORY_FILE):
         return records
@@ -358,11 +358,11 @@ def load_history_records(days=30):
     try:
         with open(HISTORY_FILE, "r", encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f)
-            if reader.fieldnames != HISTORY_HEADER:
-                log("INFO", "HISTORY", "history.csv header differs from current schema; skipping legacy rows")
+            if not reader.fieldnames or "schema_ver" not in reader.fieldnames:
+                log("INFO", "HISTORY", "history.csv has no schema_ver column; skipping legacy rows")
                 return records
             for row in reader:
-                if (row.get("schema_ver") or "").strip() != HISTORY_SCHEMA_VERSION:
+                if (row.get("schema_ver") or "").strip() not in COMPATIBLE_SCHEMAS:
                     continue
                 ts = parse_ts(row.get("timestamp"))
                 if ts is None or ts < cutoff:
@@ -1360,18 +1360,42 @@ def append_history(data):
         "" if (ua is None or ua["fallback"] or ua["active_oblasts"] is None) else ua["active_oblasts"],
     ]
 
-    # Rotate legacy history.csv safely without overwriting an existing archive file
+    # Migrate existing CSV in-place when columns are added so baseline history survives upgrades
     exists = os.path.exists(HISTORY_FILE) and os.path.getsize(HISTORY_FILE) > 0
     if exists:
         with open(HISTORY_FILE, "r", encoding="utf-8", newline="") as f:
-            header = next(csv.reader(f), None)
-        if header != HISTORY_HEADER:
-            backup = HISTORY_LEGACY_FILE
-            if os.path.exists(backup):
-                backup = f"history_legacy_{utc_now().strftime('%Y%m%d_%H%M%S')}.csv"
-            log("INFO", "HISTORY", f"rotating incompatible {HISTORY_FILE} to {backup}")
+            reader = csv.DictReader(f)
+            header = reader.fieldnames
+            old_rows = list(reader) if header and "timestamp" in header and header != HISTORY_HEADER else None
+
+        if not header or "timestamp" not in header:
+            backup = f"history_legacy_{utc_now().strftime('%Y%m%d_%H%M%S')}.csv"
+            log("INFO", "HISTORY", f"rotating unrecognized {HISTORY_FILE} to {backup}")
             os.replace(HISTORY_FILE, backup)
             exists = False
+        elif header != HISTORY_HEADER:
+            backup = f"history_backup_{utc_now().strftime('%Y%m%d_%H%M%S')}.csv"
+            shutil.copy2(HISTORY_FILE, backup)
+            log("INFO", "HISTORY", f"migrating {HISTORY_FILE} header to {HISTORY_SCHEMA_VERSION} (backup: {backup})")
+            directory = os.path.dirname(os.path.abspath(HISTORY_FILE)) or "."
+            fd, tmp_path = tempfile.mkstemp(prefix=".history.", suffix=".tmp", dir=directory)
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
+                    writer = csv.DictWriter(
+                        f, fieldnames=HISTORY_HEADER, restval="", extrasaction="ignore"
+                    )
+                    writer.writeheader()
+                    writer.writerows(old_rows)
+                    f.flush()
+                    os.fsync(f.fileno())
+                os.chmod(tmp_path, 0o644)
+                os.replace(tmp_path, HISTORY_FILE)
+            except Exception:
+                try:
+                    os.unlink(tmp_path)
+                except OSError:
+                    pass
+                raise
 
     with open(HISTORY_FILE, "a", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
