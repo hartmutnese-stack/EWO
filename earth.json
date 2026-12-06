@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-06 18:00 UTC",
-  "generated_at": "2026-12-06T18:00:46Z",
-  "valid_until": "2026-12-06T19:30:46Z",
+  "timestamp": "2026-12-06 18:30 UTC",
+  "generated_at": "2026-12-06T18:30:44Z",
+  "valid_until": "2026-12-06T20:00:44Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 5.38,
+  "run_duration_seconds": 5.14,
   "composite_score": 6,
-  "composite_raw": 3.71,
+  "composite_raw": 9.94,
   "confirmed_raw": 3.71,
-  "smoothed_raw": 6.18,
-  "display_raw": 6.18,
+  "smoothed_raw": 6.88,
+  "display_raw": 6.88,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 137"
+      "detail": "source: adsb.lol; global mil: 127"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -57,9 +57,9 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      7.82,
       7.0,
-      3.71
+      3.71,
+      9.94
     ],
     "confirmed_raw": 3.71,
     "elevated_thresholds": {
@@ -74,17 +74,17 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 0,
+      "score": 12,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 137,
-      "total_airborne": 0,
-      "load": 0.0,
+      "global_mil_targets": 127,
+      "total_airborne": 1,
+      "load": 3.0,
       "baseline": 0.25,
-      "ratio_vs_baseline": 0.0,
+      "ratio_vs_baseline": 12.0,
       "baseline_mode": "time_of_week_median",
       "roles": {
-        "isr": 0,
+        "isr": 1,
         "tanker": 0,
         "logistics": 0,
         "other": 0
@@ -107,21 +107,23 @@
         },
         "baltic_corridor": {
           "label": "Baltic / Kaliningrad",
-          "count": 0,
-          "isr": 0
+          "count": 1,
+          "isr": 1
         }
       },
-      "notable": [],
+      "notable": [
+        "DUKE88 (BE20)"
+      ],
       "fallback": false
     },
     "ew_gnss": {
-      "score": 9,
+      "score": 7,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 10.6,
-      "max_ci_low": 4.6,
-      "max_ci_high": 22.6,
-      "peak_cell": "Danube / West Black Sea",
-      "current_samples": 38,
+      "max_degraded_pct": 10.0,
+      "max_ci_low": 3.5,
+      "max_ci_high": 25.6,
+      "peak_cell": "Central Baltic",
+      "current_samples": 40,
       "observed_cells": 3,
       "total_cells": 4,
       "baseline": 4.0,
@@ -140,35 +142,35 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 26,
-          "unique_samples": 47,
-          "unique_degraded": 5,
+          "samples": 25,
+          "unique_samples": 62,
+          "unique_degraded": 2,
           "runs_used": 3,
-          "pct": 10.6,
-          "ci_low": 4.6,
-          "ci_high": 22.6,
+          "pct": 3.2,
+          "ci_low": 0.9,
+          "ci_high": 11.0,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 3,
-          "unique_samples": 11,
+          "samples": 2,
+          "unique_samples": 10,
           "unique_degraded": 0,
           "runs_used": 3,
           "pct": 0.0,
           "ci_low": 0.0,
-          "ci_high": 25.9,
+          "ci_high": 27.8,
           "status": "OBSERVED"
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 9,
-          "unique_samples": 25,
-          "unique_degraded": 2,
+          "samples": 13,
+          "unique_samples": 30,
+          "unique_degraded": 3,
           "runs_used": 3,
-          "pct": 8.0,
-          "ci_low": 2.2,
-          "ci_high": 25.0,
+          "pct": 10.0,
+          "ci_low": 3.5,
+          "ci_high": 25.6,
           "status": "OBSERVED"
         }
       },
@@ -187,8 +189,8 @@
       "fallback": false
     },
     "space_weather": {
-      "score": 6,
-      "kp_index": 2.0,
+      "score": 2,
+      "kp_index": 1.67,
       "r_scale": 0,
       "s_scale": 0,
       "g_scale": 0,
