@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-06 06:00 UTC",
-  "generated_at": "2026-12-06T06:00:47Z",
-  "valid_until": "2026-12-06T07:30:47Z",
+  "timestamp": "2026-12-06 06:30 UTC",
+  "generated_at": "2026-12-06T06:30:41Z",
+  "valid_until": "2026-12-06T08:00:41Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 4.47,
-  "composite_score": 13,
-  "composite_raw": 11.53,
+  "run_duration_seconds": 4.48,
+  "composite_score": 12,
+  "composite_raw": 12.35,
   "confirmed_raw": 11.53,
-  "smoothed_raw": 13.04,
-  "display_raw": 13.04,
+  "smoothed_raw": 12.21,
+  "display_raw": 12.21,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 57"
+      "detail": "source: adsb.lol; global mil: 53"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -57,9 +57,9 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      14.82,
       12.76,
-      11.53
+      11.53,
+      12.35
     ],
     "confirmed_raw": 11.53,
     "elevated_thresholds": {
@@ -77,7 +77,7 @@
       "score": 0,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 57,
+      "global_mil_targets": 53,
       "total_airborne": 0,
       "load": 0.0,
       "baseline": 2.0,
@@ -115,13 +115,13 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 28,
+      "score": 30,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 27.3,
-      "max_ci_low": 9.7,
-      "max_ci_high": 56.6,
+      "max_degraded_pct": 22.7,
+      "max_ci_low": 10.1,
+      "max_ci_high": 43.4,
       "peak_cell": "Central Baltic",
-      "current_samples": 43,
+      "current_samples": 38,
       "observed_cells": 2,
       "total_cells": 4,
       "baseline": 1.75,
@@ -129,8 +129,8 @@
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 0,
-          "unique_samples": 2,
+          "samples": 2,
+          "unique_samples": 3,
           "unique_degraded": 2,
           "runs_used": 3,
           "pct": null,
@@ -140,20 +140,20 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 35,
-          "unique_samples": 65,
+          "samples": 24,
+          "unique_samples": 77,
           "unique_degraded": 3,
           "runs_used": 3,
-          "pct": 4.6,
-          "ci_low": 1.6,
-          "ci_high": 12.7,
+          "pct": 3.9,
+          "ci_low": 1.3,
+          "ci_high": 10.8,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 2,
+          "samples": 1,
           "unique_samples": 5,
-          "unique_degraded": 3,
+          "unique_degraded": 2,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -162,13 +162,13 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 6,
-          "unique_samples": 11,
-          "unique_degraded": 3,
+          "samples": 11,
+          "unique_samples": 22,
+          "unique_degraded": 5,
           "runs_used": 3,
-          "pct": 27.3,
-          "ci_low": 9.7,
-          "ci_high": 56.6,
+          "pct": 22.7,
+          "ci_low": 10.1,
+          "ci_high": 43.4,
           "status": "OBSERVED"
         }
       },
@@ -178,17 +178,17 @@
   },
   "context": {
     "seismic": {
-      "score": 18,
-      "count_m45": 13,
+      "score": 33,
+      "count_m45": 14,
       "count_m60": 0,
       "tsunami_flags": 0,
-      "max_mag": 4.9,
-      "top_event": "96 km SE of Ozernovskiy, Russia",
+      "max_mag": 5.6,
+      "top_event": "108 km NNE of Bangkalan, Indonesia",
       "fallback": false
     },
     "space_weather": {
-      "score": 18,
-      "kp_index": 3.0,
+      "score": 14,
+      "kp_index": 2.67,
       "r_scale": 0,
       "s_scale": 0,
       "g_scale": 0,
