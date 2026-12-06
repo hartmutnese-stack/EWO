@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-06 07:00 UTC",
-  "generated_at": "2026-12-06T07:00:47Z",
-  "valid_until": "2026-12-06T08:30:47Z",
+  "timestamp": "2026-12-06 07:30 UTC",
+  "generated_at": "2026-12-06T07:30:45Z",
+  "valid_until": "2026-12-06T09:00:45Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 3.84,
-  "composite_score": 14,
-  "composite_raw": 18.59,
-  "confirmed_raw": 12.35,
-  "smoothed_raw": 14.16,
-  "display_raw": 14.16,
+  "run_duration_seconds": 4.97,
+  "composite_score": 13,
+  "composite_raw": 9.53,
+  "confirmed_raw": 9.53,
+  "smoothed_raw": 13.49,
+  "display_raw": 13.49,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 74"
+      "detail": "source: adsb.lol; global mil: 73"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -57,11 +57,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      11.53,
       12.35,
-      18.59
+      18.59,
+      9.53
     ],
-    "confirmed_raw": 12.35,
+    "confirmed_raw": 9.53,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -77,7 +77,7 @@
       "score": 12,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 74,
+      "global_mil_targets": 73,
       "total_airborne": 1,
       "load": 3.0,
       "baseline": 3.0,
@@ -117,13 +117,13 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 28,
+      "score": 6,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 20.7,
-      "max_ci_low": 9.8,
-      "max_ci_high": 38.4,
+      "max_degraded_pct": 9.4,
+      "max_ci_low": 3.2,
+      "max_ci_high": 24.2,
       "peak_cell": "Central Baltic",
-      "current_samples": 29,
+      "current_samples": 23,
       "observed_cells": 2,
       "total_cells": 4,
       "baseline": 1.75,
@@ -132,7 +132,7 @@
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
           "samples": 1,
-          "unique_samples": 3,
+          "unique_samples": 4,
           "unique_degraded": 2,
           "runs_used": 3,
           "pct": null,
@@ -142,18 +142,18 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 14,
-          "unique_samples": 72,
-          "unique_degraded": 2,
+          "samples": 9,
+          "unique_samples": 47,
+          "unique_degraded": 1,
           "runs_used": 3,
-          "pct": 2.8,
-          "ci_low": 0.8,
-          "ci_high": 9.6,
+          "pct": 2.1,
+          "ci_low": 0.4,
+          "ci_high": 11.1,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 1,
+          "samples": 2,
           "unique_samples": 4,
           "unique_degraded": 0,
           "runs_used": 3,
@@ -164,13 +164,13 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 13,
-          "unique_samples": 29,
-          "unique_degraded": 6,
+          "samples": 11,
+          "unique_samples": 32,
+          "unique_degraded": 3,
           "runs_used": 3,
-          "pct": 20.7,
-          "ci_low": 9.8,
-          "ci_high": 38.4,
+          "pct": 9.4,
+          "ci_low": 3.2,
+          "ci_high": 24.2,
           "status": "OBSERVED"
         }
       },
@@ -180,8 +180,8 @@
   },
   "context": {
     "seismic": {
-      "score": 32,
-      "count_m45": 13,
+      "score": 31,
+      "count_m45": 12,
       "count_m60": 0,
       "tsunami_flags": 0,
       "max_mag": 5.6,
