@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-07 21:01 UTC",
-  "generated_at": "2026-12-07T21:01:01Z",
-  "valid_until": "2026-12-07T22:31:01Z",
+  "timestamp": "2026-12-07 21:30 UTC",
+  "generated_at": "2026-12-07T21:30:52Z",
+  "valid_until": "2026-12-07T23:00:52Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 12.05,
+  "run_duration_seconds": 13.61,
   "composite_score": 2,
-  "composite_raw": 4.0,
+  "composite_raw": 2.06,
   "confirmed_raw": 2.06,
   "smoothed_raw": 2.71,
   "display_raw": 2.71,
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 304"
+      "detail": "source: adsb.lol; global mil: 320"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -58,8 +58,8 @@
     "status_changed": false,
     "recent_composites": [
       2.06,
-      2.06,
-      4.0
+      4.0,
+      2.06
     ],
     "confirmed_raw": 2.06,
     "elevated_thresholds": {
@@ -74,25 +74,25 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 4,
+      "score": 0,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 304,
-      "total_airborne": 1,
-      "load": 1.0,
+      "global_mil_targets": 320,
+      "total_airborne": 0,
+      "load": 0.0,
       "baseline": 0.0,
       "ratio_vs_baseline": null,
       "baseline_mode": "time_of_week_median",
       "roles": {
         "isr": 0,
         "tanker": 0,
-        "logistics": 1,
+        "logistics": 0,
         "other": 0
       },
       "zones": {
         "romania_flank": {
           "label": "Romania / Danube",
-          "count": 1,
+          "count": 0,
           "isr": 0
         },
         "black_sea": {
@@ -115,13 +115,13 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 4,
+      "score": 5,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 6.2,
-      "max_ci_low": 2.1,
-      "max_ci_high": 16.8,
+      "max_degraded_pct": 7.1,
+      "max_ci_low": 2.5,
+      "max_ci_high": 19.0,
       "peak_cell": "Danube / West Black Sea",
-      "current_samples": 16,
+      "current_samples": 11,
       "observed_cells": 2,
       "total_cells": 4,
       "baseline": 3.6,
@@ -140,19 +140,19 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 11,
-          "unique_samples": 48,
+          "samples": 9,
+          "unique_samples": 42,
           "unique_degraded": 3,
           "runs_used": 3,
-          "pct": 6.2,
-          "ci_low": 2.1,
-          "ci_high": 16.8,
+          "pct": 7.1,
+          "ci_low": 2.5,
+          "ci_high": 19.0,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 1,
-          "unique_samples": 2,
+          "samples": 0,
+          "unique_samples": 1,
           "unique_degraded": 0,
           "runs_used": 3,
           "pct": null,
@@ -162,13 +162,13 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 4,
-          "unique_samples": 11,
+          "samples": 2,
+          "unique_samples": 9,
           "unique_degraded": 1,
           "runs_used": 3,
-          "pct": 9.1,
-          "ci_low": 1.6,
-          "ci_high": 37.7,
+          "pct": 11.1,
+          "ci_low": 2.0,
+          "ci_high": 43.5,
           "status": "OBSERVED"
         }
       },
@@ -187,8 +187,8 @@
       "fallback": false
     },
     "space_weather": {
-      "score": 0,
-      "kp_index": 1.33,
+      "score": 14,
+      "kp_index": 2.67,
       "r_scale": 0,
       "s_scale": 0,
       "g_scale": 0,
