@@ -1,8 +1,8 @@
 {
   "version": "0.5.1",
-  "generated_at": "2026-12-07T04:30:43Z",
-  "composite_raw": 21.0,
-  "smoothed_raw": 22.88,
+  "generated_at": "2026-12-07T04:37:17Z",
+  "composite_raw": 11.53,
+  "smoothed_raw": 17.16,
   "status": "BASELINE",
   "transition": {
     "previous_status": "BASELINE",
@@ -19,11 +19,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      28.71,
       18.94,
-      21.0
+      21.0,
+      11.53
     ],
-    "confirmed_raw": 18.94,
+    "confirmed_raw": 11.53,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -31,32 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-07T03:30:36Z",
-      "cells": {
-        "black_sea_south": {
-          "781360": false,
-          "896315": false,
-          "89649e": false
-        },
-        "danube_west": {
-          "4baa63": false,
-          "896459": false,
-          "8940a3": false,
-          "885102": true,
-          "4d24b2": false,
-          "89649d": false,
-          "78926b": true,
-          "4bb06e": false,
-          "76cda9": true,
-          "710120": false,
-          "780aa2": true,
-          "8966c4": false
-        },
-        "kaliningrad_suwalki": {},
-        "baltic_sea": {}
-      }
-    },
     {
       "ts": "2026-12-07T04:00:45Z",
       "cells": {
@@ -102,6 +76,31 @@
           "471dbf": false
         },
         "baltic_sea": {}
+      }
+    },
+    {
+      "ts": "2026-12-07T04:37:13Z",
+      "cells": {
+        "black_sea_south": {
+          "4bc8d4": true
+        },
+        "danube_west": {
+          "471d5f": true,
+          "89648e": false,
+          "899089": false,
+          "89616a": false,
+          "471f03": false,
+          "3c64f0": false,
+          "504e72": false,
+          "78044f": false,
+          "4a08ef": false
+        },
+        "kaliningrad_suwalki": {
+          "471f06": false
+        },
+        "baltic_sea": {
+          "4ca660": true
+        }
       }
     }
   ]
