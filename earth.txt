@@ -1,26 +1,26 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-07 11:30 UTC // COMPLETE // VALID UNTIL 2026-12-07T13:00:42Z
+ 2026-12-07 12:00 UTC // COMPLETE // VALID UNTIL 2026-12-07T13:30:51Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : HIGH ACTIVITY [Index: 53/100 | Raw: 39.65 | Confirmed: 39.65 | Smoothed: 53.57]
+ THEATER STATUS : HIGH ACTIVITY [Index: 49/100 | Raw: 48.59 | Confirmed: 39.65 | Smoothed: 49.12]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Sustained multi-sector elevation across Eastern Flank telemetry feeds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :  66/100 | Airborne: 7 (ISR: 2, Tankers: 0, Log: 1) | 9.0x (rolling 7d median)
- [2] GNSS / EW Interference  :   2/100 | Danube / West Black Sea: 3.8% [95% CI: 1.3-10.5%] (3/4 cells, 57 live)
+ [1] Eastern Flank Airspace  :  77/100 | Airborne: 10 (ISR: 2, Tankers: 0, Log: 1) | 10.5x (rolling 7d median)
+ [2] GNSS / EW Interference  :   8/100 | Danube / West Black Sea: 8.8% [95% CI: 4.3-17.0%] (3/4 cells, 47 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
  [1] Global Tectonic Activity:  36/100 | M4.5+ (24h): 18 | Max: M5.6 (D'Entrecasteaux Islands region)
  [2] Space Weather           :   9/100 | Kp: 2.33 | NOAA R0 S0 G0
 
- NOTABLE ISR/TANKER TRACKS: NATO01 (E3TF), BRIO66 (CL60)
+ NOTABLE ISR/TANKER TRACKS: BRIO66 (CL60), JAKE27 (R135)
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
  API  : curl -sL https://earth-watch.your-subdomain.workers.dev/earth.json
