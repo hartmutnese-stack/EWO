@@ -1,8 +1,8 @@
 {
   "version": "0.5.1",
-  "generated_at": "2026-12-07T05:00:51Z",
-  "composite_raw": 6.47,
-  "smoothed_raw": 13.0,
+  "generated_at": "2026-12-07T05:30:40Z",
+  "composite_raw": 26.35,
+  "smoothed_raw": 14.78,
   "status": "BASELINE",
   "transition": {
     "previous_status": "BASELINE",
@@ -19,9 +19,9 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      21.0,
       11.53,
-      6.47
+      6.47,
+      26.35
     ],
     "confirmed_raw": 6.47,
     "elevated_thresholds": {
@@ -31,29 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-07T04:30:38Z",
-      "cells": {
-        "black_sea_south": {
-          "8880e2": true
-        },
-        "danube_west": {
-          "89616a": false,
-          "896187": false,
-          "471d5f": true,
-          "48455e": true,
-          "89648e": false,
-          "8965f5": false,
-          "471f03": false,
-          "504e72": false,
-          "78044f": false
-        },
-        "kaliningrad_suwalki": {
-          "471dbf": false
-        },
-        "baltic_sea": {}
-      }
-    },
     {
       "ts": "2026-12-07T04:37:13Z",
       "cells": {
@@ -103,6 +80,37 @@
         "baltic_sea": {
           "3c648d": false,
           "48c2a8": true
+        }
+      }
+    },
+    {
+      "ts": "2026-12-07T05:30:35Z",
+      "cells": {
+        "black_sea_south": {
+          "76cdb3": true
+        },
+        "danube_west": {
+          "4bb28f": false,
+          "4d2145": false,
+          "506c46": false,
+          "06a2e0": false,
+          "48af0f": false,
+          "4bb24b": false,
+          "a5d87a": false,
+          "4bb28b": false,
+          "4bb26e": false,
+          "4baa0d": false,
+          "471dbb": false,
+          "4bb263": false
+        },
+        "kaliningrad_suwalki": {},
+        "baltic_sea": {
+          "4ab566": false,
+          "885102": true,
+          "502ccd": true,
+          "502d58": false,
+          "502d5a": false,
+          "502cce": false
         }
       }
     }
