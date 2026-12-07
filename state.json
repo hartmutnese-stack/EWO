@@ -1,7 +1,7 @@
 {
   "version": "0.5.1",
-  "generated_at": "2026-12-07T00:00:51Z",
-  "composite_raw": 7.29,
+  "generated_at": "2026-12-07T00:30:42Z",
+  "composite_raw": 7.0,
   "smoothed_raw": 6.0,
   "status": "BASELINE",
   "transition": {
@@ -19,11 +19,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      7.0,
       3.71,
-      7.29
+      7.29,
+      7.0
     ],
-    "confirmed_raw": 3.71,
+    "confirmed_raw": 7.0,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -31,30 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-06T23:30:35Z",
-      "cells": {
-        "black_sea_south": {
-          "896598": true
-        },
-        "danube_west": {
-          "3c65a2": true,
-          "896215": false,
-          "4baa50": false,
-          "020124": false,
-          "76cd73": true,
-          "4bb289": false,
-          "4bb18b": false,
-          "4bb192": false,
-          "4ba94d": false,
-          "7c492a": true,
-          "4baac5": false,
-          "4bb0e3": false
-        },
-        "kaliningrad_suwalki": {},
-        "baltic_sea": {}
-      }
-    },
     {
       "ts": "2026-12-06T23:31:30Z",
       "cells": {
@@ -100,6 +76,33 @@
           "4d2003": false,
           "4a08ef": false,
           "76cce4": true
+        },
+        "kaliningrad_suwalki": {},
+        "baltic_sea": {}
+      }
+    },
+    {
+      "ts": "2026-12-07T00:30:36Z",
+      "cells": {
+        "black_sea_south": {
+          "4ba948": true
+        },
+        "danube_west": {
+          "4d2490": false,
+          "4d010d": false,
+          "39c426": false,
+          "801859": false,
+          "76cef6": false,
+          "3c4592": false,
+          "4007ed": false,
+          "4d012f": false,
+          "8963b8": true,
+          "0a0077": false,
+          "48e97b": false,
+          "4bb1a5": false,
+          "c023aa": true,
+          "800733": false,
+          "8013c2": false
         },
         "kaliningrad_suwalki": {},
         "baltic_sea": {}
