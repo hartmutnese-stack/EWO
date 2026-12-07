@@ -1,8 +1,8 @@
 {
   "version": "0.5.1",
-  "generated_at": "2026-12-07T09:30:43Z",
-  "composite_raw": 33.88,
-  "smoothed_raw": 42.39,
+  "generated_at": "2026-12-07T10:00:50Z",
+  "composite_raw": 33.47,
+  "smoothed_raw": 38.76,
   "status": "ELEVATED",
   "transition": {
     "previous_status": "ELEVATED",
@@ -19,11 +19,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      44.35,
       48.94,
-      33.88
+      33.88,
+      33.47
     ],
-    "confirmed_raw": 33.88,
+    "confirmed_raw": 33.47,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -31,65 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-07T08:30:37Z",
-      "cells": {
-        "black_sea_south": {
-          "8963e6": true,
-          "885105": true
-        },
-        "danube_west": {
-          "4baa63": false,
-          "4bb876": false,
-          "4b9065": false,
-          "010162": false,
-          "50840a": false,
-          "8963f2": true,
-          "706078": false,
-          "896456": false,
-          "4bc8d6": false,
-          "3c71a6": false,
-          "4baa0b": false,
-          "4bb2b0": false,
-          "4bc845": false,
-          "3c70cb": false,
-          "4ba9a8": false,
-          "4ba9c5": false,
-          "4baa53": false,
-          "4bb276": false,
-          "503fc5": false,
-          "4baa87": false,
-          "4baacc": false,
-          "73806f": false,
-          "7c4920": true,
-          "60183a": false,
-          "896483": false,
-          "600891": false,
-          "4ba9aa": false,
-          "4bd8c1": false,
-          "4bb26c": false,
-          "710101": false
-        },
-        "kaliningrad_suwalki": {
-          "4d226c": false
-        },
-        "baltic_sea": {
-          "47bb0a": false,
-          "49328f": false,
-          "4d21fd": false,
-          "48e95b": false,
-          "4cade6": false,
-          "461f6c": false,
-          "781dc6": false,
-          "151e65": false,
-          "152068": false,
-          "502ccd": false,
-          "502d24": false,
-          "4d24b1": false,
-          "4ca1c9": false
-        }
-      }
-    },
     {
       "ts": "2026-12-07T09:00:46Z",
       "cells": {
@@ -206,6 +147,73 @@
           "4ca1c9": false,
           "4cadb8": false,
           "4caf28": false
+        }
+      }
+    },
+    {
+      "ts": "2026-12-07T10:00:46Z",
+      "cells": {
+        "black_sea_south": {
+          "896475": true,
+          "8960ef": true
+        },
+        "danube_west": {
+          "8963e8": false,
+          "06a12a": false,
+          "4bc8d2": false,
+          "4baa92": false,
+          "06a139": false,
+          "4bb213": false,
+          "06a2f6": false,
+          "4bd8c6": false,
+          "896518": false,
+          "06a2c4": false,
+          "4bd8ac": false,
+          "06a0bf": false,
+          "896531": false,
+          "89611d": false,
+          "5084e2": false,
+          "4bb262": false,
+          "06a1bd": false,
+          "4d24a1": false,
+          "4bb185": false,
+          "4bb062": false,
+          "3c70ca": false,
+          "4ba9c3": false,
+          "4bcdb5": false,
+          "4baa4f": false,
+          "4bab27": false,
+          "06a0a5": false,
+          "4baa99": false,
+          "4baa62": false,
+          "4246a3": true,
+          "8964a4": false,
+          "4b9069": false,
+          "0a00c2": false,
+          "8966d5": false,
+          "06a0de": false,
+          "4bab48": false,
+          "8964cf": false,
+          "73348d": false
+        },
+        "kaliningrad_suwalki": {
+          "48c1bb": true,
+          "502d5d": true
+        },
+        "baltic_sea": {
+          "4ab566": false,
+          "4ab561": false,
+          "48c127": false,
+          "48c2b2": false,
+          "471f06": false,
+          "45c824": false,
+          "4aca6b": false,
+          "440214": false,
+          "48c2a8": false,
+          "4aca82": false,
+          "155c36": false,
+          "461fa0": false,
+          "4d2068": false
         }
       }
     }
