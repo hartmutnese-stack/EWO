@@ -1,8 +1,8 @@
 {
   "version": "0.5.1",
-  "generated_at": "2026-12-07T05:30:40Z",
-  "composite_raw": 26.35,
-  "smoothed_raw": 14.78,
+  "generated_at": "2026-12-07T06:00:51Z",
+  "composite_raw": 11.41,
+  "smoothed_raw": 14.74,
   "status": "BASELINE",
   "transition": {
     "previous_status": "BASELINE",
@@ -19,11 +19,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      11.53,
       6.47,
-      26.35
+      26.35,
+      11.41
     ],
-    "confirmed_raw": 6.47,
+    "confirmed_raw": 11.41,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -31,31 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-07T04:37:13Z",
-      "cells": {
-        "black_sea_south": {
-          "4bc8d4": true
-        },
-        "danube_west": {
-          "471d5f": true,
-          "89648e": false,
-          "899089": false,
-          "89616a": false,
-          "471f03": false,
-          "3c64f0": false,
-          "504e72": false,
-          "78044f": false,
-          "4a08ef": false
-        },
-        "kaliningrad_suwalki": {
-          "471f06": false
-        },
-        "baltic_sea": {
-          "4ca660": true
-        }
-      }
-    },
     {
       "ts": "2026-12-07T05:00:47Z",
       "cells": {
@@ -111,6 +86,37 @@
           "502d58": false,
           "502d5a": false,
           "502cce": false
+        }
+      }
+    },
+    {
+      "ts": "2026-12-07T06:00:46Z",
+      "cells": {
+        "black_sea_south": {},
+        "danube_west": {
+          "4bb203": false,
+          "4d0119": false,
+          "76cdb3": true,
+          "73806f": false,
+          "710101": false,
+          "440c8e": false,
+          "5004e3": false,
+          "4bb292": false,
+          "06a1e9": false,
+          "3c4a13": false,
+          "4baad3": false,
+          "4bb281": false,
+          "738069": false,
+          "4baa6d": false
+        },
+        "kaliningrad_suwalki": {},
+        "baltic_sea": {
+          "4ab563": false,
+          "502ccd": false,
+          "4ab5d0": false,
+          "51113c": false,
+          "502d9f": false,
+          "4aca94": false
         }
       }
     }
