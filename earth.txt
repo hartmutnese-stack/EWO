@@ -1,23 +1,23 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-08 14:30 UTC // COMPLETE // VALID UNTIL 2026-12-08T16:00:50Z
+ 2026-12-08 15:01 UTC // COMPLETE // VALID UNTIL 2026-12-08T16:31:08Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 8/100 | Raw: 7.0 | Confirmed: 7.0 | Smoothed: 8.57]
+ THEATER STATUS : BASELINE [Index: 9/100 | Raw: 11.47 | Confirmed: 7.0 | Smoothed: 9.37]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :   7/100 | Airborne: 2 (ISR: 1, Tankers: 0, Log: 0) | 0.52x (time of week median)
- [2] GNSS / EW Interference  :   7/100 | Danube / West Black Sea: 7.3% [95% CI: 3.9-13.2%] (3/4 cells, 67 live)
+ [1] Eastern Flank Airspace  :  16/100 | Airborne: 6 (ISR: 1, Tankers: 0, Log: 2) | 1.04x (time of week median)
+ [2] GNSS / EW Interference  :   5/100 | Danube / West Black Sea: 6.1% [95% CI: 3.0-12.1%] (3/4 cells, 64 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
- [1] Global Tectonic Activity:  18/100 | M4.5+ (24h): 10 | Max: M5.0 (120 km SSW of Kokopo, Papua New Guinea)
+ [1] Global Tectonic Activity:  17/100 | M4.5+ (24h): 9 | Max: M5.0 (120 km SSW of Kokopo, Papua New Guinea)
  [2] Space Weather           :   2/100 | Kp: 1.67 | NOAA R0 S0 G0
 
  NOTABLE ISR/TANKER TRACKS: BRIO66 (CL60)
