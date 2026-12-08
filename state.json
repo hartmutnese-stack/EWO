@@ -1,8 +1,8 @@
 {
   "version": "0.5.1",
-  "generated_at": "2026-12-08T05:17:16Z",
-  "composite_raw": 7.18,
-  "smoothed_raw": 7.02,
+  "generated_at": "2026-12-08T05:30:41Z",
+  "composite_raw": 8.53,
+  "smoothed_raw": 6.33,
   "status": "BASELINE",
   "transition": {
     "previous_status": "BASELINE",
@@ -19,11 +19,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      10.59,
       3.29,
-      7.18
+      7.18,
+      8.53
     ],
-    "confirmed_raw": 3.29,
+    "confirmed_raw": 7.18,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -31,31 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-08T04:30:35Z",
-      "cells": {
-        "black_sea_south": {},
-        "danube_west": {
-          "485ecc": false,
-          "896462": false,
-          "346206": false,
-          "ad8cab": false,
-          "4bb721": false,
-          "4bd8ac": false,
-          "4d0113": false,
-          "4ba9f6": false,
-          "4ba9c9": false,
-          "780ab7": true,
-          "4ba8f9": false
-        },
-        "kaliningrad_suwalki": {},
-        "baltic_sea": {
-          "a51770": false,
-          "040101": false,
-          "4caee0": false
-        }
-      }
-    },
     {
       "ts": "2026-12-08T05:00:49Z",
       "cells": {
@@ -105,6 +80,31 @@
           "3c6654": false,
           "502ce5": true,
           "502ce4": false
+        }
+      }
+    },
+    {
+      "ts": "2026-12-08T05:30:37Z",
+      "cells": {
+        "black_sea_south": {},
+        "danube_west": {
+          "3008ac": false,
+          "4bb324": false,
+          "4bc84a": false,
+          "4d2003": false,
+          "40688a": false,
+          "76cdb2": true,
+          "4ba915": false,
+          "4bb20e": false,
+          "471d71": false
+        },
+        "kaliningrad_suwalki": {},
+        "baltic_sea": {
+          "885104": true,
+          "461e1b": false,
+          "4ab56e": false,
+          "502d58": true,
+          "502d7a": false
         }
       }
     }
