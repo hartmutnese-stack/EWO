@@ -38,7 +38,7 @@
 <body>
     <div class="header">
         <strong>EARTH WATCH OBSERVATORY</strong><br>
-        <span class="badge-sub">TIMESTAMP: 2026-12-10 14:01 UTC // COMPLETE // v0.5.1</span><br>
+        <span class="badge-sub">TIMESTAMP: 2026-12-10 14:30 UTC // COMPLETE // v0.5.1</span><br>
         <div class="scope-notice">SCOPE: Modular OSINT &amp; planetary telemetry monitor. Unmonitored/transponder-off flights are invisible by design.</div>
         <div class="header-links">
             <a href="earth.json">[Raw JSON API]</a> &nbsp;|&nbsp;
@@ -51,7 +51,7 @@
     <div class="status-box">
         <div class="status-title">BASELINE (THEATER INDEX: 25/100)</div>
         <div class="status-desc">Monitored Eastern Flank telemetry within routine baseline bounds.</div>
-        <div class="badge-sub" style="margin-top:0.4rem;">Raw: 33.47 · Confirmed: 25.06 · 3-run smoothed: 25.26</div>
+        <div class="badge-sub" style="margin-top:0.4rem;">Raw: 18.88 · Confirmed: 18.88 · 3-run smoothed: 25.8</div>
         
         <div class="quality q-high">DATA QUALITY: HIGH (100/100)</div>
     </div>
@@ -64,13 +64,13 @@
             <!-- Baltic / Kaliningrad -->
             <rect x="40" y="18" width="235" height="82" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
             <text x="52" y="39" fill="#e2e8f0" font-size="12" font-weight="bold">BALTIC / KALININGRAD</text>
-            <text x="52" y="58" fill="#cbd5e0" font-size="11">Mil: 1 (ISR: 0)</text>
-            <text x="52" y="77" fill="#a0aec0" font-size="10">Suwalki GNSS: 23.1% [8.2-50.3%]</text>
+            <text x="52" y="58" fill="#cbd5e0" font-size="11">Mil: 0 (ISR: 0)</text>
+            <text x="52" y="77" fill="#a0aec0" font-size="10">Suwalki GNSS: 27.3% [9.7-56.6%]</text>
 
             <!-- Poland East -->
-            <rect x="40" y="112" width="170" height="130" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
+            <rect x="40" y="112" width="170" height="130" rx="4" fill="#9c7a16" fill-opacity="0.35" stroke="#9c7a16" stroke-width="1.5"/>
             <text x="52" y="136" fill="#e2e8f0" font-size="12" font-weight="bold">POLAND / EAST</text>
-            <text x="52" y="158" fill="#cbd5e0" font-size="11">Mil: 3 (ISR: 1)</text>
+            <text x="52" y="158" fill="#cbd5e0" font-size="11">Mil: 2 (ISR: 2)</text>
             <text x="52" y="178" fill="#718096" font-size="10">Eastern corridor</text>
 
             <!-- Ukraine (unmonitored ADS-B blind spot) -->
@@ -81,14 +81,14 @@
             <!-- Romania / Danube -->
             <rect x="225" y="178" width="205" height="68" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
             <text x="237" y="199" fill="#e2e8f0" font-size="12" font-weight="bold">ROMANIA / DANUBE</text>
-            <text x="237" y="218" fill="#cbd5e0" font-size="11">Mil: 2 (ISR: 0)</text>
-            <text x="237" y="235" fill="#a0aec0" font-size="10">GNSS: 10.5% [5.8-18.3%]</text>
+            <text x="237" y="218" fill="#cbd5e0" font-size="11">Mil: 1 (ISR: 0)</text>
+            <text x="237" y="235" fill="#a0aec0" font-size="10">GNSS: 7.4% [3.8-13.9%]</text>
 
             <!-- Black Sea -->
             <rect x="442" y="178" width="238" height="68" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
             <text x="454" y="199" fill="#e2e8f0" font-size="12" font-weight="bold">BLACK SEA PERIMETER</text>
-            <text x="454" y="218" fill="#cbd5e0" font-size="11">Mil: 1 (ISR: 1)</text>
-            <text x="454" y="235" fill="#a0aec0" font-size="10">South GNSS: 37.5% [13.7-69.4%]</text>
+            <text x="454" y="218" fill="#cbd5e0" font-size="11">Mil: 0 (ISR: 0)</text>
+            <text x="454" y="235" fill="#a0aec0" font-size="10">South GNSS: low (6)</text>
         </svg>
     </div>
 
@@ -101,20 +101,20 @@
             <tbody>
                 <tr>
                     <td><strong>1. Eastern Flank Airspace</strong></td>
-                    <td>Public mil ADS-B (adsb.fi)</td>
-                    <td>Airborne: 7 (ISR: 2, Tankers: 0, Log: 4) | 1.56x (time of week median)</td>
-                    <td><span class="score-pill">31/100</span></td>
+                    <td>Public mil ADS-B (adsb.lol)</td>
+                    <td>Airborne: 3 (ISR: 2, Tankers: 0, Log: 1) | 1.04x (time of week median)</td>
+                    <td><span class="score-pill">16/100</span></td>
                 </tr>
                 <tr>
                     <td><strong>2. GNSS / EW Interference</strong></td>
                     <td>Civilian ADS-B NACp &lt; 8 (unique hex)</td>
-                    <td>South Crimea / Black Sea: 37.5% [95% CI: 13.7-69.4%] (4/4 cells, 49 live)</td>
-                    <td><span class="score-pill">37/100</span></td>
+                    <td>Kaliningrad / Suwalki: 27.3% [95% CI: 9.7-56.6%] (3/4 cells, 71 live)</td>
+                    <td><span class="score-pill">23/100</span></td>
                 </tr>
             </tbody>
         </table>
     </div>
-    <div class="badge-sub" style="margin-bottom:1.5rem;">Notable ISR / Tanker tracks observed: IAM1495 (GLF5), BRIO66 (CL60)</div>
+    <div class="badge-sub" style="margin-bottom:1.5rem;">Notable ISR / Tanker tracks observed: IAM1490 (GLF5), IAM1495 (GLF5)</div>
 
     <h3>PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX)</h3>
     <div class="table-container">
