@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-10 15:31 UTC",
-  "generated_at": "2026-12-10T15:31:04Z",
-  "valid_until": "2026-12-10T17:01:04Z",
+  "timestamp": "2026-12-10 16:01 UTC",
+  "generated_at": "2026-12-10T16:01:24Z",
+  "valid_until": "2026-12-10T17:31:24Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 25.35,
-  "composite_score": 14,
-  "composite_raw": 9.94,
+  "run_duration_seconds": 31.11,
+  "composite_score": 12,
+  "composite_raw": 12.88,
   "confirmed_raw": 9.94,
-  "smoothed_raw": 14.59,
-  "display_raw": 14.59,
+  "smoothed_raw": 12.59,
+  "display_raw": 12.59,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 414"
+      "detail": "source: adsb.lol; global mil: 422"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -57,9 +57,9 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      18.88,
       14.94,
-      9.94
+      9.94,
+      12.88
     ],
     "confirmed_raw": 9.94,
     "elevated_thresholds": {
@@ -74,20 +74,20 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 12,
+      "score": 17,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 414,
+      "global_mil_targets": 422,
       "total_airborne": 3,
-      "load": 5.0,
-      "baseline": 5.5,
-      "ratio_vs_baseline": 0.91,
+      "load": 4.0,
+      "baseline": 3.5,
+      "ratio_vs_baseline": 1.14,
       "baseline_mode": "time_of_week_median",
       "roles": {
         "isr": 1,
         "tanker": 0,
-        "logistics": 2,
-        "other": 0
+        "logistics": 0,
+        "other": 2
       },
       "zones": {
         "romania_flank": {
@@ -119,21 +119,21 @@
     "ew_gnss": {
       "score": 7,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 7.5,
-      "max_ci_low": 4.1,
-      "max_ci_high": 13.3,
+      "max_degraded_pct": 7.0,
+      "max_ci_low": 3.7,
+      "max_ci_high": 12.8,
       "peak_cell": "Danube / West Black Sea",
-      "current_samples": 75,
+      "current_samples": 68,
       "observed_cells": 3,
       "total_cells": 4,
-      "baseline": 5.8,
+      "baseline": 4.7,
       "baseline_mode": "time_of_week_median",
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 1,
-          "unique_samples": 2,
-          "unique_degraded": 2,
+          "samples": 2,
+          "unique_samples": 3,
+          "unique_degraded": 3,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -142,35 +142,35 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 46,
-          "unique_samples": 133,
-          "unique_degraded": 10,
+          "samples": 43,
+          "unique_samples": 128,
+          "unique_degraded": 9,
           "runs_used": 3,
-          "pct": 7.5,
-          "ci_low": 4.1,
-          "ci_high": 13.3,
+          "pct": 7.0,
+          "ci_low": 3.7,
+          "ci_high": 12.8,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 3,
-          "unique_samples": 9,
+          "samples": 5,
+          "unique_samples": 12,
           "unique_degraded": 1,
           "runs_used": 3,
-          "pct": 11.1,
-          "ci_low": 2.0,
-          "ci_high": 43.5,
+          "pct": 8.3,
+          "ci_low": 1.5,
+          "ci_high": 35.4,
           "status": "OBSERVED"
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 25,
-          "unique_samples": 60,
+          "samples": 18,
+          "unique_samples": 56,
           "unique_degraded": 2,
           "runs_used": 3,
-          "pct": 3.3,
-          "ci_low": 0.9,
-          "ci_high": 11.4,
+          "pct": 3.6,
+          "ci_low": 1.0,
+          "ci_high": 12.1,
           "status": "OBSERVED"
         }
       },
