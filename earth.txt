@@ -1,20 +1,20 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-11 08:30 UTC // COMPLETE // VALID UNTIL 2026-12-11T10:00:51Z
+ 2026-12-11 09:00 UTC // COMPLETE // VALID UNTIL 2026-12-11T10:30:53Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 6/100 | Raw: 6.12 | Confirmed: 6.12 | Smoothed: 6.81]
+ THEATER STATUS : BASELINE [Index: 5/100 | Raw: 2.47 | Confirmed: 2.47 | Smoothed: 5.06]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :   2/100 | Airborne: 1 (ISR: 0, Tankers: 0, Log: 1) | 0.25x (time of week median)
- [2] GNSS / EW Interference  :  12/100 | Kaliningrad / Suwalki: 15.8% [95% CI: 5.5-37.6%] (3/4 cells, 48 live)
+ [1] Eastern Flank Airspace  :   0/100 | Airborne: 0 (ISR: 0, Tankers: 0, Log: 0) | 0.0x (time of week median)
+ [2] GNSS / EW Interference  :   6/100 | Kaliningrad / Suwalki: 11.1% [95% CI: 3.1-32.8%] (3/4 cells, 66 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
  [1] Global Tectonic Activity:  22/100 | M4.5+ (24h): 11 | Max: M5.2 (8 km NNW of Minto, Alaska)
