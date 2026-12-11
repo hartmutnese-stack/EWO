@@ -38,7 +38,7 @@
 <body>
     <div class="header">
         <strong>EARTH WATCH OBSERVATORY</strong><br>
-        <span class="badge-sub">TIMESTAMP: 2026-12-11 04:30 UTC // DEGRADED // v0.5.1</span><br>
+        <span class="badge-sub">TIMESTAMP: 2026-12-11 05:00 UTC // DEGRADED // v0.5.1</span><br>
         <div class="scope-notice">SCOPE: Modular OSINT &amp; planetary telemetry monitor. Unmonitored/transponder-off flights are invisible by design.</div>
         <div class="header-links">
             <a href="earth.json">[Raw JSON API]</a> &nbsp;|&nbsp;
@@ -51,7 +51,7 @@
     <div class="status-box">
         <div class="status-title">BASELINE (THEATER INDEX: 15/100)</div>
         <div class="status-desc">Monitored Eastern Flank telemetry within routine baseline bounds.</div>
-        <div class="badge-sub" style="margin-top:0.4rem;">Raw: 12.35 · Confirmed: 12.35 · 3-run smoothed: 15.57</div>
+        <div class="badge-sub" style="margin-top:0.4rem;">Raw: 12.12 · Confirmed: 12.12 · 3-run smoothed: 15.8</div>
         
         <div class="quality q-medium">DATA QUALITY: MEDIUM (85/100) // degraded: adsb_gnss</div>
     </div>
@@ -79,10 +79,10 @@
             <text x="350" y="130" text-anchor="middle" fill="#718096" font-size="10">UNMONITORED (NO CIVIL ADS-B)</text>
 
             <!-- Romania / Danube -->
-            <rect x="225" y="178" width="205" height="68" rx="4" fill="#9c7a16" fill-opacity="0.35" stroke="#9c7a16" stroke-width="1.5"/>
+            <rect x="225" y="178" width="205" height="68" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
             <text x="237" y="199" fill="#e2e8f0" font-size="12" font-weight="bold">ROMANIA / DANUBE</text>
-            <text x="237" y="218" fill="#cbd5e0" font-size="11">Mil: 0 (ISR: 0)</text>
-            <text x="237" y="235" fill="#a0aec0" font-size="10">GNSS: 22.4% [14.1-33.7%]</text>
+            <text x="237" y="218" fill="#cbd5e0" font-size="11">Mil: 1 (ISR: 0)</text>
+            <text x="237" y="235" fill="#a0aec0" font-size="10">GNSS: 21.1% [12.5-33.3%]</text>
 
             <!-- Black Sea -->
             <rect x="442" y="178" width="238" height="68" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
@@ -102,14 +102,14 @@
                 <tr>
                     <td><strong>1. Eastern Flank Airspace</strong></td>
                     <td>Public mil ADS-B (adsb.lol)</td>
-                    <td>Airborne: 0 (ISR: 0, Tankers: 0, Log: 0) | collecting baseline</td>
-                    <td><span class="score-pill">0/100</span></td>
+                    <td>Airborne: 1 (ISR: 0, Tankers: 0, Log: 0) | 1.0x (time of week median)</td>
+                    <td><span class="score-pill">1/100</span></td>
                 </tr>
                 <tr>
                     <td><strong>2. GNSS / EW Interference</strong></td>
                     <td>Civilian ADS-B NACp &lt; 8 (unique hex)</td>
-                    <td>Danube / West Black Sea: 22.4% [95% CI: 14.1-33.7%] (1/4 cells, 20 live)</td>
-                    <td><span class="score-pill">30/100</span></td>
+                    <td>Danube / West Black Sea: 21.1% [95% CI: 12.5-33.3%] (1/4 cells, 17 live)</td>
+                    <td><span class="score-pill">28/100</span></td>
                 </tr>
             </tbody>
         </table>
