@@ -1,23 +1,23 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-11 02:30 UTC // DEGRADED // VALID UNTIL 2026-12-11T04:00:40Z
+ 2026-12-11 03:00 UTC // DEGRADED // VALID UNTIL 2026-12-11T04:30:52Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 0/100 | Raw: 0.0 | Confirmed: 0.0 | Smoothed: 0.96]
+ THEATER STATUS : BASELINE [Index: 0/100 | Raw: 2.06 | Confirmed: 0.0 | Smoothed: 0.96]
  DATA QUALITY   : MEDIUM [85/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
  [1] Eastern Flank Airspace  :   0/100 | Airborne: 0 (ISR: 0, Tankers: 0, Log: 0) | collecting baseline
- [2] GNSS / EW Interference  :   0/100 | Danube / West Black Sea: 2.7% [95% CI: 0.5-13.8%] (1/4 cells, 17 live)
+ [2] GNSS / EW Interference  :   5/100 | Danube / West Black Sea: 9.3% [95% CI: 3.7-21.6%] (1/4 cells, 20 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
- [1] Global Tectonic Activity:  18/100 | M4.5+ (24h): 8 | Max: M5.1 (Pulau Pulau Tanimbar, Indonesia)
+ [1] Global Tectonic Activity:  19/100 | M4.5+ (24h): 10 | Max: M5.1 (Pulau Pulau Tanimbar, Indonesia)
  [2] Space Weather           :   2/100 | Kp: 1.67 | NOAA R0 S0 G0
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
