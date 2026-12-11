@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-11 08:00 UTC",
-  "generated_at": "2026-12-11T08:00:58Z",
-  "valid_until": "2026-12-11T09:30:58Z",
+  "timestamp": "2026-12-11 08:30 UTC",
+  "generated_at": "2026-12-11T08:30:51Z",
+  "valid_until": "2026-12-11T10:00:51Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 3.94,
-  "composite_score": 9,
-  "composite_raw": 6.59,
-  "confirmed_raw": 6.59,
-  "smoothed_raw": 9.3,
-  "display_raw": 9.3,
+  "run_duration_seconds": 5.54,
+  "composite_score": 6,
+  "composite_raw": 6.12,
+  "confirmed_raw": 6.12,
+  "smoothed_raw": 6.81,
+  "display_raw": 6.81,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 115"
+      "detail": "source: adsb.lol; global mil: 174"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -57,11 +57,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      13.59,
       7.71,
-      6.59
+      6.59,
+      6.12
     ],
-    "confirmed_raw": 6.59,
+    "confirmed_raw": 6.12,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -74,25 +74,25 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 0,
+      "score": 2,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 115,
-      "total_airborne": 0,
-      "load": 0.0,
+      "global_mil_targets": 174,
+      "total_airborne": 1,
+      "load": 1.0,
       "baseline": 4.0,
-      "ratio_vs_baseline": 0.0,
+      "ratio_vs_baseline": 0.25,
       "baseline_mode": "time_of_week_median",
       "roles": {
         "isr": 0,
         "tanker": 0,
-        "logistics": 0,
+        "logistics": 1,
         "other": 0
       },
       "zones": {
         "romania_flank": {
           "label": "Romania / Danube",
-          "count": 0,
+          "count": 1,
           "isr": 0
         },
         "black_sea": {
@@ -115,13 +115,13 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 16,
+      "score": 12,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 18.8,
-      "max_ci_low": 6.6,
-      "max_ci_high": 43.0,
+      "max_degraded_pct": 15.8,
+      "max_ci_low": 5.5,
+      "max_ci_high": 37.6,
       "peak_cell": "Kaliningrad / Suwalki",
-      "current_samples": 52,
+      "current_samples": 48,
       "observed_cells": 3,
       "total_cells": 4,
       "baseline": 2.9,
@@ -140,35 +140,35 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 27,
-          "unique_samples": 62,
-          "unique_degraded": 2,
+          "samples": 29,
+          "unique_samples": 67,
+          "unique_degraded": 3,
           "runs_used": 3,
-          "pct": 3.2,
-          "ci_low": 0.9,
-          "ci_high": 11.0,
+          "pct": 4.5,
+          "ci_low": 1.5,
+          "ci_high": 12.4,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 9,
-          "unique_samples": 16,
+          "samples": 6,
+          "unique_samples": 19,
           "unique_degraded": 3,
           "runs_used": 3,
-          "pct": 18.8,
-          "ci_low": 6.6,
-          "ci_high": 43.0,
+          "pct": 15.8,
+          "ci_low": 5.5,
+          "ci_high": 37.6,
           "status": "OBSERVED"
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 15,
-          "unique_samples": 35,
-          "unique_degraded": 0,
+          "samples": 12,
+          "unique_samples": 34,
+          "unique_degraded": 1,
           "runs_used": 3,
-          "pct": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 9.9,
+          "pct": 2.9,
+          "ci_low": 0.5,
+          "ci_high": 14.9,
           "status": "OBSERVED"
         }
       },
