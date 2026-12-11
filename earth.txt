@@ -1,26 +1,24 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-11 15:00 UTC // COMPLETE // VALID UNTIL 2026-12-11T16:30:59Z
+ 2026-12-11 15:31 UTC // COMPLETE // VALID UNTIL 2026-12-11T17:01:18Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 7/100 | Raw: 11.65 | Confirmed: 6.24 | Smoothed: 7.87]
+ THEATER STATUS : BASELINE [Index: 6/100 | Raw: 2.88 | Confirmed: 2.88 | Smoothed: 6.92]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :  10/100 | Airborne: 2 (ISR: 1, Tankers: 0, Log: 1) | 0.73x (time of week median)
- [2] GNSS / EW Interference  :  14/100 | Kaliningrad / Suwalki: 17.6% [95% CI: 6.2-41.0%] (3/4 cells, 65 live)
+ [1] Eastern Flank Airspace  :   0/100 | Airborne: 0 (ISR: 0, Tankers: 0, Log: 0) | 0.0x (time of week median)
+ [2] GNSS / EW Interference  :   7/100 | Danube / West Black Sea: 6.8% [95% CI: 3.6-12.5%] (3/4 cells, 67 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
  [1] Global Tectonic Activity:  48/100 | M4.5+ (24h): 12 | Max: M5.2 (8 km NNW of Minto, Alaska)
- [2] Space Weather           :   0/100 | Kp: 1.33 | NOAA R0 S0 G0
-
- NOTABLE ISR/TANKER TRACKS: BRIO66 (CL60)
+ [2] Space Weather           :   9/100 | Kp: 2.33 | NOAA R0 S0 G0
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
  API  : curl -sL https://earth-watch.your-subdomain.workers.dev/earth.json
