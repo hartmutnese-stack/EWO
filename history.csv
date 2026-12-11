@@ -350,3 +350,4 @@ timestamp,schema_ver,composite,active_sectors,airspace_score,airspace_load,isr_c
 2026-12-11 11:00 UTC,0.5,2.82,airspace_east+ew_gnss,2,1.5,0,0,1,4,7.4,2.1,12,5.2,0.67,
 2026-12-11 11:01 UTC,0.5,3.82,airspace_east+ew_gnss,3,2.0,0,0,1,5,9.1,2.5,12,5.2,0.67,
 2026-12-11 11:30 UTC,0.5,11.65,airspace_east+ew_gnss,3,2.0,0,0,1,24,21.1,8.5,11,5.2,0.67,
+2026-12-11 12:00 UTC,0.5,5.29,airspace_east+ew_gnss,2,1.5,0,0,1,10,15.0,5.2,11,5.2,0.67,
