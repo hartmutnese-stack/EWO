@@ -1,29 +1,29 @@
 {
   "version": "0.5.1",
-  "generated_at": "2026-12-12T11:00:50Z",
-  "composite_raw": 32.71,
-  "smoothed_raw": 30.77,
+  "generated_at": "2026-12-12T11:30:49Z",
+  "composite_raw": 3.47,
+  "smoothed_raw": 21.92,
   "status": "ELEVATED",
   "transition": {
-    "previous_status": "BASELINE",
-    "candidate_status": "ELEVATED",
+    "previous_status": "ELEVATED",
+    "candidate_status": "BASELINE",
     "required_runs": 2,
-    "confirmed_runs": 0,
-    "recovering": false,
-    "recovery_target": null,
+    "confirmed_runs": 1,
+    "recovering": true,
+    "recovery_target": "BASELINE",
     "frozen_on_fallback": false,
     "frozen_on_low_coverage": false,
     "low_cov_freeze_runs": 0,
     "uncertain_recovery": false,
     "cold_start": false,
     "capped_cold_start": false,
-    "status_changed": true,
+    "status_changed": false,
     "recent_composites": [
-      30.0,
       29.59,
-      32.71
+      32.71,
+      3.47
     ],
-    "confirmed_raw": 29.59,
+    "confirmed_raw": 3.47,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -31,67 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-12T10:00:51Z",
-      "cells": {
-        "black_sea_south": {
-          "70605f": true,
-          "8963ec": false,
-          "896523": true,
-          "88510d": true,
-          "48e899": true
-        },
-        "danube_west": {
-          "3c4591": false,
-          "48eb39": false,
-          "4baa62": false,
-          "5084e2": false,
-          "8966d0": false,
-          "896183": false,
-          "4bab2c": false,
-          "4bb142": false,
-          "4bb292": false,
-          "4d2145": false,
-          "06a2fd": false,
-          "4bc846": false,
-          "8966d3": false,
-          "4baa09": false,
-          "4bb842": false,
-          "4baa7a": false,
-          "4bcdb5": false,
-          "06a149": false,
-          "4bb2af": false,
-          "4bc889": false,
-          "4bb841": false,
-          "896181": false,
-          "4bab48": false,
-          "4baad0": false,
-          "4bb207": false,
-          "4ba9e1": false,
-          "744823": false,
-          "4bb064": false,
-          "0180ab": true,
-          "ac50fa": false,
-          "503d75": false,
-          "4baa4c": false,
-          "06a10e": false
-        },
-        "kaliningrad_suwalki": {
-          "48c12d": true
-        },
-        "baltic_sea": {
-          "3c64a9": false,
-          "461fa9": false,
-          "4601fd": false,
-          "502d0d": false,
-          "502db4": false,
-          "4aca8a": false,
-          "151fb7": false,
-          "151f0c": false,
-          "4cafd8": false
-        }
-      }
-    },
     {
       "ts": "2026-12-12T10:30:39Z",
       "cells": {
@@ -223,6 +162,60 @@
           "461e1e": false,
           "502ce5": false,
           "48c125": false
+        }
+      }
+    },
+    {
+      "ts": "2026-12-12T11:30:43Z",
+      "cells": {
+        "black_sea_south": {},
+        "danube_west": {
+          "4bd8d3": true,
+          "8963b5": false,
+          "4bb28b": false,
+          "89659c": false,
+          "4bb853": false,
+          "504e59": false,
+          "4bbd01": false,
+          "710100": false,
+          "4bb0f6": false,
+          "86eec2": false,
+          "4bb1e6": false,
+          "4bb105": false,
+          "8964d3": true,
+          "4bab22": false,
+          "4bc88f": false,
+          "151d7c": false,
+          "516091": false,
+          "06a052": false,
+          "39de44": false,
+          "4baa45": false,
+          "4d200e": false,
+          "39b22e": false,
+          "4bb056": false
+        },
+        "kaliningrad_suwalki": {
+          "48e9f5": false,
+          "48af19": false,
+          "781717": false,
+          "48e97c": false,
+          "4d24b1": false,
+          "4b8e45": false,
+          "48ae02": false,
+          "502d5e": false,
+          "48ad0f": false,
+          "4bb859": false
+        },
+        "baltic_sea": {
+          "461e15": false,
+          "780d22": true,
+          "502ce5": false,
+          "8963e2": false,
+          "461f9d": false,
+          "4cadbb": false,
+          "7609a8": false,
+          "0102b4": false,
+          "c07a14": false
         }
       }
     }
