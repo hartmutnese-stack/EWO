@@ -1,24 +1,24 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-12 15:00 UTC // COMPLETE // VALID UNTIL 2026-12-12T16:30:51Z
+ 2026-12-12 15:30 UTC // COMPLETE // VALID UNTIL 2026-12-12T17:00:47Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 7/100 | Raw: 5.65 | Confirmed: 5.65 | Smoothed: 7.77]
+ THEATER STATUS : BASELINE [Index: 6/100 | Raw: 6.18 | Confirmed: 5.65 | Smoothed: 6.81]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :   4/100 | Airborne: 2 (ISR: 0, Tankers: 0, Log: 0) | 0.33x (time of week median)
- [2] GNSS / EW Interference  :   8/100 | Central Baltic: 10.3% [95% CI: 4.1-23.6%] (3/4 cells, 51 live)
+ [1] Eastern Flank Airspace  :   0/100 | Airborne: 0 (ISR: 0, Tankers: 0, Log: 0) | 0.0x (time of week median)
+ [2] GNSS / EW Interference  :  15/100 | Kaliningrad / Suwalki: 18.8% [95% CI: 6.6-43.0%] (3/4 cells, 43 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
  [1] Global Tectonic Activity:  27/100 | M4.5+ (24h): 12 | Max: M5.4 (199 km NW of Tobelo, Indonesia)
- [2] Space Weather           :   2/100 | Kp: 1.67 | NOAA R0 S0 G0
+ [2] Space Weather           :   0/100 | Kp: 0.33 | NOAA R0 S0 G0
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
  API  : curl -sL https://earth-watch.your-subdomain.workers.dev/earth.json
