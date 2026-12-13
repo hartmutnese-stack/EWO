@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-13 11:00 UTC",
-  "generated_at": "2026-12-13T11:00:53Z",
-  "valid_until": "2026-12-13T12:30:53Z",
+  "timestamp": "2026-12-13 11:30 UTC",
+  "generated_at": "2026-12-13T11:30:39Z",
+  "valid_until": "2026-12-13T13:00:39Z",
   "run_status": "COMPLETE",
   "run_duration_seconds": 4.81,
-  "composite_score": 19,
-  "composite_raw": 20.24,
-  "confirmed_raw": 20.24,
-  "smoothed_raw": 19.96,
-  "display_raw": 19.96,
+  "composite_score": 21,
+  "composite_raw": 13.53,
+  "confirmed_raw": 13.53,
+  "smoothed_raw": 21.16,
+  "display_raw": 21.16,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,11 +25,11 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 89"
+      "detail": "source: adsb.lol; global mil: 79"
     },
     "adsb_gnss": {
       "status": "OK",
-      "detail": "3/4 sub-cells observed; source: adsb.lol"
+      "detail": "4/4 sub-cells observed; source: adsb.lol"
     },
     "alerts_ua": {
       "status": "DISABLED",
@@ -57,11 +57,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      9.94,
       29.71,
-      20.24
+      20.24,
+      13.53
     ],
-    "confirmed_raw": 20.24,
+    "confirmed_raw": 13.53,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -74,25 +74,25 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 33,
+      "score": 9,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 89,
-      "total_airborne": 4,
-      "load": 7.0,
+      "global_mil_targets": 79,
+      "total_airborne": 1,
+      "load": 3.0,
       "baseline": 4.0,
-      "ratio_vs_baseline": 1.75,
+      "ratio_vs_baseline": 0.75,
       "baseline_mode": "time_of_week_median",
       "roles": {
-        "isr": 2,
+        "isr": 1,
         "tanker": 0,
         "logistics": 0,
-        "other": 2
+        "other": 0
       },
       "zones": {
         "romania_flank": {
           "label": "Romania / Danube",
-          "count": 1,
+          "count": 0,
           "isr": 0
         },
         "black_sea": {
@@ -102,76 +102,75 @@
         },
         "poland_flank": {
           "label": "Poland / East",
-          "count": 1,
-          "isr": 1
+          "count": 0,
+          "isr": 0
         },
         "baltic_corridor": {
           "label": "Baltic / Kaliningrad",
-          "count": 2,
+          "count": 1,
           "isr": 1
         }
       },
       "notable": [
-        "DUKE67 (BE20)",
         "NATO17 (E3TF)"
       ],
       "fallback": false
     },
     "ew_gnss": {
-      "score": 2,
+      "score": 20,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 4.2,
-      "max_ci_low": 1.6,
-      "max_ci_high": 10.2,
-      "peak_cell": "Danube / West Black Sea",
-      "current_samples": 65,
-      "observed_cells": 3,
+      "max_degraded_pct": 21.4,
+      "max_ci_low": 7.6,
+      "max_ci_high": 47.6,
+      "peak_cell": "South Crimea / Black Sea",
+      "current_samples": 68,
+      "observed_cells": 4,
       "total_cells": 4,
       "baseline": 4.7,
       "baseline_mode": "time_of_week_median",
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 4,
-          "unique_samples": 7,
-          "unique_degraded": 2,
+          "samples": 7,
+          "unique_samples": 14,
+          "unique_degraded": 3,
           "runs_used": 3,
-          "pct": null,
-          "ci_low": null,
-          "ci_high": null,
-          "status": "LOW_COVERAGE"
+          "pct": 21.4,
+          "ci_low": 7.6,
+          "ci_high": 47.6,
+          "status": "OBSERVED"
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 37,
-          "unique_samples": 96,
-          "unique_degraded": 4,
+          "samples": 41,
+          "unique_samples": 102,
+          "unique_degraded": 7,
           "runs_used": 3,
-          "pct": 4.2,
-          "ci_low": 1.6,
-          "ci_high": 10.2,
+          "pct": 6.9,
+          "ci_low": 3.4,
+          "ci_high": 13.5,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 7,
-          "unique_samples": 16,
-          "unique_degraded": 1,
+          "samples": 5,
+          "unique_samples": 15,
+          "unique_degraded": 2,
           "runs_used": 3,
-          "pct": 6.2,
-          "ci_low": 1.1,
-          "ci_high": 28.3,
+          "pct": 13.3,
+          "ci_low": 3.7,
+          "ci_high": 37.9,
           "status": "OBSERVED"
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 17,
+          "samples": 15,
           "unique_samples": 42,
-          "unique_degraded": 0,
+          "unique_degraded": 1,
           "runs_used": 3,
-          "pct": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 8.4,
+          "pct": 2.4,
+          "ci_low": 0.4,
+          "ci_high": 12.3,
           "status": "OBSERVED"
         }
       },
@@ -181,12 +180,12 @@
   },
   "context": {
     "seismic": {
-      "score": 34,
-      "count_m45": 20,
+      "score": 31,
+      "count_m45": 19,
       "count_m60": 0,
       "tsunami_flags": 0,
-      "max_mag": 5.4,
-      "top_event": "199 km NW of Tobelo, Indonesia",
+      "max_mag": 5.3,
+      "top_event": "south of the Fiji Islands",
       "fallback": false
     },
     "space_weather": {
