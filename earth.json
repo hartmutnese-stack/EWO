@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-13 19:30 UTC",
-  "generated_at": "2026-12-13T19:30:42Z",
-  "valid_until": "2026-12-13T21:00:42Z",
+  "timestamp": "2026-12-13 20:00 UTC",
+  "generated_at": "2026-12-13T20:00:48Z",
+  "valid_until": "2026-12-13T21:30:48Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 4.85,
-  "composite_score": 2,
-  "composite_raw": 3.47,
-  "confirmed_raw": 2.06,
-  "smoothed_raw": 2.45,
-  "display_raw": 2.45,
+  "run_duration_seconds": 4.84,
+  "composite_score": 3,
+  "composite_raw": 5.65,
+  "confirmed_raw": 3.47,
+  "smoothed_raw": 3.73,
+  "display_raw": 3.73,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 143"
+      "detail": "source: adsb.lol; global mil: 144"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -57,11 +57,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      1.82,
       2.06,
-      3.47
+      3.47,
+      5.65
     ],
-    "confirmed_raw": 2.06,
+    "confirmed_raw": 3.47,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -74,30 +74,30 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 1,
+      "score": 4,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 143,
+      "global_mil_targets": 144,
       "total_airborne": 1,
-      "load": 0.5,
+      "load": 1.0,
       "baseline": 0.0,
       "ratio_vs_baseline": null,
       "baseline_mode": "time_of_week_median",
       "roles": {
         "isr": 0,
         "tanker": 0,
-        "logistics": 0,
-        "other": 1
+        "logistics": 1,
+        "other": 0
       },
       "zones": {
         "romania_flank": {
           "label": "Romania / Danube",
-          "count": 0,
+          "count": 1,
           "isr": 0
         },
         "black_sea": {
           "label": "Black Sea",
-          "count": 1,
+          "count": 0,
           "isr": 0
         },
         "poland_flank": {
@@ -115,23 +115,23 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 7,
+      "score": 8,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 7.8,
-      "max_ci_low": 3.4,
-      "max_ci_high": 17.0,
+      "max_degraded_pct": 9.1,
+      "max_ci_low": 4.2,
+      "max_ci_high": 18.4,
       "peak_cell": "Danube / West Black Sea",
       "current_samples": 31,
       "observed_cells": 2,
       "total_cells": 4,
-      "baseline": 3.2,
+      "baseline": 2.9,
       "baseline_mode": "time_of_week_median",
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 1,
-          "unique_samples": 3,
-          "unique_degraded": 0,
+          "samples": 2,
+          "unique_samples": 4,
+          "unique_degraded": 1,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -140,19 +140,19 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 16,
-          "unique_samples": 64,
-          "unique_degraded": 5,
+          "samples": 24,
+          "unique_samples": 66,
+          "unique_degraded": 6,
           "runs_used": 3,
-          "pct": 7.8,
-          "ci_low": 3.4,
-          "ci_high": 17.0,
+          "pct": 9.1,
+          "ci_low": 4.2,
+          "ci_high": 18.4,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 2,
-          "unique_samples": 4,
+          "samples": 0,
+          "unique_samples": 3,
           "unique_degraded": 0,
           "runs_used": 3,
           "pct": null,
@@ -162,13 +162,13 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 12,
-          "unique_samples": 25,
+          "samples": 5,
+          "unique_samples": 26,
           "unique_degraded": 0,
           "runs_used": 3,
           "pct": 0.0,
           "ci_low": 0.0,
-          "ci_high": 13.3,
+          "ci_high": 12.9,
           "status": "OBSERVED"
         }
       },
@@ -178,12 +178,12 @@
   },
   "context": {
     "seismic": {
-      "score": 30,
+      "score": 34,
       "count_m45": 18,
       "count_m60": 0,
       "tsunami_flags": 0,
-      "max_mag": 5.3,
-      "top_event": "south of the Fiji Islands",
+      "max_mag": 5.5,
+      "top_event": "293 km SE of Attu Station, Alaska",
       "fallback": false
     },
     "space_weather": {
