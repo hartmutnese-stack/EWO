@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-14 02:30 UTC",
-  "generated_at": "2026-12-14T02:30:39Z",
-  "valid_until": "2026-12-14T04:00:39Z",
+  "timestamp": "2026-12-14 03:00 UTC",
+  "generated_at": "2026-12-14T03:00:51Z",
+  "valid_until": "2026-12-14T04:30:51Z",
   "run_status": "DEGRADED",
-  "run_duration_seconds": 4.37,
-  "composite_score": 3,
-  "composite_raw": 5.35,
-  "confirmed_raw": 2.06,
-  "smoothed_raw": 3.02,
-  "display_raw": 3.02,
+  "run_duration_seconds": 4.11,
+  "composite_score": 4,
+  "composite_raw": 4.94,
+  "confirmed_raw": 4.94,
+  "smoothed_raw": 4.12,
+  "display_raw": 4.12,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -27,7 +27,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 97"
+      "detail": "source: adsb.lol; global mil: 94"
     },
     "adsb_gnss": {
       "status": "LOW_COVERAGE",
@@ -59,11 +59,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      1.65,
       2.06,
-      5.35
+      5.35,
+      4.94
     ],
-    "confirmed_raw": 2.06,
+    "confirmed_raw": 4.94,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -79,7 +79,7 @@
       "score": 0,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 97,
+      "global_mil_targets": 94,
       "total_airborne": 0,
       "load": 0.0,
       "baseline": 0.0,
@@ -117,23 +117,23 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 13,
+      "score": 12,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 19.0,
-      "max_ci_low": 7.7,
-      "max_ci_high": 40.0,
+      "max_degraded_pct": 16.3,
+      "max_ci_low": 8.1,
+      "max_ci_high": 30.0,
       "peak_cell": "Danube / West Black Sea",
-      "current_samples": 18,
+      "current_samples": 32,
       "observed_cells": 1,
       "total_cells": 4,
-      "baseline": 7.45,
+      "baseline": 8.55,
       "baseline_mode": "time_of_week_median",
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 5,
-          "unique_samples": 6,
-          "unique_degraded": 3,
+          "samples": 2,
+          "unique_samples": 7,
+          "unique_degraded": 4,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -142,13 +142,13 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 12,
-          "unique_samples": 21,
-          "unique_degraded": 4,
+          "samples": 28,
+          "unique_samples": 43,
+          "unique_degraded": 7,
           "runs_used": 3,
-          "pct": 19.0,
-          "ci_low": 7.7,
-          "ci_high": 40.0,
+          "pct": 16.3,
+          "ci_low": 8.1,
+          "ci_high": 30.0,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
@@ -164,9 +164,9 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 1,
-          "unique_samples": 2,
-          "unique_degraded": 1,
+          "samples": 2,
+          "unique_samples": 4,
+          "unique_degraded": 2,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -185,7 +185,7 @@
       "count_m60": 0,
       "tsunami_flags": 0,
       "max_mag": 5.4,
-      "top_event": "79 km ENE of Dingxi, China",
+      "top_event": "73 km ENE of Dingxi, China",
       "fallback": false
     },
     "space_weather": {
