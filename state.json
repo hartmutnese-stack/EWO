@@ -1,8 +1,8 @@
 {
   "version": "0.5.1",
-  "generated_at": "2026-12-15T21:00:44Z",
-  "composite_raw": 6.47,
-  "smoothed_raw": 5.96,
+  "generated_at": "2026-12-15T21:30:32Z",
+  "composite_raw": 2.88,
+  "smoothed_raw": 4.08,
   "status": "BASELINE",
   "transition": {
     "previous_status": "BASELINE",
@@ -19,9 +19,9 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      8.53,
       2.88,
-      6.47
+      6.47,
+      2.88
     ],
     "confirmed_raw": 2.88,
     "elevated_thresholds": {
@@ -31,41 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-15T20:00:30Z",
-      "cells": {
-        "black_sea_south": {},
-        "danube_west": {
-          "4baa8f": false,
-          "4bc842": true,
-          "4a08ee": false,
-          "01025a": false,
-          "4baa92": false,
-          "4bb26e": false,
-          "71c382": false,
-          "4baa8e": false,
-          "4bb264": false,
-          "4bb84c": false,
-          "4bb276": false,
-          "48418c": false,
-          "4ba90e": false,
-          "4bb245": false,
-          "4bab24": false,
-          "4baa73": false,
-          "4baa4e": false,
-          "71011d": false
-        },
-        "kaliningrad_suwalki": {},
-        "baltic_sea": {
-          "459a66": false,
-          "4ac9e9": true,
-          "461f35": false,
-          "461f6e": false,
-          "502da9": false,
-          "502d7a": false
-        }
-      }
-    },
     {
       "ts": "2026-12-15T20:30:26Z",
       "cells": {
@@ -131,6 +96,25 @@
         "baltic_sea": {
           "440af4": true,
           "4ca857": false
+        }
+      }
+    },
+    {
+      "ts": "2026-12-15T21:30:26Z",
+      "cells": {
+        "black_sea_south": {},
+        "danube_west": {
+          "896214": false,
+          "80073a": false,
+          "4ba9d0": false,
+          "7609a8": false,
+          "840df8": false,
+          "4baa64": false
+        },
+        "kaliningrad_suwalki": {},
+        "baltic_sea": {
+          "a51770": false,
+          "440050": false
         }
       }
     }
