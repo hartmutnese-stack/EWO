@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-15 19:30 UTC",
-  "generated_at": "2026-12-15T19:30:32Z",
-  "valid_until": "2026-12-15T21:00:32Z",
+  "timestamp": "2026-12-15 20:00 UTC",
+  "generated_at": "2026-12-15T20:00:36Z",
+  "valid_until": "2026-12-15T21:30:36Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 5.39,
-  "composite_score": 3,
-  "composite_raw": 2.65,
-  "confirmed_raw": 2.47,
-  "smoothed_raw": 3.04,
-  "display_raw": 3.04,
+  "run_duration_seconds": 5.68,
+  "composite_score": 4,
+  "composite_raw": 8.53,
+  "confirmed_raw": 2.65,
+  "smoothed_raw": 4.55,
+  "display_raw": 4.55,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 438"
+      "detail": "source: adsb.lol; global mil: 425"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -57,11 +57,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      4.0,
       2.47,
-      2.65
+      2.65,
+      8.53
     ],
-    "confirmed_raw": 2.47,
+    "confirmed_raw": 2.65,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -74,20 +74,20 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 1,
+      "score": 4,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 438,
+      "global_mil_targets": 425,
       "total_airborne": 1,
-      "load": 0.5,
-      "baseline": 0.5,
-      "ratio_vs_baseline": 1.0,
+      "load": 1.0,
+      "baseline": 0.0,
+      "ratio_vs_baseline": null,
       "baseline_mode": "time_of_week_median",
       "roles": {
         "isr": 0,
         "tanker": 0,
-        "logistics": 0,
-        "other": 1
+        "logistics": 1,
+        "other": 0
       },
       "zones": {
         "romania_flank": {
@@ -115,23 +115,23 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 5,
+      "score": 15,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 10.5,
-      "max_ci_low": 2.9,
-      "max_ci_high": 31.4,
+      "max_degraded_pct": 17.6,
+      "max_ci_low": 6.2,
+      "max_ci_high": 41.0,
       "peak_cell": "Central Baltic",
-      "current_samples": 30,
+      "current_samples": 24,
       "observed_cells": 2,
       "total_cells": 4,
-      "baseline": 2.6,
+      "baseline": 2.5,
       "baseline_mode": "time_of_week_median",
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
           "samples": 0,
-          "unique_samples": 2,
-          "unique_degraded": 1,
+          "unique_samples": 0,
+          "unique_degraded": 0,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -140,18 +140,18 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 20,
-          "unique_samples": 38,
-          "unique_degraded": 1,
+          "samples": 18,
+          "unique_samples": 46,
+          "unique_degraded": 2,
           "runs_used": 3,
-          "pct": 2.6,
-          "ci_low": 0.5,
-          "ci_high": 13.5,
+          "pct": 4.3,
+          "ci_low": 1.2,
+          "ci_high": 14.5,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 3,
+          "samples": 0,
           "unique_samples": 4,
           "unique_degraded": 0,
           "runs_used": 3,
@@ -162,13 +162,13 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 7,
-          "unique_samples": 19,
-          "unique_degraded": 2,
+          "samples": 6,
+          "unique_samples": 17,
+          "unique_degraded": 3,
           "runs_used": 3,
-          "pct": 10.5,
-          "ci_low": 2.9,
-          "ci_high": 31.4,
+          "pct": 17.6,
+          "ci_low": 6.2,
+          "ci_high": 41.0,
           "status": "OBSERVED"
         }
       },
@@ -178,12 +178,12 @@
   },
   "context": {
     "seismic": {
-      "score": 30,
-      "count_m45": 18,
+      "score": 31,
+      "count_m45": 19,
       "count_m60": 0,
       "tsunami_flags": 0,
       "max_mag": 5.3,
-      "top_event": "52 km ENE of Ossora, Russia",
+      "top_event": "24 km NW of Norsup, Vanuatu",
       "fallback": false
     },
     "space_weather": {
