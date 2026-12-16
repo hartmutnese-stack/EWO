@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-16 00:00 UTC",
-  "generated_at": "2026-12-16T00:00:44Z",
-  "valid_until": "2026-12-16T01:30:44Z",
+  "timestamp": "2026-12-16 00:30 UTC",
+  "generated_at": "2026-12-16T00:30:30Z",
+  "valid_until": "2026-12-16T02:00:30Z",
   "run_status": "DEGRADED",
-  "run_duration_seconds": 6.66,
+  "run_duration_seconds": 4.92,
   "composite_score": 6,
   "composite_raw": 5.65,
   "confirmed_raw": 5.65,
-  "smoothed_raw": 6.69,
-  "display_raw": 6.69,
+  "smoothed_raw": 6.79,
+  "display_raw": 6.79,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -27,7 +27,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 272"
+      "detail": "source: adsb.lol; global mil: 284"
     },
     "adsb_gnss": {
       "status": "LOW_COVERAGE",
@@ -59,8 +59,8 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      5.35,
       9.06,
+      5.65,
       5.65
     ],
     "confirmed_raw": 5.65,
@@ -79,7 +79,7 @@
       "score": 4,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 272,
+      "global_mil_targets": 284,
       "total_airborne": 1,
       "load": 1.0,
       "baseline": 0.0,
@@ -119,11 +119,11 @@
     "ew_gnss": {
       "score": 8,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 9.8,
-      "max_ci_low": 4.3,
-      "max_ci_high": 21.0,
+      "max_degraded_pct": 11.5,
+      "max_ci_low": 4.0,
+      "max_ci_high": 29.0,
       "peak_cell": "Danube / West Black Sea",
-      "current_samples": 20,
+      "current_samples": 3,
       "observed_cells": 1,
       "total_cells": 4,
       "baseline": 3.3,
@@ -131,9 +131,9 @@
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 0,
-          "unique_samples": 2,
-          "unique_degraded": 2,
+          "samples": 2,
+          "unique_samples": 3,
+          "unique_degraded": 1,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -142,13 +142,13 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 20,
-          "unique_samples": 51,
-          "unique_degraded": 5,
+          "samples": 1,
+          "unique_samples": 26,
+          "unique_degraded": 3,
           "runs_used": 3,
-          "pct": 9.8,
-          "ci_low": 4.3,
-          "ci_high": 21.0,
+          "pct": 11.5,
+          "ci_low": 4.0,
+          "ci_high": 29.0,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
@@ -189,8 +189,8 @@
       "fallback": false
     },
     "space_weather": {
-      "score": 6,
-      "kp_index": 2.0,
+      "score": 18,
+      "kp_index": 3.0,
       "r_scale": 0,
       "s_scale": 0,
       "g_scale": 0,
