@@ -1,26 +1,26 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-16 09:30 UTC // COMPLETE // VALID UNTIL 2026-12-16T11:00:28Z
+ 2026-12-16 10:00 UTC // COMPLETE // VALID UNTIL 2026-12-16T11:30:36Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 21/100 | Raw: 30.0 | Confirmed: 13.82 | Smoothed: 21.55]
+ THEATER STATUS : BASELINE [Index: 24/100 | Raw: 29.88 | Confirmed: 29.88 | Smoothed: 24.57]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :  30/100 | Airborne: 5 (ISR: 1, Tankers: 1, Log: 0) | 1.62x (time of week median)
- [2] GNSS / EW Interference  :  30/100 | Danube / West Black Sea: 16.7% [95% CI: 10.0-26.5%] (2/4 cells, 41 live)
+ [1] Eastern Flank Airspace  :  34/100 | Airborne: 5 (ISR: 3, Tankers: 0, Log: 0) | 1.67x (time of week median)
+ [2] GNSS / EW Interference  :  24/100 | Danube / West Black Sea: 14.9% [95% CI: 8.5-24.7%] (3/4 cells, 49 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
  [1] Global Tectonic Activity:  38/100 | M4.5+ (24h): 18 | Max: M5.7 (Bonin Islands, Japan region)
  [2] Space Weather           :   6/100 | Kp: 2.0 | NOAA R0 S0 G0
 
- NOTABLE ISR/TANKER TRACKS: BRIO66 (CL60), AE05B1 (K35R)
+ NOTABLE ISR/TANKER TRACKS: RRR7216 (R135), BRIO66 (CL60), IAM1495 (GLF5)
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
  API  : curl -sL https://earth-watch.your-subdomain.workers.dev/earth.json
