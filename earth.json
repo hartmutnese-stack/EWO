@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-17 21:00 UTC",
-  "generated_at": "2026-12-17T21:00:45Z",
-  "valid_until": "2026-12-17T22:30:45Z",
+  "timestamp": "2026-12-17 21:30 UTC",
+  "generated_at": "2026-12-17T21:30:51Z",
+  "valid_until": "2026-12-17T23:00:51Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 4.27,
-  "composite_score": 6,
-  "composite_raw": 9.88,
-  "confirmed_raw": 6.47,
-  "smoothed_raw": 6.14,
-  "display_raw": 6.14,
+  "run_duration_seconds": 5.08,
+  "composite_score": 8,
+  "composite_raw": 10.29,
+  "confirmed_raw": 9.88,
+  "smoothed_raw": 8.88,
+  "display_raw": 8.88,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 374"
+      "detail": "source: adsb.lol; global mil: 368"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -57,11 +57,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      2.06,
       6.47,
-      9.88
+      9.88,
+      10.29
     ],
-    "confirmed_raw": 6.47,
+    "confirmed_raw": 9.88,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -77,7 +77,7 @@
       "score": 0,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 374,
+      "global_mil_targets": 368,
       "total_airborne": 0,
       "load": 0.0,
       "baseline": 0.0,
@@ -115,13 +115,13 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 24,
+      "score": 25,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 21.1,
-      "max_ci_low": 8.5,
-      "max_ci_high": 43.3,
+      "max_degraded_pct": 25.0,
+      "max_ci_low": 8.9,
+      "max_ci_high": 53.2,
       "peak_cell": "Central Baltic",
-      "current_samples": 25,
+      "current_samples": 14,
       "observed_cells": 2,
       "total_cells": 4,
       "baseline": 2.9,
@@ -140,18 +140,18 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 19,
-          "unique_samples": 39,
+          "samples": 12,
+          "unique_samples": 42,
           "unique_degraded": 1,
           "runs_used": 3,
-          "pct": 2.6,
-          "ci_low": 0.5,
-          "ci_high": 13.2,
+          "pct": 2.4,
+          "ci_low": 0.4,
+          "ci_high": 12.3,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 1,
+          "samples": 0,
           "unique_samples": 1,
           "unique_degraded": 1,
           "runs_used": 3,
@@ -162,13 +162,13 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 5,
-          "unique_samples": 19,
-          "unique_degraded": 4,
+          "samples": 2,
+          "unique_samples": 12,
+          "unique_degraded": 3,
           "runs_used": 3,
-          "pct": 21.1,
-          "ci_low": 8.5,
-          "ci_high": 43.3,
+          "pct": 25.0,
+          "ci_low": 8.9,
+          "ci_high": 53.2,
           "status": "OBSERVED"
         }
       },
@@ -178,17 +178,17 @@
   },
   "context": {
     "seismic": {
-      "score": 57,
-      "count_m45": 10,
+      "score": 18,
+      "count_m45": 8,
       "count_m60": 0,
-      "tsunami_flags": 1,
-      "max_mag": 5.7,
-      "top_event": "Rat Islands, Aleutian Islands, Alaska",
+      "tsunami_flags": 0,
+      "max_mag": 5.1,
+      "top_event": "80 km N of Ruteng, Indonesia",
       "fallback": false
     },
     "space_weather": {
-      "score": 2,
-      "kp_index": 1.67,
+      "score": 0,
+      "kp_index": 0.33,
       "r_scale": 0,
       "s_scale": 0,
       "g_scale": 0,
