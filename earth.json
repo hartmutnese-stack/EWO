@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-17 15:56 UTC",
-  "generated_at": "2026-12-17T15:56:52Z",
-  "valid_until": "2026-12-17T17:26:52Z",
+  "timestamp": "2026-12-17 16:00 UTC",
+  "generated_at": "2026-12-17T16:00:35Z",
+  "valid_until": "2026-12-17T17:30:35Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 19.4,
-  "composite_score": 8,
-  "composite_raw": 9.76,
-  "confirmed_raw": 7.35,
-  "smoothed_raw": 8.41,
-  "display_raw": 8.41,
+  "run_duration_seconds": 4.31,
+  "composite_score": 16,
+  "composite_raw": 31.18,
+  "confirmed_raw": 9.76,
+  "smoothed_raw": 16.1,
+  "display_raw": 16.1,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 397"
+      "detail": "source: adsb.lol; global mil: 385"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -57,11 +57,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      8.12,
       7.35,
-      9.76
+      9.76,
+      31.18
     ],
-    "confirmed_raw": 7.35,
+    "confirmed_raw": 9.76,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -74,18 +74,18 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 11,
+      "score": 39,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 397,
-      "total_airborne": 2,
-      "load": 4.0,
-      "baseline": 5.0,
-      "ratio_vs_baseline": 0.8,
+      "global_mil_targets": 385,
+      "total_airborne": 3,
+      "load": 6.0,
+      "baseline": 2.0,
+      "ratio_vs_baseline": 3.0,
       "baseline_mode": "time_of_week_median",
       "roles": {
         "isr": 1,
-        "tanker": 0,
+        "tanker": 1,
         "logistics": 1,
         "other": 0
       },
@@ -102,7 +102,7 @@
         },
         "poland_flank": {
           "label": "Poland / East",
-          "count": 1,
+          "count": 2,
           "isr": 1
         },
         "baltic_corridor": {
@@ -112,28 +112,29 @@
         }
       },
       "notable": [
+        "RRR2207 (A332)",
         "NATO02 (E3TF)"
       ],
       "fallback": false
     },
     "ew_gnss": {
-      "score": 8,
+      "score": 20,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 9.7,
-      "max_ci_low": 4.5,
-      "max_ci_high": 19.5,
+      "max_degraded_pct": 15.6,
+      "max_ci_low": 7.7,
+      "max_ci_high": 28.8,
       "peak_cell": "Central Baltic",
-      "current_samples": 57,
+      "current_samples": 60,
       "observed_cells": 3,
       "total_cells": 4,
-      "baseline": 5.7,
+      "baseline": 4.65,
       "baseline_mode": "time_of_week_median",
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
           "samples": 1,
-          "unique_samples": 5,
-          "unique_degraded": 3,
+          "unique_samples": 2,
+          "unique_degraded": 2,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -142,18 +143,18 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 28,
-          "unique_samples": 87,
-          "unique_degraded": 7,
+          "samples": 32,
+          "unique_samples": 77,
+          "unique_degraded": 5,
           "runs_used": 3,
-          "pct": 8.0,
-          "ci_low": 4.0,
-          "ci_high": 15.7,
+          "pct": 6.5,
+          "ci_low": 2.8,
+          "ci_high": 14.3,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 4,
+          "samples": 5,
           "unique_samples": 8,
           "unique_degraded": 0,
           "runs_used": 3,
@@ -164,13 +165,13 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 24,
-          "unique_samples": 62,
-          "unique_degraded": 6,
+          "samples": 22,
+          "unique_samples": 45,
+          "unique_degraded": 7,
           "runs_used": 3,
-          "pct": 9.7,
-          "ci_low": 4.5,
-          "ci_high": 19.5,
+          "pct": 15.6,
+          "ci_low": 7.7,
+          "ci_high": 28.8,
           "status": "OBSERVED"
         }
       },
