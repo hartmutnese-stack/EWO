@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-18 04:00 UTC",
-  "generated_at": "2026-12-18T04:00:53Z",
-  "valid_until": "2026-12-18T05:30:53Z",
+  "timestamp": "2026-12-18 04:30 UTC",
+  "generated_at": "2026-12-18T04:30:42Z",
+  "valid_until": "2026-12-18T06:00:42Z",
   "run_status": "DEGRADED",
-  "run_duration_seconds": 4.82,
-  "composite_score": 13,
-  "composite_raw": 19.35,
-  "confirmed_raw": 13.59,
-  "smoothed_raw": 13.59,
-  "display_raw": 13.59,
+  "run_duration_seconds": 4.79,
+  "composite_score": 17,
+  "composite_raw": 20.76,
+  "confirmed_raw": 19.35,
+  "smoothed_raw": 17.9,
+  "display_raw": 17.9,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -27,7 +27,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 143"
+      "detail": "source: adsb.lol; global mil: 125"
     },
     "adsb_gnss": {
       "status": "LOW_COVERAGE",
@@ -59,11 +59,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      7.82,
       13.59,
-      19.35
+      19.35,
+      20.76
     ],
-    "confirmed_raw": 13.59,
+    "confirmed_raw": 19.35,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -76,25 +76,25 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 0,
+      "score": 8,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 143,
-      "total_airborne": 0,
-      "load": 0.0,
+      "global_mil_targets": 125,
+      "total_airborne": 1,
+      "load": 2.0,
       "baseline": 0.0,
       "ratio_vs_baseline": null,
       "baseline_mode": "time_of_week_median",
       "roles": {
         "isr": 0,
-        "tanker": 0,
+        "tanker": 1,
         "logistics": 0,
         "other": 0
       },
       "zones": {
         "romania_flank": {
           "label": "Romania / Danube",
-          "count": 0,
+          "count": 1,
           "isr": 0
         },
         "black_sea": {
@@ -113,17 +113,19 @@
           "isr": 0
         }
       },
-      "notable": [],
+      "notable": [
+        "RCH126 (K35R)"
+      ],
       "fallback": false
     },
     "ew_gnss": {
-      "score": 47,
+      "score": 39,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 31.6,
-      "max_ci_low": 21.0,
-      "max_ci_high": 44.5,
+      "max_degraded_pct": 27.6,
+      "max_ci_low": 17.8,
+      "max_ci_high": 40.2,
       "peak_cell": "Danube / West Black Sea",
-      "current_samples": 22,
+      "current_samples": 18,
       "observed_cells": 1,
       "total_cells": 4,
       "baseline": 8.2,
@@ -131,9 +133,9 @@
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 2,
-          "unique_samples": 7,
-          "unique_degraded": 4,
+          "samples": 0,
+          "unique_samples": 5,
+          "unique_degraded": 3,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -142,13 +144,13 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 19,
-          "unique_samples": 57,
-          "unique_degraded": 18,
+          "samples": 17,
+          "unique_samples": 58,
+          "unique_degraded": 16,
           "runs_used": 3,
-          "pct": 31.6,
-          "ci_low": 21.0,
-          "ci_high": 44.5,
+          "pct": 27.6,
+          "ci_low": 17.8,
+          "ci_high": 40.2,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
@@ -165,7 +167,7 @@
         "baltic_sea": {
           "label": "Central Baltic",
           "samples": 1,
-          "unique_samples": 3,
+          "unique_samples": 4,
           "unique_degraded": 0,
           "runs_used": 3,
           "pct": null,
@@ -180,12 +182,12 @@
   },
   "context": {
     "seismic": {
-      "score": 21,
-      "count_m45": 9,
+      "score": 22,
+      "count_m45": 10,
       "count_m60": 0,
       "tsunami_flags": 0,
       "max_mag": 5.2,
-      "top_event": "59 km ENE of Ossora, Russia",
+      "top_event": "52 km ENE of Ossora, Russia",
       "fallback": false
     },
     "space_weather": {
