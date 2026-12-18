@@ -1,24 +1,26 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-18 18:30 UTC // COMPLETE // VALID UNTIL 2026-12-18T20:00:36Z
+ 2026-12-18 19:01 UTC // COMPLETE // VALID UNTIL 2026-12-18T20:31:19Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 5/100 | Raw: 6.65 | Confirmed: 6.65 | Smoothed: 5.71]
+ THEATER STATUS : BASELINE [Index: 8/100 | Raw: 10.35 | Confirmed: 6.65 | Smoothed: 8.06]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :   5/100 | Airborne: 2 (ISR: 0, Tankers: 0, Log: 1) | 1.5x (time of week median)
- [2] GNSS / EW Interference  :   9/100 | Danube / West Black Sea: 9.7% [95% CI: 4.5-19.5%] (3/4 cells, 40 live)
+ [1] Eastern Flank Airspace  :  12/100 | Airborne: 2 (ISR: 0, Tankers: 1, Log: 1) | 6.0x (time of week median)
+ [2] GNSS / EW Interference  :   8/100 | Danube / West Black Sea: 8.9% [95% CI: 4.4-17.2%] (3/4 cells, 49 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
- [1] Global Tectonic Activity: 100/100 | M4.5+ (24h): 13 | Max: M7.1 (East of Hokkaido, Japan)
+ [1] Global Tectonic Activity: 100/100 | M4.5+ (24h): 12 | Max: M7.1 (East of Hokkaido, Japan)
  [2] Space Weather           :   0/100 | Kp: 1.0 | NOAA R0 S0 G0
+
+ NOTABLE ISR/TANKER TRACKS: HVK2080 (K35R)
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
  API  : curl -sL https://earth-watch.your-subdomain.workers.dev/earth.json
