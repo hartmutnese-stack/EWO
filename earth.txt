@@ -1,26 +1,26 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-19 14:00 UTC // COMPLETE // VALID UNTIL 2026-12-19T15:30:37Z
+ 2026-12-19 14:30 UTC // COMPLETE // VALID UNTIL 2026-12-19T16:00:46Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : ELEVATED [Index: 32/100 | Raw: 51.12 | Confirmed: 19.47 | Smoothed: 32.63]
+ THEATER STATUS : ELEVATED [Index: 33/100 | Raw: 30.88 | Confirmed: 30.88 | Smoothed: 33.82]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Moderate activity spike in one or more theater telemetry sectors.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :  61/100 | Airborne: 6 (ISR: 1, Tankers: 1, Log: 3) | 2.83x (time of week median)
- [2] GNSS / EW Interference  :  37/100 | Kaliningrad / Suwalki: 29.4% [95% CI: 13.3-53.1%] (3/4 cells, 61 live)
+ [1] Eastern Flank Airspace  :  21/100 | Airborne: 2 (ISR: 1, Tankers: 0, Log: 1) | 1.33x (time of week median)
+ [2] GNSS / EW Interference  :  45/100 | Kaliningrad / Suwalki: 31.6% [95% CI: 15.4-54.0%] (3/4 cells, 76 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
- [1] Global Tectonic Activity:  37/100 | M4.5+ (24h): 17 | Max: M5.7 (252 km SE of Masohi, Indonesia)
+ [1] Global Tectonic Activity:  36/100 | M4.5+ (24h): 15 | Max: M5.7 (252 km SE of Masohi, Indonesia)
  [2] Space Weather           :  14/100 | Kp: 2.67 | NOAA R0 S0 G0
 
- NOTABLE ISR/TANKER TRACKS: BRIO66 (CL60), CTM1077 (A332)
+ NOTABLE ISR/TANKER TRACKS: BRIO66 (CL60)
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
  API  : curl -sL https://earth-watch.your-subdomain.workers.dev/earth.json
