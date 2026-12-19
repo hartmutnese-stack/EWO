@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-18 23:40 UTC",
-  "generated_at": "2026-12-18T23:40:56Z",
-  "valid_until": "2026-12-19T01:10:56Z",
+  "timestamp": "2026-12-19 00:00 UTC",
+  "generated_at": "2026-12-19T00:00:37Z",
+  "valid_until": "2026-12-19T01:30:37Z",
   "run_status": "DEGRADED",
-  "run_duration_seconds": 3.77,
-  "composite_score": 14,
-  "composite_raw": 13.18,
-  "confirmed_raw": 8.71,
-  "smoothed_raw": 14.28,
-  "display_raw": 14.28,
+  "run_duration_seconds": 4.38,
+  "composite_score": 9,
+  "composite_raw": 7.88,
+  "confirmed_raw": 7.88,
+  "smoothed_raw": 9.92,
+  "display_raw": 9.92,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -27,7 +27,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 140"
+      "detail": "source: adsb.lol; global mil: 121"
     },
     "adsb_gnss": {
       "status": "LOW_COVERAGE",
@@ -59,11 +59,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      20.94,
       8.71,
-      13.18
+      13.18,
+      7.88
     ],
-    "confirmed_raw": 8.71,
+    "confirmed_raw": 7.88,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -76,25 +76,25 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 21,
+      "score": 12,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 140,
-      "total_airborne": 2,
-      "load": 4.0,
+      "global_mil_targets": 121,
+      "total_airborne": 1,
+      "load": 3.0,
       "baseline": 0.0,
       "ratio_vs_baseline": null,
       "baseline_mode": "time_of_week_median",
       "roles": {
         "isr": 1,
         "tanker": 0,
-        "logistics": 1,
+        "logistics": 0,
         "other": 0
       },
       "zones": {
         "romania_flank": {
           "label": "Romania / Danube",
-          "count": 1,
+          "count": 0,
           "isr": 0
         },
         "black_sea": {
@@ -121,21 +121,21 @@
     "ew_gnss": {
       "score": 2,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 5.7,
+      "max_degraded_pct": 5.9,
       "max_ci_low": 1.6,
-      "max_ci_high": 18.6,
+      "max_ci_high": 19.1,
       "peak_cell": "Danube / West Black Sea",
-      "current_samples": 13,
+      "current_samples": 20,
       "observed_cells": 1,
       "total_cells": 4,
-      "baseline": 3.4,
+      "baseline": 4.6,
       "baseline_mode": "time_of_week_median",
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 0,
-          "unique_samples": 1,
-          "unique_degraded": 1,
+          "samples": 2,
+          "unique_samples": 3,
+          "unique_degraded": 2,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -144,13 +144,13 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 11,
-          "unique_samples": 35,
+          "samples": 18,
+          "unique_samples": 34,
           "unique_degraded": 2,
           "runs_used": 3,
-          "pct": 5.7,
+          "pct": 5.9,
           "ci_low": 1.6,
-          "ci_high": 18.6,
+          "ci_high": 19.1,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
@@ -166,8 +166,8 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 2,
-          "unique_samples": 5,
+          "samples": 0,
+          "unique_samples": 4,
           "unique_degraded": 1,
           "runs_used": 3,
           "pct": null,
@@ -183,7 +183,7 @@
   "context": {
     "seismic": {
       "score": 100,
-      "count_m45": 19,
+      "count_m45": 20,
       "count_m60": 1,
       "tsunami_flags": 1,
       "max_mag": 7.1,
@@ -192,7 +192,7 @@
     },
     "space_weather": {
       "score": 0,
-      "kp_index": 1.0,
+      "kp_index": 0.67,
       "r_scale": 0,
       "s_scale": 0,
       "g_scale": 0,
