@@ -1,26 +1,24 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-20 14:00 UTC // COMPLETE // VALID UNTIL 2026-12-20T15:30:37Z
+ 2026-12-20 14:30 UTC // COMPLETE // VALID UNTIL 2026-12-20T16:00:30Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 18/100 | Raw: 20.88 | Confirmed: 11.65 | Smoothed: 18.57]
+ THEATER STATUS : BASELINE [Index: 16/100 | Raw: 15.59 | Confirmed: 15.59 | Smoothed: 16.04]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :  25/100 | Airborne: 3 (ISR: 1, Tankers: 0, Log: 1) | 1.5x (time of week median)
- [2] GNSS / EW Interference  :  15/100 | Danube / West Black Sea: 12.4% [95% CI: 7.5-19.7%] (3/4 cells, 88 live)
+ [1] Eastern Flank Airspace  :  16/100 | Airborne: 4 (ISR: 0, Tankers: 0, Log: 3) | 1.17x (time of week median)
+ [2] GNSS / EW Interference  :  15/100 | Kaliningrad / Suwalki: 18.2% [95% CI: 7.3-38.5%] (3/4 cells, 79 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
- [1] Global Tectonic Activity:  42/100 | M4.5+ (24h): 20 | Max: M5.8 (South Sandwich Islands region)
+ [1] Global Tectonic Activity:  41/100 | M4.5+ (24h): 19 | Max: M5.8 (South Sandwich Islands region)
  [2] Space Weather           :   0/100 | Kp: 0.33 | NOAA R0 S0 G0
-
- NOTABLE ISR/TANKER TRACKS: BRIO66 (CL60)
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
  API  : curl -sL https://earth-watch.your-subdomain.workers.dev/earth.json
