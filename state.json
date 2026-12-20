@@ -1,8 +1,8 @@
 {
   "version": "0.5.1",
-  "generated_at": "2026-12-20T05:27:54Z",
-  "composite_raw": 9.53,
-  "smoothed_raw": 15.31,
+  "generated_at": "2026-12-20T05:30:28Z",
+  "composite_raw": 10.35,
+  "smoothed_raw": 12.9,
   "status": "BASELINE",
   "transition": {
     "previous_status": "BASELINE",
@@ -19,9 +19,9 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      17.59,
       18.82,
-      9.53
+      9.53,
+      10.35
     ],
     "confirmed_raw": 9.53,
     "elevated_thresholds": {
@@ -31,29 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-20T04:30:39Z",
-      "cells": {
-        "black_sea_south": {
-          "896119": true
-        },
-        "danube_west": {
-          "8960ee": false,
-          "896730": false,
-          "06a0db": false,
-          "89907d": false,
-          "4bb264": false,
-          "151e90": false
-        },
-        "kaliningrad_suwalki": {},
-        "baltic_sea": {
-          "040140": false,
-          "781da5": true,
-          "4ca14e": false,
-          "4ca1cd": true
-        }
-      }
-    },
     {
       "ts": "2026-12-20T05:00:29Z",
       "cells": {
@@ -111,6 +88,40 @@
         "baltic_sea": {
           "4cad64": false,
           "502d89": false
+        }
+      }
+    },
+    {
+      "ts": "2026-12-20T05:30:24Z",
+      "cells": {
+        "black_sea_south": {
+          "780873": false,
+          "4246b4": false
+        },
+        "danube_west": {
+          "4bcde9": false,
+          "4bb874": false,
+          "4bbd07": false,
+          "8940dd": false,
+          "4bab30": false,
+          "407dbf": false,
+          "4baa85": false,
+          "507cb9": false,
+          "4bab2f": false,
+          "4bb149": false,
+          "4bb147": false,
+          "4bab2c": false,
+          "484368": false,
+          "735048": true,
+          "4243fa": false,
+          "76cda9": true,
+          "151ff1": false
+        },
+        "kaliningrad_suwalki": {},
+        "baltic_sea": {
+          "4cad64": false,
+          "502d79": false,
+          "502d7a": false
         }
       }
     }
