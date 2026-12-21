@@ -1,8 +1,8 @@
 {
   "version": "0.5.1",
-  "generated_at": "2026-12-20T23:30:27Z",
-  "composite_raw": 3.71,
-  "smoothed_raw": 2.47,
+  "generated_at": "2026-12-21T00:00:36Z",
+  "composite_raw": 7.41,
+  "smoothed_raw": 3.98,
   "status": "BASELINE",
   "transition": {
     "previous_status": "BASELINE",
@@ -19,11 +19,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      2.88,
       0.82,
-      3.71
+      3.71,
+      7.41
     ],
-    "confirmed_raw": 0.82,
+    "confirmed_raw": 3.71,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -31,37 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-20T22:00:32Z",
-      "cells": {
-        "black_sea_south": {},
-        "danube_west": {
-          "4a068c": false,
-          "801406": false,
-          "485788": false,
-          "4ba893": false,
-          "8963b7": false,
-          "86eec2": false,
-          "484371": false,
-          "89656b": true,
-          "4bc850": false,
-          "0a0079": false,
-          "4ba905": false,
-          "4ba915": false,
-          "70c125": false,
-          "4bab25": false
-        },
-        "kaliningrad_suwalki": {},
-        "baltic_sea": {
-          "45ab53": false,
-          "4b161a": false,
-          "4cafd3": false,
-          "39a203": false,
-          "502d5e": false,
-          "502ce4": false
-        }
-      }
-    },
     {
       "ts": "2026-12-20T23:00:31Z",
       "cells": {
@@ -119,6 +88,26 @@
         "baltic_sea": {
           "4cac85": false
         }
+      }
+    },
+    {
+      "ts": "2026-12-21T00:00:32Z",
+      "cells": {
+        "black_sea_south": {
+          "896458": true
+        },
+        "danube_west": {
+          "4a08ed": true,
+          "4bb195": false,
+          "896439": true,
+          "4bb21a": false,
+          "4bb14e": false,
+          "4bb149": false,
+          "4bd8d2": false,
+          "4ba94c": false
+        },
+        "kaliningrad_suwalki": {},
+        "baltic_sea": {}
       }
     }
   ]
