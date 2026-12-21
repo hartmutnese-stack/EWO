@@ -1,24 +1,26 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-21 10:30 UTC // COMPLETE // VALID UNTIL 2026-12-21T12:00:35Z
+ 2026-12-21 11:00 UTC // COMPLETE // VALID UNTIL 2026-12-21T12:30:42Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 11/100 | Raw: 5.06 | Confirmed: 5.06 | Smoothed: 11.18]
+ THEATER STATUS : BASELINE [Index: 8/100 | Raw: 9.18 | Confirmed: 5.06 | Smoothed: 8.18]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :   3/100 | Airborne: 2 (ISR: 0, Tankers: 0, Log: 1) | 0.3x (time of week median)
- [2] GNSS / EW Interference  :   8/100 | Kaliningrad / Suwalki: 15.4% [95% CI: 4.3-42.2%] (3/4 cells, 70 live)
+ [1] Eastern Flank Airspace  :  10/100 | Airborne: 3 (ISR: 1, Tankers: 0, Log: 1) | 0.69x (time of week median)
+ [2] GNSS / EW Interference  :   8/100 | Kaliningrad / Suwalki: 14.3% [95% CI: 4.0-39.9%] (3/4 cells, 50 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
- [1] Global Tectonic Activity:  20/100 | M4.5+ (24h): 8 | Max: M5.2 (185 km NE of Neiafu, Tonga)
+ [1] Global Tectonic Activity:  19/100 | M4.5+ (24h): 7 | Max: M5.2 (185 km NE of Neiafu, Tonga)
  [2] Space Weather           :   0/100 | Kp: 1.0 | NOAA R0 S0 G0
+
+ NOTABLE ISR/TANKER TRACKS: IAM1495 (GLF5)
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
  API  : curl -sL https://earth-watch.your-subdomain.workers.dev/earth.json
