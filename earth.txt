@@ -1,26 +1,26 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-21 06:30 UTC // COMPLETE // VALID UNTIL 2026-12-21T08:00:32Z
+ 2026-12-21 07:00 UTC // COMPLETE // VALID UNTIL 2026-12-21T08:30:39Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 8/100 | Raw: 10.35 | Confirmed: 1.65 | Smoothed: 8.53]
+ THEATER STATUS : BASELINE [Index: 10/100 | Raw: 18.82 | Confirmed: 10.35 | Smoothed: 10.27]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :  12/100 | Airborne: 1 (ISR: 1, Tankers: 0, Log: 0) | 6.0x (time of week median)
- [2] GNSS / EW Interference  :   8/100 | Kaliningrad / Suwalki: 16.7% [95% CI: 4.7-44.8%] (3/4 cells, 33 live)
+ [1] Eastern Flank Airspace  :  25/100 | Airborne: 3 (ISR: 1, Tankers: 0, Log: 1) | 4.5x (time of week median)
+ [2] GNSS / EW Interference  :  10/100 | Kaliningrad / Suwalki: 18.2% [95% CI: 5.1-47.7%] (3/4 cells, 35 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
  [1] Global Tectonic Activity:  26/100 | M4.5+ (24h): 11 | Max: M5.4 (northern Mid-Atlantic Ridge)
  [2] Space Weather           :   9/100 | Kp: 2.33 | NOAA R0 S0 G0
 
- NOTABLE ISR/TANKER TRACKS: NATO06 (E3TF)
+ NOTABLE ISR/TANKER TRACKS: BRIO66 (CL60)
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
  API  : curl -sL https://earth-watch.your-subdomain.workers.dev/earth.json
