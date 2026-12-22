@@ -1,26 +1,26 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-22 08:00 UTC // COMPLETE // VALID UNTIL 2026-12-22T09:30:36Z
+ 2026-12-22 08:30 UTC // COMPLETE // VALID UNTIL 2026-12-22T10:00:34Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : ELEVATED [Index: 30/100 | Raw: 30.12 | Confirmed: 30.12 | Smoothed: 29.24]
+ THEATER STATUS : ELEVATED [Index: 24/100 | Raw: 13.12 | Confirmed: 13.12 | Smoothed: 24.73]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Moderate activity spike in one or more theater telemetry sectors.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :  47/100 | Airborne: 3 (ISR: 2, Tankers: 0, Log: 1) | 2.55x (time of week median)
- [2] GNSS / EW Interference  :   6/100 | Central Baltic: 9.7% [95% CI: 3.3-24.9%] (3/4 cells, 47 live)
+ [1] Eastern Flank Airspace  :  16/100 | Airborne: 2 (ISR: 1, Tankers: 0, Log: 0) | 1.27x (time of week median)
+ [2] GNSS / EW Interference  :   9/100 | Danube / West Black Sea: 10.3% [95% CI: 4.8-20.8%] (3/4 cells, 40 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
  [1] Global Tectonic Activity:  53/100 | M4.5+ (24h): 10 | Max: M5.5 (54 km W of Atka, Alaska)
  [2] Space Weather           :   0/100 | Kp: 1.0 | NOAA R0 S0 G0
 
- NOTABLE ISR/TANKER TRACKS: SVF662 (GLEX), BRIO66 (CL60)
+ NOTABLE ISR/TANKER TRACKS: BRIO66 (CL60)
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
  API  : curl -sL https://earth-watch.your-subdomain.workers.dev/earth.json
