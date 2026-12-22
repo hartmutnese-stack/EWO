@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-22 22:00 UTC",
-  "generated_at": "2026-12-22T22:00:35Z",
-  "valid_until": "2026-12-22T23:30:35Z",
+  "timestamp": "2026-12-22 22:30 UTC",
+  "generated_at": "2026-12-22T22:30:35Z",
+  "valid_until": "2026-12-23T00:00:35Z",
   "run_status": "DEGRADED",
-  "run_duration_seconds": 3.89,
+  "run_duration_seconds": 3.96,
   "composite_score": 1,
-  "composite_raw": 0.82,
+  "composite_raw": 1.24,
   "confirmed_raw": 0.82,
   "smoothed_raw": 1.37,
   "display_raw": 1.37,
@@ -59,9 +59,9 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      1.24,
       2.06,
-      0.82
+      0.82,
+      1.24
     ],
     "confirmed_raw": 0.82,
     "elevated_thresholds": {
@@ -117,13 +117,13 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 2,
+      "score": 3,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 4.8,
-      "max_ci_low": 1.3,
-      "max_ci_high": 15.8,
+      "max_degraded_pct": 6.5,
+      "max_ci_low": 1.8,
+      "max_ci_high": 20.7,
       "peak_cell": "Danube / West Black Sea",
-      "current_samples": 9,
+      "current_samples": 15,
       "observed_cells": 1,
       "total_cells": 4,
       "baseline": 3.6,
@@ -131,8 +131,8 @@
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 0,
-          "unique_samples": 1,
+          "samples": 1,
+          "unique_samples": 2,
           "unique_degraded": 0,
           "runs_used": 3,
           "pct": null,
@@ -142,13 +142,13 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 6,
-          "unique_samples": 42,
+          "samples": 13,
+          "unique_samples": 31,
           "unique_degraded": 2,
           "runs_used": 3,
-          "pct": 4.8,
-          "ci_low": 1.3,
-          "ci_high": 15.8,
+          "pct": 6.5,
+          "ci_low": 1.8,
+          "ci_high": 20.7,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
@@ -164,9 +164,9 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 3,
-          "unique_samples": 7,
-          "unique_degraded": 1,
+          "samples": 1,
+          "unique_samples": 6,
+          "unique_degraded": 0,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
