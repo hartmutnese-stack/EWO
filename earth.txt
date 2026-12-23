@@ -1,20 +1,20 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-23 15:13 UTC // COMPLETE // VALID UNTIL 2026-12-23T16:43:12Z
+ 2026-12-23 15:30 UTC // COMPLETE // VALID UNTIL 2026-12-23T17:00:32Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 25/100 | Raw: 27.94 | Confirmed: 24.65 | Smoothed: 25.9]
+ THEATER STATUS : BASELINE [Index: 26/100 | Raw: 26.41 | Confirmed: 26.41 | Smoothed: 26.33]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :  30/100 | Airborne: 3 (ISR: 2, Tankers: 0, Log: 0) | 1.62x (time of week median)
- [2] GNSS / EW Interference  :  25/100 | Danube / West Black Sea: 15.3% [95% CI: 9.9-22.8%] (3/4 cells, 72 live)
+ [1] Eastern Flank Airspace  :  33/100 | Airborne: 3 (ISR: 2, Tankers: 0, Log: 1) | 1.75x (time of week median)
+ [2] GNSS / EW Interference  :  17/100 | Danube / West Black Sea: 12.3% [95% CI: 7.5-19.6%] (3/4 cells, 66 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
  [1] Global Tectonic Activity:  28/100 | M4.5+ (24h): 13 | Max: M5.4 (120 km S of Akureyri, Iceland)
