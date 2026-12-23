@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-23 07:00 UTC",
-  "generated_at": "2026-12-23T07:00:39Z",
-  "valid_until": "2026-12-23T08:30:39Z",
+  "timestamp": "2026-12-23 07:30 UTC",
+  "generated_at": "2026-12-23T07:30:34Z",
+  "valid_until": "2026-12-23T09:00:34Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 3.9,
-  "composite_score": 14,
-  "composite_raw": 10.35,
-  "confirmed_raw": 10.35,
-  "smoothed_raw": 14.14,
-  "display_raw": 14.14,
+  "run_duration_seconds": 4.51,
+  "composite_score": 13,
+  "composite_raw": 8.29,
+  "confirmed_raw": 8.29,
+  "smoothed_raw": 13.86,
+  "display_raw": 13.86,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 94"
+      "detail": "source: adsb.lol; global mil: 115"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -57,11 +57,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      9.12,
       22.94,
-      10.35
+      10.35,
+      8.29
     ],
-    "confirmed_raw": 10.35,
+    "confirmed_raw": 8.29,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -77,7 +77,7 @@
       "score": 12,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 94,
+      "global_mil_targets": 115,
       "total_airborne": 1,
       "load": 3.0,
       "baseline": 1.5,
@@ -112,18 +112,18 @@
         }
       },
       "notable": [
-        "NATO06 (E3TF)"
+        "BRIO66 (CL60)"
       ],
       "fallback": false
     },
     "ew_gnss": {
-      "score": 8,
+      "score": 3,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 15.4,
-      "max_ci_low": 4.3,
-      "max_ci_high": 42.2,
+      "max_degraded_pct": 10.0,
+      "max_ci_low": 1.8,
+      "max_ci_high": 40.4,
       "peak_cell": "Kaliningrad / Suwalki",
-      "current_samples": 32,
+      "current_samples": 19,
       "observed_cells": 3,
       "total_cells": 4,
       "baseline": 4.8,
@@ -131,7 +131,7 @@
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 2,
+          "samples": 0,
           "unique_samples": 3,
           "unique_degraded": 1,
           "runs_used": 3,
@@ -142,35 +142,35 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 16,
-          "unique_samples": 63,
-          "unique_degraded": 3,
+          "samples": 12,
+          "unique_samples": 49,
+          "unique_degraded": 2,
           "runs_used": 3,
-          "pct": 4.8,
-          "ci_low": 1.6,
-          "ci_high": 13.1,
+          "pct": 4.1,
+          "ci_low": 1.1,
+          "ci_high": 13.7,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 6,
-          "unique_samples": 13,
-          "unique_degraded": 2,
+          "samples": 1,
+          "unique_samples": 10,
+          "unique_degraded": 1,
           "runs_used": 3,
-          "pct": 15.4,
-          "ci_low": 4.3,
-          "ci_high": 42.2,
+          "pct": 10.0,
+          "ci_low": 1.8,
+          "ci_high": 40.4,
           "status": "OBSERVED"
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 8,
-          "unique_samples": 36,
+          "samples": 6,
+          "unique_samples": 30,
           "unique_degraded": 1,
           "runs_used": 3,
-          "pct": 2.8,
-          "ci_low": 0.5,
-          "ci_high": 14.2,
+          "pct": 3.3,
+          "ci_low": 0.6,
+          "ci_high": 16.7,
           "status": "OBSERVED"
         }
       },
@@ -181,7 +181,7 @@
   "context": {
     "seismic": {
       "score": 26,
-      "count_m45": 10,
+      "count_m45": 11,
       "count_m60": 0,
       "tsunami_flags": 0,
       "max_mag": 5.4,
