@@ -956,3 +956,4 @@ timestamp,schema_ver,composite,active_sectors,airspace_score,airspace_load,isr_c
 2026-12-23 08:00 UTC,0.5,15.18,airspace_east+ew_gnss,16,3.5,1,0,0,14,12.3,6.1,11,5.4,0.67,
 2026-12-23 08:30 UTC,0.5,18.12,airspace_east+ew_gnss,21,4.0,1,0,0,14,11.1,6.0,11,5.4,0.67,
 2026-12-23 09:00 UTC,0.5,23.82,airspace_east+ew_gnss,30,6.5,2,0,0,15,11.2,6.2,11,5.4,0.67,
+2026-12-23 09:30 UTC,0.5,16.29,airspace_east+ew_gnss,13,4.0,1,0,1,21,13.5,7.9,10,5.4,1.33,
