@@ -1,8 +1,8 @@
 {
   "version": "0.5.1",
-  "generated_at": "2026-12-23T01:21:59Z",
-  "composite_raw": 19.35,
-  "smoothed_raw": 20.74,
+  "generated_at": "2026-12-23T01:30:33Z",
+  "composite_raw": 18.12,
+  "smoothed_raw": 18.94,
   "status": "BASELINE",
   "transition": {
     "previous_status": "BASELINE",
@@ -19,11 +19,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      23.53,
       19.35,
-      19.35
+      19.35,
+      18.12
     ],
-    "confirmed_raw": 19.35,
+    "confirmed_raw": 18.12,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -31,34 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-23T00:30:30Z",
-      "cells": {
-        "black_sea_south": {
-          "80158c": false
-        },
-        "danube_west": {
-          "06a0de": false,
-          "406f76": false,
-          "89408d": false,
-          "4bd8ac": false,
-          "8966fa": false,
-          "76cee7": false,
-          "06a0a5": false,
-          "8005f0": false,
-          "896517": false,
-          "48af0f": false,
-          "06a0e6": false,
-          "885179": true,
-          "896752": false,
-          "4d24a9": true,
-          "0102ad": false,
-          "394a05": true
-        },
-        "kaliningrad_suwalki": {},
-        "baltic_sea": {}
-      }
-    },
     {
       "ts": "2026-12-23T01:00:33Z",
       "cells": {
@@ -95,6 +67,25 @@
           "01010d": false,
           "4b8e04": false,
           "507c5a": false
+        },
+        "kaliningrad_suwalki": {},
+        "baltic_sea": {}
+      }
+    },
+    {
+      "ts": "2026-12-23T01:30:29Z",
+      "cells": {
+        "black_sea_south": {},
+        "danube_west": {
+          "4a08ef": false,
+          "4bb263": false,
+          "507ca3": false,
+          "4baacb": false,
+          "4b9e4f": false,
+          "4bb104": false,
+          "4ba9d4": false,
+          "4ba919": false,
+          "4bb0e1": true
         },
         "kaliningrad_suwalki": {},
         "baltic_sea": {}
