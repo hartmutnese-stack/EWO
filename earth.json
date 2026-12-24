@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-24 06:00 UTC",
-  "generated_at": "2026-12-24T06:00:37Z",
-  "valid_until": "2026-12-24T07:30:37Z",
+  "timestamp": "2026-12-24 06:30 UTC",
+  "generated_at": "2026-12-24T06:30:33Z",
+  "valid_until": "2026-12-24T08:00:33Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 4.34,
-  "composite_score": 11,
-  "composite_raw": 3.71,
+  "run_duration_seconds": 4.64,
+  "composite_score": 8,
+  "composite_raw": 4.0,
   "confirmed_raw": 3.71,
-  "smoothed_raw": 11.71,
-  "display_raw": 11.71,
+  "smoothed_raw": 8.63,
+  "display_raw": 8.63,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 71"
+      "detail": "source: adsb.lol; global mil: 81"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -57,9 +57,9 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      13.24,
       18.18,
-      3.71
+      3.71,
+      4.0
     ],
     "confirmed_raw": 3.71,
     "elevated_thresholds": {
@@ -74,19 +74,19 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 0,
+      "score": 4,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 71,
-      "total_airborne": 0,
-      "load": 0.0,
+      "global_mil_targets": 81,
+      "total_airborne": 1,
+      "load": 1.0,
       "baseline": 1.0,
-      "ratio_vs_baseline": 0.0,
+      "ratio_vs_baseline": 1.0,
       "baseline_mode": "time_of_week_median",
       "roles": {
         "isr": 0,
         "tanker": 0,
-        "logistics": 0,
+        "logistics": 1,
         "other": 0
       },
       "zones": {
@@ -102,7 +102,7 @@
         },
         "poland_flank": {
           "label": "Poland / East",
-          "count": 0,
+          "count": 1,
           "isr": 0
         },
         "baltic_corridor": {
@@ -115,13 +115,13 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 9,
+      "score": 4,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 18.2,
-      "max_ci_low": 5.1,
-      "max_ci_high": 47.7,
+      "max_degraded_pct": 9.5,
+      "max_ci_low": 2.7,
+      "max_ci_high": 28.9,
       "peak_cell": "Central Baltic",
-      "current_samples": 37,
+      "current_samples": 40,
       "observed_cells": 2,
       "total_cells": 4,
       "baseline": 5.7,
@@ -129,7 +129,7 @@
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 1,
+          "samples": 0,
           "unique_samples": 1,
           "unique_degraded": 1,
           "runs_used": 3,
@@ -140,19 +140,19 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 30,
-          "unique_samples": 64,
+          "samples": 25,
+          "unique_samples": 77,
           "unique_degraded": 2,
           "runs_used": 3,
-          "pct": 3.1,
-          "ci_low": 0.9,
-          "ci_high": 10.7,
+          "pct": 2.6,
+          "ci_low": 0.7,
+          "ci_high": 9.0,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 2,
-          "unique_samples": 3,
+          "samples": 3,
+          "unique_samples": 4,
           "unique_degraded": 2,
           "runs_used": 3,
           "pct": null,
@@ -162,13 +162,13 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 4,
-          "unique_samples": 11,
+          "samples": 12,
+          "unique_samples": 21,
           "unique_degraded": 2,
           "runs_used": 3,
-          "pct": 18.2,
-          "ci_low": 5.1,
-          "ci_high": 47.7,
+          "pct": 9.5,
+          "ci_low": 2.7,
+          "ci_high": 28.9,
           "status": "OBSERVED"
         }
       },
@@ -178,20 +178,20 @@
   },
   "context": {
     "seismic": {
-      "score": 27,
-      "count_m45": 15,
+      "score": 30,
+      "count_m45": 16,
       "count_m60": 0,
       "tsunami_flags": 0,
-      "max_mag": 5.3,
-      "top_event": "South Sandwich Islands region",
+      "max_mag": 5.4,
+      "top_event": "Pacific-Antarctic Ridge",
       "fallback": false
     },
     "space_weather": {
-      "score": 48,
-      "kp_index": 4.33,
+      "score": 80,
+      "kp_index": 5.67,
       "r_scale": 0,
       "s_scale": 0,
-      "g_scale": 1,
+      "g_scale": 2,
       "fallback": false
     }
   }
