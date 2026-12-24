@@ -1,37 +1,35 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-24 22:30 UTC",
-  "generated_at": "2026-12-24T22:30:35Z",
-  "valid_until": "2026-12-25T00:00:35Z",
-  "run_status": "DEGRADED",
-  "run_duration_seconds": 4.66,
+  "timestamp": "2026-12-24 23:00 UTC",
+  "generated_at": "2026-12-24T23:00:40Z",
+  "valid_until": "2026-12-25T00:30:40Z",
+  "run_status": "COMPLETE",
+  "run_duration_seconds": 3.98,
   "composite_score": 0,
-  "composite_raw": 0.41,
+  "composite_raw": 1.24,
   "confirmed_raw": 0.41,
-  "smoothed_raw": 0.27,
-  "display_raw": 0.27,
+  "smoothed_raw": 0.69,
+  "display_raw": 0.69,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
   "color": "#00ff66",
   "data_quality": {
-    "status": "MEDIUM",
-    "score": 85,
+    "status": "HIGH",
+    "score": 100,
     "fallback_count": 0,
-    "low_coverage_count": 1,
-    "degraded_feeds": [
-      "adsb_gnss"
-    ]
+    "low_coverage_count": 0,
+    "degraded_feeds": []
   },
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 50"
+      "detail": "source: adsb.lol; global mil: 43"
     },
     "adsb_gnss": {
-      "status": "LOW_COVERAGE",
-      "detail": "only 1/4 sub-cells reached 8 unique aircraft"
+      "status": "OK",
+      "detail": "2/4 sub-cells observed; source: adsb.lol"
     },
     "alerts_ua": {
       "status": "DISABLED",
@@ -59,9 +57,9 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      0.0,
       0.41,
-      0.41
+      0.41,
+      1.24
     ],
     "confirmed_raw": 0.41,
     "elevated_thresholds": {
@@ -79,7 +77,7 @@
       "score": 0,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 50,
+      "global_mil_targets": 43,
       "total_airborne": 0,
       "load": 0.0,
       "baseline": 0.0,
@@ -117,45 +115,45 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 1,
+      "score": 3,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 4.0,
-      "max_ci_low": 1.1,
-      "max_ci_high": 13.5,
-      "peak_cell": "Danube / West Black Sea",
-      "current_samples": 19,
-      "observed_cells": 1,
+      "max_degraded_pct": 11.1,
+      "max_ci_low": 2.0,
+      "max_ci_high": 43.5,
+      "peak_cell": "South Crimea / Black Sea",
+      "current_samples": 25,
+      "observed_cells": 2,
       "total_cells": 4,
-      "baseline": 3.35,
+      "baseline": 3.45,
       "baseline_mode": "time_of_week_median",
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 2,
-          "unique_samples": 7,
-          "unique_degraded": 2,
+          "samples": 4,
+          "unique_samples": 9,
+          "unique_degraded": 1,
           "runs_used": 3,
-          "pct": null,
-          "ci_low": null,
-          "ci_high": null,
-          "status": "LOW_COVERAGE"
+          "pct": 11.1,
+          "ci_low": 2.0,
+          "ci_high": 43.5,
+          "status": "OBSERVED"
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 16,
-          "unique_samples": 50,
-          "unique_degraded": 2,
+          "samples": 21,
+          "unique_samples": 51,
+          "unique_degraded": 3,
           "runs_used": 3,
-          "pct": 4.0,
-          "ci_low": 1.1,
-          "ci_high": 13.5,
+          "pct": 5.9,
+          "ci_low": 2.0,
+          "ci_high": 15.9,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
           "samples": 0,
-          "unique_samples": 1,
-          "unique_degraded": 1,
+          "unique_samples": 0,
+          "unique_degraded": 0,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -164,9 +162,9 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 1,
-          "unique_samples": 4,
-          "unique_degraded": 2,
+          "samples": 0,
+          "unique_samples": 3,
+          "unique_degraded": 1,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
