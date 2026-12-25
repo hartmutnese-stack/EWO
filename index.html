@@ -38,7 +38,7 @@
 <body>
     <div class="header">
         <strong>EARTH WATCH OBSERVATORY</strong><br>
-        <span class="badge-sub">TIMESTAMP: 2026-12-25 10:00 UTC // COMPLETE // v0.5.1</span><br>
+        <span class="badge-sub">TIMESTAMP: 2026-12-25 10:30 UTC // COMPLETE // v0.5.1</span><br>
         <div class="scope-notice">SCOPE: Modular OSINT &amp; planetary telemetry monitor. Unmonitored/transponder-off flights are invisible by design.</div>
         <div class="header-links">
             <a href="earth.json">[Raw JSON API]</a> &nbsp;|&nbsp;
@@ -51,7 +51,7 @@
     <div class="status-box">
         <div class="status-title">BASELINE (THEATER INDEX: 15/100)</div>
         <div class="status-desc">Monitored Eastern Flank telemetry within routine baseline bounds.</div>
-        <div class="badge-sub" style="margin-top:0.4rem;">Raw: 12.71 · Confirmed: 12.71 · 3-run smoothed: 15.75</div>
+        <div class="badge-sub" style="margin-top:0.4rem;">Raw: 15.41 · Confirmed: 12.71 · 3-run smoothed: 15.8</div>
         
         <div class="quality q-high">DATA QUALITY: HIGH (100/100)</div>
     </div>
@@ -65,7 +65,7 @@
             <rect x="40" y="18" width="235" height="82" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
             <text x="52" y="39" fill="#e2e8f0" font-size="12" font-weight="bold">BALTIC / KALININGRAD</text>
             <text x="52" y="58" fill="#cbd5e0" font-size="11">Mil: 0 (ISR: 0)</text>
-            <text x="52" y="77" fill="#a0aec0" font-size="10">Suwalki GNSS: low (2)</text>
+            <text x="52" y="77" fill="#a0aec0" font-size="10">Suwalki GNSS: 0.0% [0.0-32.4%]</text>
 
             <!-- Poland East -->
             <rect x="40" y="112" width="170" height="130" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
@@ -82,13 +82,13 @@
             <rect x="225" y="178" width="205" height="68" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
             <text x="237" y="199" fill="#e2e8f0" font-size="12" font-weight="bold">ROMANIA / DANUBE</text>
             <text x="237" y="218" fill="#cbd5e0" font-size="11">Mil: 1 (ISR: 0)</text>
-            <text x="237" y="235" fill="#a0aec0" font-size="10">GNSS: 6.0% [3.0-11.9%]</text>
+            <text x="237" y="235" fill="#a0aec0" font-size="10">GNSS: 6.6% [3.4-12.5%]</text>
 
             <!-- Black Sea -->
             <rect x="442" y="178" width="238" height="68" rx="4" fill="#1f6f43" fill-opacity="0.35" stroke="#1f6f43" stroke-width="1.5"/>
             <text x="454" y="199" fill="#e2e8f0" font-size="12" font-weight="bold">BLACK SEA PERIMETER</text>
             <text x="454" y="218" fill="#cbd5e0" font-size="11">Mil: 0 (ISR: 0)</text>
-            <text x="454" y="235" fill="#a0aec0" font-size="10">South GNSS: 27.3% [9.7-56.6%]</text>
+            <text x="454" y="235" fill="#a0aec0" font-size="10">South GNSS: 28.6% [11.7-54.6%]</text>
         </svg>
     </div>
 
@@ -102,14 +102,14 @@
                 <tr>
                     <td><strong>1. Eastern Flank Airspace</strong></td>
                     <td>Public mil ADS-B (adsb.lol)</td>
-                    <td>Airborne: 1 (ISR: 0, Tankers: 0, Log: 1) | 0.24x (time of week median)</td>
-                    <td><span class="score-pill">2/100</span></td>
+                    <td>Airborne: 1 (ISR: 0, Tankers: 0, Log: 0) | 0.12x (time of week median)</td>
+                    <td><span class="score-pill">1/100</span></td>
                 </tr>
                 <tr>
                     <td><strong>2. GNSS / EW Interference</strong></td>
                     <td>Civilian ADS-B NACp &lt; 8 (unique hex)</td>
-                    <td>South Crimea / Black Sea: 27.3% [95% CI: 9.7-56.6%] (3/4 cells, 50 live)</td>
-                    <td><span class="score-pill">28/100</span></td>
+                    <td>South Crimea / Black Sea: 28.6% [95% CI: 11.7-54.6%] (4/4 cells, 65 live)</td>
+                    <td><span class="score-pill">36/100</span></td>
                 </tr>
             </tbody>
         </table>
