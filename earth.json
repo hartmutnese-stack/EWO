@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-25 22:00 UTC",
-  "generated_at": "2026-12-25T22:00:37Z",
-  "valid_until": "2026-12-25T23:30:37Z",
+  "timestamp": "2026-12-25 22:30 UTC",
+  "generated_at": "2026-12-25T22:30:32Z",
+  "valid_until": "2026-12-26T00:00:32Z",
   "run_status": "DEGRADED",
-  "run_duration_seconds": 3.68,
-  "composite_score": 2,
-  "composite_raw": 4.94,
-  "confirmed_raw": 2.06,
-  "smoothed_raw": 2.75,
-  "display_raw": 2.75,
+  "run_duration_seconds": 4.13,
+  "composite_score": 4,
+  "composite_raw": 4.53,
+  "confirmed_raw": 4.53,
+  "smoothed_raw": 3.84,
+  "display_raw": 4.53,
   "all_theater_fallback": false,
   "status": "ELEVATED",
   "desc": "Moderate activity spike in one or more theater telemetry sectors.",
@@ -27,7 +27,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 52"
+      "detail": "source: adsb.lol; global mil: 47"
     },
     "adsb_gnss": {
       "status": "LOW_COVERAGE",
@@ -53,17 +53,17 @@
     "recovery_target": null,
     "frozen_on_fallback": false,
     "frozen_on_low_coverage": true,
-    "low_cov_freeze_runs": 2,
+    "low_cov_freeze_runs": 3,
     "uncertain_recovery": false,
     "cold_start": false,
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      1.24,
       2.06,
-      4.94
+      4.94,
+      4.53
     ],
-    "confirmed_raw": 2.06,
+    "confirmed_raw": 4.53,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -79,7 +79,7 @@
       "score": 0,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 52,
+      "global_mil_targets": 47,
       "total_airborne": 0,
       "load": 0.0,
       "baseline": 0.0,
@@ -117,13 +117,13 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 12,
+      "score": 11,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 12.5,
-      "max_ci_low": 5.5,
-      "max_ci_high": 26.1,
+      "max_degraded_pct": 12.2,
+      "max_ci_low": 5.3,
+      "max_ci_high": 25.5,
       "peak_cell": "Danube / West Black Sea",
-      "current_samples": 18,
+      "current_samples": 15,
       "observed_cells": 1,
       "total_cells": 4,
       "baseline": 3.25,
@@ -131,8 +131,8 @@
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 0,
-          "unique_samples": 1,
+          "samples": 1,
+          "unique_samples": 2,
           "unique_degraded": 0,
           "runs_used": 3,
           "pct": null,
@@ -142,13 +142,13 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 16,
-          "unique_samples": 40,
+          "samples": 13,
+          "unique_samples": 41,
           "unique_degraded": 5,
           "runs_used": 3,
-          "pct": 12.5,
-          "ci_low": 5.5,
-          "ci_high": 26.1,
+          "pct": 12.2,
+          "ci_low": 5.3,
+          "ci_high": 25.5,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
@@ -164,9 +164,9 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 2,
-          "unique_samples": 5,
-          "unique_degraded": 2,
+          "samples": 1,
+          "unique_samples": 4,
+          "unique_degraded": 1,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -180,12 +180,12 @@
   },
   "context": {
     "seismic": {
-      "score": 17,
-      "count_m45": 7,
+      "score": 26,
+      "count_m45": 8,
       "count_m60": 0,
       "tsunami_flags": 0,
-      "max_mag": 5.1,
-      "top_event": "173 km ESE of Gizo, Solomon Islands",
+      "max_mag": 5.5,
+      "top_event": "199 km N of Palu, Indonesia",
       "fallback": false
     },
     "space_weather": {
