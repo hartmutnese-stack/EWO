@@ -1,8 +1,8 @@
 {
   "version": "0.5.1",
-  "generated_at": "2026-12-26T12:30:41Z",
-  "composite_raw": 26.53,
-  "smoothed_raw": 13.1,
+  "generated_at": "2026-12-26T13:00:37Z",
+  "composite_raw": 5.35,
+  "smoothed_raw": 13.78,
   "status": "BASELINE",
   "transition": {
     "previous_status": "BASELINE",
@@ -19,11 +19,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      3.29,
       9.47,
-      26.53
+      26.53,
+      5.35
     ],
-    "confirmed_raw": 9.47,
+    "confirmed_raw": 5.35,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -31,60 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-26T11:30:42Z",
-      "cells": {
-        "black_sea_south": {
-          "155c08": true,
-          "4baa44": false,
-          "8466c7": false
-        },
-        "danube_west": {
-          "4ba9cc": false,
-          "4bb156": true,
-          "4bc8cb": false,
-          "4bb1e2": false,
-          "4ba8f5": false,
-          "4bb274": false,
-          "896462": true,
-          "ab8b7f": false,
-          "4bb0fa": false,
-          "4bb26e": false,
-          "4a08a5": false,
-          "3c450f": false,
-          "4bb325": false,
-          "4ba9ac": false,
-          "4baac6": false,
-          "89675d": false,
-          "4bd8d9": false,
-          "471f70": false,
-          "4baa4b": false,
-          "780abd": true
-        },
-        "kaliningrad_suwalki": {
-          "48c12c": false,
-          "781a60": false,
-          "48c227": false,
-          "010246": false,
-          "4bbd19": true,
-          "48fcec": false,
-          "48ada3": false,
-          "471dc1": false
-        },
-        "baltic_sea": {
-          "7800eb": false,
-          "781f29": false,
-          "461fa7": false,
-          "4d2265": false,
-          "461fa3": false,
-          "780da8": false,
-          "461f6e": false,
-          "3c65c6": true,
-          "3c64a9": false,
-          "04022c": true
-        }
-      }
-    },
     {
       "ts": "2026-12-26T12:00:32Z",
       "cells": {
@@ -226,6 +172,68 @@
           "461f55": false,
           "502da9": false,
           "48ada7": false
+        }
+      }
+    },
+    {
+      "ts": "2026-12-26T13:00:33Z",
+      "cells": {
+        "black_sea_south": {
+          "86cef4": true
+        },
+        "danube_west": {
+          "4c01e0": false,
+          "899038": false,
+          "4bb215": false,
+          "4bb1a4": false,
+          "4bc8e1": false,
+          "4b9dec": false,
+          "440549": false,
+          "4baa74": false,
+          "4bc8c7": false,
+          "4bb0ef": false,
+          "4baa92": false,
+          "4ba9c9": false,
+          "4bcdb4": false,
+          "48c223": false,
+          "76cef9": false,
+          "710121": false,
+          "4bb24d": false,
+          "4bb0ec": false,
+          "4ba9cd": false,
+          "3c5ee3": false,
+          "516091": false,
+          "873312": false,
+          "4ba94f": false,
+          "4baa59": false,
+          "4bb146": false,
+          "4baacd": false,
+          "4bb288": true,
+          "4bb067": false,
+          "76cdba": true
+        },
+        "kaliningrad_suwalki": {
+          "46b837": false,
+          "48ac82": false,
+          "3c6637": true
+        },
+        "baltic_sea": {
+          "4869c4": false,
+          "7816be": false,
+          "781ce6": false,
+          "4aca6e": false,
+          "4aca78": false,
+          "4cad98": false,
+          "48e9f5": false,
+          "4bc881": false,
+          "4ac8da": false,
+          "461fa4": false,
+          "151dce": false,
+          "39bda7": false,
+          "7810bc": false,
+          "4ca660": false,
+          "48c2ad": false,
+          "502d23": false
         }
       }
     }
