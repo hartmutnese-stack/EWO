@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-27 22:30 UTC",
-  "generated_at": "2026-12-27T22:30:32Z",
-  "valid_until": "2026-12-28T00:00:32Z",
+  "timestamp": "2026-12-27 23:00 UTC",
+  "generated_at": "2026-12-27T23:00:37Z",
+  "valid_until": "2026-12-28T00:30:37Z",
   "run_status": "DEGRADED",
-  "run_duration_seconds": 4.16,
-  "composite_score": 26,
-  "composite_raw": 39.88,
-  "confirmed_raw": 27.94,
-  "smoothed_raw": 26.51,
-  "display_raw": 26.51,
+  "run_duration_seconds": 3.72,
+  "composite_score": 33,
+  "composite_raw": 31.24,
+  "confirmed_raw": 31.24,
+  "smoothed_raw": 33.02,
+  "display_raw": 33.02,
   "all_theater_fallback": false,
-  "status": "BASELINE",
-  "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
-  "color": "#00ff66",
+  "status": "ELEVATED",
+  "desc": "Moderate activity spike in one or more theater telemetry sectors.",
+  "color": "#ffcc00",
   "data_quality": {
     "status": "MEDIUM",
     "score": 85,
@@ -27,7 +27,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 48"
+      "detail": "source: adsb.lol; global mil: 44"
     },
     "adsb_gnss": {
       "status": "LOW_COVERAGE",
@@ -46,7 +46,7 @@
   },
   "transition": {
     "previous_status": "BASELINE",
-    "candidate_status": "BASELINE",
+    "candidate_status": "ELEVATED",
     "required_runs": 2,
     "confirmed_runs": 0,
     "recovering": false,
@@ -57,13 +57,13 @@
     "uncertain_recovery": false,
     "cold_start": false,
     "capped_cold_start": false,
-    "status_changed": false,
+    "status_changed": true,
     "recent_composites": [
-      11.71,
       27.94,
-      39.88
+      39.88,
+      31.24
     ],
-    "confirmed_raw": 27.94,
+    "confirmed_raw": 31.24,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -79,7 +79,7 @@
       "score": 30,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 48,
+      "global_mil_targets": 44,
       "total_airborne": 2,
       "load": 5.0,
       "baseline": 0.0,
@@ -120,16 +120,16 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 54,
+      "score": 33,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 35.7,
-      "max_ci_low": 16.3,
-      "max_ci_high": 61.2,
+      "max_degraded_pct": 26.7,
+      "max_ci_low": 10.9,
+      "max_ci_high": 52.0,
       "peak_cell": "Danube / West Black Sea",
-      "current_samples": 5,
+      "current_samples": 7,
       "observed_cells": 1,
       "total_cells": 4,
-      "baseline": 2.95,
+      "baseline": 3.0,
       "baseline_mode": "time_of_week_median",
       "zones": {
         "black_sea_south": {
@@ -145,19 +145,19 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 5,
-          "unique_samples": 14,
-          "unique_degraded": 5,
+          "samples": 6,
+          "unique_samples": 15,
+          "unique_degraded": 4,
           "runs_used": 3,
-          "pct": 35.7,
-          "ci_low": 16.3,
-          "ci_high": 61.2,
+          "pct": 26.7,
+          "ci_low": 10.9,
+          "ci_high": 52.0,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
           "samples": 0,
-          "unique_samples": 1,
+          "unique_samples": 0,
           "unique_degraded": 0,
           "runs_used": 3,
           "pct": null,
@@ -167,9 +167,9 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 0,
-          "unique_samples": 6,
-          "unique_degraded": 2,
+          "samples": 1,
+          "unique_samples": 4,
+          "unique_degraded": 1,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -183,12 +183,12 @@
   },
   "context": {
     "seismic": {
-      "score": 40,
-      "count_m45": 18,
+      "score": 39,
+      "count_m45": 17,
       "count_m60": 0,
       "tsunami_flags": 0,
       "max_mag": 5.8,
-      "top_event": "225 km WSW of Kavieng, Papua New Guinea",
+      "top_event": "234 km WSW of Kavieng, Papua New Guinea",
       "fallback": false
     },
     "space_weather": {
