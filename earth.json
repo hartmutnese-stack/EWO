@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-27 23:00 UTC",
-  "generated_at": "2026-12-27T23:00:37Z",
-  "valid_until": "2026-12-28T00:30:37Z",
+  "timestamp": "2026-12-27 23:30 UTC",
+  "generated_at": "2026-12-27T23:30:38Z",
+  "valid_until": "2026-12-28T01:00:38Z",
   "run_status": "DEGRADED",
-  "run_duration_seconds": 3.72,
-  "composite_score": 33,
-  "composite_raw": 31.24,
+  "run_duration_seconds": 4.56,
+  "composite_score": 37,
+  "composite_raw": 41.88,
   "confirmed_raw": 31.24,
-  "smoothed_raw": 33.02,
-  "display_raw": 33.02,
+  "smoothed_raw": 37.67,
+  "display_raw": 37.67,
   "all_theater_fallback": false,
   "status": "ELEVATED",
   "desc": "Moderate activity spike in one or more theater telemetry sectors.",
@@ -27,7 +27,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 44"
+      "detail": "source: adsb.lol; global mil: 50"
     },
     "adsb_gnss": {
       "status": "LOW_COVERAGE",
@@ -45,7 +45,7 @@
     }
   },
   "transition": {
-    "previous_status": "BASELINE",
+    "previous_status": "ELEVATED",
     "candidate_status": "ELEVATED",
     "required_runs": 2,
     "confirmed_runs": 0,
@@ -57,11 +57,11 @@
     "uncertain_recovery": false,
     "cold_start": false,
     "capped_cold_start": false,
-    "status_changed": true,
+    "status_changed": false,
     "recent_composites": [
-      27.94,
       39.88,
-      31.24
+      31.24,
+      41.88
     ],
     "confirmed_raw": 31.24,
     "elevated_thresholds": {
@@ -76,25 +76,25 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 30,
+      "score": 39,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 44,
-      "total_airborne": 2,
-      "load": 5.0,
+      "global_mil_targets": 50,
+      "total_airborne": 3,
+      "load": 6.0,
       "baseline": 0.0,
       "ratio_vs_baseline": null,
       "baseline_mode": "time_of_week_median",
       "roles": {
         "isr": 1,
         "tanker": 1,
-        "logistics": 0,
+        "logistics": 1,
         "other": 0
       },
       "zones": {
         "romania_flank": {
           "label": "Romania / Danube",
-          "count": 0,
+          "count": 1,
           "isr": 0
         },
         "black_sea": {
@@ -120,13 +120,13 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 33,
+      "score": 46,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 26.7,
-      "max_ci_low": 10.9,
-      "max_ci_high": 52.0,
+      "max_degraded_pct": 28.0,
+      "max_ci_low": 14.3,
+      "max_ci_high": 47.6,
       "peak_cell": "Danube / West Black Sea",
-      "current_samples": 7,
+      "current_samples": 15,
       "observed_cells": 1,
       "total_cells": 4,
       "baseline": 3.0,
@@ -134,9 +134,9 @@
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 0,
-          "unique_samples": 0,
-          "unique_degraded": 0,
+          "samples": 1,
+          "unique_samples": 1,
+          "unique_degraded": 1,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -145,13 +145,13 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 6,
-          "unique_samples": 15,
-          "unique_degraded": 4,
+          "samples": 14,
+          "unique_samples": 25,
+          "unique_degraded": 7,
           "runs_used": 3,
-          "pct": 26.7,
-          "ci_low": 10.9,
-          "ci_high": 52.0,
+          "pct": 28.0,
+          "ci_low": 14.3,
+          "ci_high": 47.6,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
@@ -167,9 +167,9 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 1,
-          "unique_samples": 4,
-          "unique_degraded": 1,
+          "samples": 0,
+          "unique_samples": 1,
+          "unique_degraded": 0,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
