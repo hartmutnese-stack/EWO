@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-27 22:00 UTC",
-  "generated_at": "2026-12-27T22:00:35Z",
-  "valid_until": "2026-12-27T23:30:35Z",
+  "timestamp": "2026-12-27 22:13 UTC",
+  "generated_at": "2026-12-27T22:13:03Z",
+  "valid_until": "2026-12-27T23:43:03Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 3.97,
+  "run_duration_seconds": 4.35,
   "composite_score": 14,
-  "composite_raw": 11.71,
-  "confirmed_raw": 4.71,
-  "smoothed_raw": 14.65,
-  "display_raw": 14.65,
+  "composite_raw": 27.94,
+  "confirmed_raw": 11.71,
+  "smoothed_raw": 14.79,
+  "display_raw": 14.79,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -57,11 +57,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      27.53,
       4.71,
-      11.71
+      11.71,
+      27.94
     ],
-    "confirmed_raw": 4.71,
+    "confirmed_raw": 11.71,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -74,17 +74,17 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 8,
+      "score": 30,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
       "global_mil_targets": 52,
-      "total_airborne": 1,
-      "load": 2.0,
+      "total_airborne": 2,
+      "load": 5.0,
       "baseline": 0.0,
       "ratio_vs_baseline": null,
       "baseline_mode": "time_of_week_median",
       "roles": {
-        "isr": 0,
+        "isr": 1,
         "tanker": 1,
         "logistics": 0,
         "other": 0
@@ -102,8 +102,8 @@
         },
         "poland_flank": {
           "label": "Poland / East",
-          "count": 1,
-          "isr": 0
+          "count": 2,
+          "isr": 1
         },
         "baltic_corridor": {
           "label": "Baltic / Kaliningrad",
@@ -112,18 +112,19 @@
         }
       },
       "notable": [
-        "MMF19 (A332)"
+        "MMF19 (A332)",
+        "NATO06 (E3TF)"
       ],
       "fallback": false
     },
     "ew_gnss": {
-      "score": 17,
+      "score": 25,
       "score_mode": "baseline_relative",
       "max_degraded_pct": 20.0,
-      "max_ci_low": 7.0,
-      "max_ci_high": 45.2,
-      "peak_cell": "Central Baltic",
-      "current_samples": 9,
+      "max_ci_low": 8.9,
+      "max_ci_high": 39.1,
+      "peak_cell": "Danube / West Black Sea",
+      "current_samples": 7,
       "observed_cells": 2,
       "total_cells": 4,
       "baseline": 2.95,
@@ -142,18 +143,18 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 5,
-          "unique_samples": 31,
-          "unique_degraded": 3,
+          "samples": 4,
+          "unique_samples": 25,
+          "unique_degraded": 5,
           "runs_used": 3,
-          "pct": 9.7,
-          "ci_low": 3.3,
-          "ci_high": 24.9,
+          "pct": 20.0,
+          "ci_low": 8.9,
+          "ci_high": 39.1,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 1,
+          "samples": 0,
           "unique_samples": 1,
           "unique_degraded": 0,
           "runs_used": 3,
@@ -165,12 +166,12 @@
         "baltic_sea": {
           "label": "Central Baltic",
           "samples": 3,
-          "unique_samples": 15,
-          "unique_degraded": 3,
+          "unique_samples": 12,
+          "unique_degraded": 2,
           "runs_used": 3,
-          "pct": 20.0,
-          "ci_low": 7.0,
-          "ci_high": 45.2,
+          "pct": 16.7,
+          "ci_low": 4.7,
+          "ci_high": 44.8,
           "status": "OBSERVED"
         }
       },
@@ -180,12 +181,12 @@
   },
   "context": {
     "seismic": {
-      "score": 37,
-      "count_m45": 14,
+      "score": 38,
+      "count_m45": 16,
       "count_m60": 0,
       "tsunami_flags": 0,
       "max_mag": 5.8,
-      "top_event": "217 km SE of Lorengau, Papua New Guinea",
+      "top_event": "225 km WSW of Kavieng, Papua New Guinea",
       "fallback": false
     },
     "space_weather": {
