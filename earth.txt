@@ -1,20 +1,20 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-28 02:30 UTC // COMPLETE // VALID UNTIL 2026-12-28T04:00:31Z
+ 2026-12-28 03:00 UTC // COMPLETE // VALID UNTIL 2026-12-28T04:30:41Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : ELEVATED [Index: 33/100 | Raw: 33.35 | Confirmed: 33.35 | Smoothed: 23.33]
+ THEATER STATUS : ELEVATED [Index: 29/100 | Raw: 20.59 | Confirmed: 20.59 | Smoothed: 29.78]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Moderate activity spike in one or more theater telemetry sectors.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
  [1] Eastern Flank Airspace  :   0/100 | Airborne: 0 (ISR: 0, Tankers: 0, Log: 0) | collecting baseline
- [2] GNSS / EW Interference  :  81/100 | South Crimea / Black Sea: 66.7% [95% CI: 35.4-87.9%] (2/4 cells, 12 live)
+ [2] GNSS / EW Interference  :  50/100 | South Crimea / Black Sea: 50.0% [95% CI: 23.7-76.3%] (2/4 cells, 11 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
  [1] Global Tectonic Activity:  40/100 | M4.5+ (24h): 18 | Max: M5.8 (234 km WSW of Kavieng, Papua New Guinea)
