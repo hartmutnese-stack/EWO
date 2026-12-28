@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-28 02:10 UTC",
-  "generated_at": "2026-12-28T02:10:02Z",
-  "valid_until": "2026-12-28T03:40:02Z",
+  "timestamp": "2026-12-28 02:30 UTC",
+  "generated_at": "2026-12-28T02:30:31Z",
+  "valid_until": "2026-12-28T04:00:31Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 3.81,
-  "composite_score": 15,
-  "composite_raw": 35.41,
-  "confirmed_raw": 1.24,
-  "smoothed_raw": 15.8,
-  "display_raw": 15.8,
+  "run_duration_seconds": 4.23,
+  "composite_score": 33,
+  "composite_raw": 33.35,
+  "confirmed_raw": 33.35,
+  "smoothed_raw": 23.33,
+  "display_raw": 33.35,
   "all_theater_fallback": false,
   "status": "ELEVATED",
   "desc": "Moderate activity spike in one or more theater telemetry sectors.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 58"
+      "detail": "source: adsb.lol; global mil: 61"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -44,11 +44,11 @@
   },
   "transition": {
     "previous_status": "ELEVATED",
-    "candidate_status": "BASELINE",
+    "candidate_status": "ELEVATED",
     "required_runs": 2,
-    "confirmed_runs": 1,
-    "recovering": true,
-    "recovery_target": "BASELINE",
+    "confirmed_runs": 0,
+    "recovering": false,
+    "recovery_target": null,
     "frozen_on_fallback": false,
     "frozen_on_low_coverage": false,
     "low_cov_freeze_runs": 0,
@@ -57,11 +57,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      10.76,
       1.24,
-      35.41
+      35.41,
+      33.35
     ],
-    "confirmed_raw": 1.24,
+    "confirmed_raw": 33.35,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -77,7 +77,7 @@
       "score": 0,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 58,
+      "global_mil_targets": 61,
       "total_airborne": 0,
       "load": 0.0,
       "baseline": 0.0,
@@ -115,13 +115,13 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 86,
+      "score": 81,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 75.0,
-      "max_ci_low": 40.9,
-      "max_ci_high": 92.9,
+      "max_degraded_pct": 66.7,
+      "max_ci_low": 35.4,
+      "max_ci_high": 87.9,
       "peak_cell": "South Crimea / Black Sea",
-      "current_samples": 21,
+      "current_samples": 12,
       "observed_cells": 2,
       "total_cells": 4,
       "baseline": 8.2,
@@ -129,24 +129,24 @@
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 5,
-          "unique_samples": 8,
+          "samples": 3,
+          "unique_samples": 9,
           "unique_degraded": 6,
           "runs_used": 3,
-          "pct": 75.0,
-          "ci_low": 40.9,
-          "ci_high": 92.9,
+          "pct": 66.7,
+          "ci_low": 35.4,
+          "ci_high": 87.9,
           "status": "OBSERVED"
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 16,
-          "unique_samples": 30,
-          "unique_degraded": 3,
+          "samples": 9,
+          "unique_samples": 32,
+          "unique_degraded": 6,
           "runs_used": 3,
-          "pct": 10.0,
-          "ci_low": 3.5,
-          "ci_high": 25.6,
+          "pct": 18.8,
+          "ci_low": 8.9,
+          "ci_high": 35.3,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
