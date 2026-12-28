@@ -1,8 +1,8 @@
 {
   "version": "0.5.1",
-  "generated_at": "2026-12-28T03:30:36Z",
-  "composite_raw": 15.24,
-  "smoothed_raw": 23.06,
+  "generated_at": "2026-12-28T04:00:39Z",
+  "composite_raw": 10.71,
+  "smoothed_raw": 15.51,
   "status": "ELEVATED",
   "transition": {
     "previous_status": "ELEVATED",
@@ -13,17 +13,17 @@
     "recovery_target": null,
     "frozen_on_fallback": false,
     "frozen_on_low_coverage": true,
-    "low_cov_freeze_runs": 1,
+    "low_cov_freeze_runs": 2,
     "uncertain_recovery": false,
     "cold_start": false,
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      33.35,
       20.59,
-      15.24
+      15.24,
+      10.71
     ],
-    "confirmed_raw": 15.24,
+    "confirmed_raw": 10.71,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -31,29 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2026-12-28T02:30:27Z",
-      "cells": {
-        "black_sea_south": {
-          "06a0c0": false,
-          "896326": false,
-          "88510e": true
-        },
-        "danube_west": {
-          "406a03": true,
-          "4bc89a": false,
-          "4baac2": false,
-          "76cd6d": true,
-          "040155": false,
-          "7c4926": true,
-          "4bb0f0": false,
-          "4bb10a": false,
-          "4bb26e": true
-        },
-        "kaliningrad_suwalki": {},
-        "baltic_sea": {}
-      }
-    },
     {
       "ts": "2026-12-28T03:00:36Z",
       "cells": {
@@ -101,6 +78,31 @@
         },
         "kaliningrad_suwalki": {},
         "baltic_sea": {}
+      }
+    },
+    {
+      "ts": "2026-12-28T04:00:35Z",
+      "cells": {
+        "black_sea_south": {},
+        "danube_west": {
+          "3c666a": false,
+          "89672a": false,
+          "4d2423": true,
+          "8880e2": false,
+          "8966aa": false,
+          "346206": false,
+          "89618e": true,
+          "8963d3": false,
+          "4ba892": false
+        },
+        "kaliningrad_suwalki": {},
+        "baltic_sea": {
+          "502d0f": false,
+          "502d7b": false,
+          "502d58": false,
+          "502d0c": false,
+          "48af03": false
+        }
       }
     }
   ]
