@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-29 17:00 UTC",
-  "generated_at": "2026-12-29T17:00:39Z",
-  "valid_until": "2026-12-29T18:30:39Z",
+  "timestamp": "2026-12-29 17:30 UTC",
+  "generated_at": "2026-12-29T17:30:34Z",
+  "valid_until": "2026-12-29T19:00:34Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 4.02,
+  "run_duration_seconds": 4.83,
   "composite_score": 4,
-  "composite_raw": 6.18,
-  "confirmed_raw": 3.29,
-  "smoothed_raw": 4.12,
-  "display_raw": 4.12,
+  "composite_raw": 4.53,
+  "confirmed_raw": 4.53,
+  "smoothed_raw": 4.67,
+  "display_raw": 4.67,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 196"
+      "detail": "source: adsb.lol; global mil: 200"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -57,11 +57,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      2.88,
       3.29,
-      6.18
+      6.18,
+      4.53
     ],
-    "confirmed_raw": 3.29,
+    "confirmed_raw": 4.53,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -77,7 +77,7 @@
       "score": 0,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 196,
+      "global_mil_targets": 200,
       "total_airborne": 0,
       "load": 0.0,
       "baseline": 1.0,
@@ -115,13 +115,13 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 15,
+      "score": 11,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 11.4,
-      "max_ci_low": 6.3,
-      "max_ci_high": 19.7,
+      "max_degraded_pct": 10.4,
+      "max_ci_low": 5.2,
+      "max_ci_high": 20.0,
       "peak_cell": "Danube / West Black Sea",
-      "current_samples": 36,
+      "current_samples": 38,
       "observed_cells": 3,
       "total_cells": 4,
       "baseline": 4.2,
@@ -129,9 +129,9 @@
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 2,
+          "samples": 1,
           "unique_samples": 4,
-          "unique_degraded": 2,
+          "unique_degraded": 3,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -140,35 +140,35 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 20,
-          "unique_samples": 88,
-          "unique_degraded": 10,
+          "samples": 19,
+          "unique_samples": 67,
+          "unique_degraded": 7,
           "runs_used": 3,
-          "pct": 11.4,
-          "ci_low": 6.3,
-          "ci_high": 19.7,
+          "pct": 10.4,
+          "ci_low": 5.2,
+          "ci_high": 20.0,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 6,
-          "unique_samples": 10,
+          "samples": 2,
+          "unique_samples": 11,
           "unique_degraded": 1,
           "runs_used": 3,
-          "pct": 10.0,
-          "ci_low": 1.8,
-          "ci_high": 40.4,
+          "pct": 9.1,
+          "ci_low": 1.6,
+          "ci_high": 37.7,
           "status": "OBSERVED"
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 8,
-          "unique_samples": 34,
-          "unique_degraded": 3,
+          "samples": 16,
+          "unique_samples": 38,
+          "unique_degraded": 2,
           "runs_used": 3,
-          "pct": 8.8,
-          "ci_low": 3.0,
-          "ci_high": 23.0,
+          "pct": 5.3,
+          "ci_low": 1.5,
+          "ci_high": 17.3,
           "status": "OBSERVED"
         }
       },
@@ -178,8 +178,8 @@
   },
   "context": {
     "seismic": {
-      "score": 23,
-      "count_m45": 10,
+      "score": 24,
+      "count_m45": 11,
       "count_m60": 0,
       "tsunami_flags": 0,
       "max_mag": 5.3,

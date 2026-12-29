@@ -1,23 +1,23 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-29 17:00 UTC // COMPLETE // VALID UNTIL 2026-12-29T18:30:39Z
+ 2026-12-29 17:30 UTC // COMPLETE // VALID UNTIL 2026-12-29T19:00:34Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 4/100 | Raw: 6.18 | Confirmed: 3.29 | Smoothed: 4.12]
+ THEATER STATUS : BASELINE [Index: 4/100 | Raw: 4.53 | Confirmed: 4.53 | Smoothed: 4.67]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
  [1] Eastern Flank Airspace  :   0/100 | Airborne: 0 (ISR: 0, Tankers: 0, Log: 0) | 0.0x (time of week median)
- [2] GNSS / EW Interference  :  15/100 | Danube / West Black Sea: 11.4% [95% CI: 6.3-19.7%] (3/4 cells, 36 live)
+ [2] GNSS / EW Interference  :  11/100 | Danube / West Black Sea: 10.4% [95% CI: 5.2-20.0%] (3/4 cells, 38 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
- [1] Global Tectonic Activity:  23/100 | M4.5+ (24h): 10 | Max: M5.3 (48 km E of ‘Ohonua, Tonga)
+ [1] Global Tectonic Activity:  24/100 | M4.5+ (24h): 11 | Max: M5.3 (48 km E of ‘Ohonua, Tonga)
  [2] Space Weather           :   9/100 | Kp: 2.33 | NOAA R0 S0 G0
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
