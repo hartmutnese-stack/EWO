@@ -1,37 +1,35 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-30 05:30 UTC",
-  "generated_at": "2026-12-30T05:30:33Z",
-  "valid_until": "2026-12-30T07:00:33Z",
-  "run_status": "DEGRADED",
-  "run_duration_seconds": 4.79,
-  "composite_score": 12,
+  "timestamp": "2026-12-30 06:00 UTC",
+  "generated_at": "2026-12-30T06:00:38Z",
+  "valid_until": "2026-12-30T07:30:38Z",
+  "run_status": "COMPLETE",
+  "run_duration_seconds": 4.29,
+  "composite_score": 11,
   "composite_raw": 8.0,
   "confirmed_raw": 8.0,
-  "smoothed_raw": 12.55,
-  "display_raw": 12.55,
+  "smoothed_raw": 11.49,
+  "display_raw": 11.49,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
   "color": "#00ff66",
   "data_quality": {
-    "status": "MEDIUM",
-    "score": 85,
+    "status": "HIGH",
+    "score": 100,
     "fallback_count": 0,
-    "low_coverage_count": 1,
-    "degraded_feeds": [
-      "adsb_gnss"
-    ]
+    "low_coverage_count": 0,
+    "degraded_feeds": []
   },
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 76"
+      "detail": "source: adsb.lol; global mil: 72"
     },
     "adsb_gnss": {
-      "status": "LOW_COVERAGE",
-      "detail": "only 1/4 sub-cells reached 8 unique aircraft"
+      "status": "OK",
+      "detail": "2/4 sub-cells observed; source: adsb.lol"
     },
     "alerts_ua": {
       "status": "DISABLED",
@@ -59,8 +57,8 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      11.18,
       18.47,
+      8.0,
       8.0
     ],
     "confirmed_raw": 8.0,
@@ -79,11 +77,11 @@
       "score": 8,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 76,
+      "global_mil_targets": 72,
       "total_airborne": 1,
       "load": 2.0,
-      "baseline": 0.0,
-      "ratio_vs_baseline": null,
+      "baseline": 1.0,
+      "ratio_vs_baseline": 2.0,
       "baseline_mode": "time_of_week_median",
       "roles": {
         "isr": 0,
@@ -121,21 +119,21 @@
     "ew_gnss": {
       "score": 8,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 12.2,
-      "max_ci_low": 5.3,
-      "max_ci_high": 25.5,
+      "max_degraded_pct": 9.0,
+      "max_ci_low": 4.2,
+      "max_ci_high": 18.2,
       "peak_cell": "Danube / West Black Sea",
-      "current_samples": 29,
-      "observed_cells": 1,
+      "current_samples": 42,
+      "observed_cells": 2,
       "total_cells": 4,
-      "baseline": 7.3,
+      "baseline": 5.6,
       "baseline_mode": "time_of_week_median",
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 0,
-          "unique_samples": 2,
-          "unique_degraded": 2,
+          "samples": 1,
+          "unique_samples": 1,
+          "unique_degraded": 0,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -144,20 +142,20 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 24,
-          "unique_samples": 41,
-          "unique_degraded": 5,
+          "samples": 28,
+          "unique_samples": 67,
+          "unique_degraded": 6,
           "runs_used": 3,
-          "pct": 12.2,
-          "ci_low": 5.3,
-          "ci_high": 25.5,
+          "pct": 9.0,
+          "ci_low": 4.2,
+          "ci_high": 18.2,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 1,
-          "unique_samples": 1,
-          "unique_degraded": 1,
+          "samples": 2,
+          "unique_samples": 3,
+          "unique_degraded": 2,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -166,14 +164,14 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 4,
-          "unique_samples": 6,
-          "unique_degraded": 1,
+          "samples": 11,
+          "unique_samples": 17,
+          "unique_degraded": 2,
           "runs_used": 3,
-          "pct": null,
-          "ci_low": null,
-          "ci_high": null,
-          "status": "LOW_COVERAGE"
+          "pct": 11.8,
+          "ci_low": 3.3,
+          "ci_high": 34.3,
+          "status": "OBSERVED"
         }
       },
       "fallback": false,
