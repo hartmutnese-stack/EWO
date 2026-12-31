@@ -1,23 +1,23 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2026-12-31 11:30 UTC // COMPLETE // VALID UNTIL 2026-12-31T13:00:32Z
+ 2026-12-31 12:00 UTC // COMPLETE // VALID UNTIL 2026-12-31T13:30:36Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 3/100 | Raw: 1.41 | Confirmed: 1.41 | Smoothed: 3.41]
+ THEATER STATUS : BASELINE [Index: 2/100 | Raw: 2.24 | Confirmed: 1.41 | Smoothed: 2.55]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :   1/100 | Airborne: 1 (ISR: 0, Tankers: 0, Log: 0) | 0.11x (time of week median)
- [2] GNSS / EW Interference  :   2/100 | Kaliningrad / Suwalki: 9.1% [95% CI: 1.6-37.7%] (3/4 cells, 51 live)
+ [1] Eastern Flank Airspace  :   1/100 | Airborne: 1 (ISR: 0, Tankers: 0, Log: 0) | 0.1x (time of week median)
+ [2] GNSS / EW Interference  :   4/100 | Danube / West Black Sea: 5.0% [95% CI: 2.3-10.4%] (3/4 cells, 59 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
- [1] Global Tectonic Activity:  70/100 | M4.5+ (24h): 13 | Max: M6.0 (144 km S of Boyolangu, Indonesia)
+ [1] Global Tectonic Activity:  71/100 | M4.5+ (24h): 14 | Max: M6.0 (144 km S of Boyolangu, Indonesia)
  [2] Space Weather           :   9/100 | Kp: 2.33 | NOAA R0 S0 G0
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
