@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2026-12-31 20:00 UTC",
-  "generated_at": "2026-12-31T20:00:38Z",
-  "valid_until": "2026-12-31T21:30:38Z",
+  "timestamp": "2026-12-31 20:30 UTC",
+  "generated_at": "2026-12-31T20:30:32Z",
+  "valid_until": "2026-12-31T22:00:32Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 4.23,
-  "composite_score": 12,
-  "composite_raw": 33.12,
-  "confirmed_raw": 2.06,
-  "smoothed_raw": 12.41,
-  "display_raw": 12.41,
+  "run_duration_seconds": 3.95,
+  "composite_score": 21,
+  "composite_raw": 28.41,
+  "confirmed_raw": 28.41,
+  "smoothed_raw": 21.2,
+  "display_raw": 21.2,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 73"
+      "detail": "source: adsb.lol; global mil: 78"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -58,10 +58,10 @@
     "status_changed": false,
     "recent_composites": [
       2.06,
-      2.06,
-      33.12
+      33.12,
+      28.41
     ],
-    "confirmed_raw": 2.06,
+    "confirmed_raw": 28.41,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -74,25 +74,25 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 8,
+      "score": 0,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 73,
-      "total_airborne": 1,
-      "load": 2.0,
+      "global_mil_targets": 78,
+      "total_airborne": 0,
+      "load": 0.0,
       "baseline": 0.0,
       "ratio_vs_baseline": null,
       "baseline_mode": "time_of_week_median",
       "roles": {
         "isr": 0,
-        "tanker": 1,
+        "tanker": 0,
         "logistics": 0,
         "other": 0
       },
       "zones": {
         "romania_flank": {
           "label": "Romania / Danube",
-          "count": 1,
+          "count": 0,
           "isr": 0
         },
         "black_sea": {
@@ -111,9 +111,7 @@
           "isr": 0
         }
       },
-      "notable": [
-        "AE038D (K35R)"
-      ],
+      "notable": [],
       "fallback": false
     },
     "ew_gnss": {
@@ -123,7 +121,7 @@
       "max_ci_low": 21.3,
       "max_ci_high": 72.0,
       "peak_cell": "Kaliningrad / Suwalki",
-      "current_samples": 50,
+      "current_samples": 26,
       "observed_cells": 3,
       "total_cells": 4,
       "baseline": 2.7,
@@ -131,7 +129,7 @@
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
-          "samples": 1,
+          "samples": 0,
           "unique_samples": 2,
           "unique_degraded": 0,
           "runs_used": 3,
@@ -142,18 +140,18 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 31,
-          "unique_samples": 76,
-          "unique_degraded": 4,
+          "samples": 23,
+          "unique_samples": 72,
+          "unique_degraded": 3,
           "runs_used": 3,
-          "pct": 5.3,
-          "ci_low": 2.1,
-          "ci_high": 12.8,
+          "pct": 4.2,
+          "ci_low": 1.4,
+          "ci_high": 11.5,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 4,
+          "samples": 1,
           "unique_samples": 11,
           "unique_degraded": 5,
           "runs_used": 3,
@@ -164,13 +162,13 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 14,
-          "unique_samples": 27,
+          "samples": 2,
+          "unique_samples": 24,
           "unique_degraded": 7,
           "runs_used": 3,
-          "pct": 25.9,
-          "ci_low": 13.2,
-          "ci_high": 44.7,
+          "pct": 29.2,
+          "ci_low": 14.9,
+          "ci_high": 49.2,
           "status": "OBSERVED"
         }
       },
@@ -180,8 +178,8 @@
   },
   "context": {
     "seismic": {
-      "score": 53,
-      "count_m45": 10,
+      "score": 52,
+      "count_m45": 9,
       "count_m60": 1,
       "tsunami_flags": 0,
       "max_mag": 6.0,
