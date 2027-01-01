@@ -1,23 +1,23 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2027-01-01 20:30 UTC // COMPLETE // VALID UNTIL 2027-01-01T22:00:29Z
+ 2027-01-01 21:00 UTC // COMPLETE // VALID UNTIL 2027-01-01T22:30:32Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 3/100 | Raw: 2.06 | Confirmed: 2.06 | Smoothed: 3.7]
+ THEATER STATUS : BASELINE [Index: 3/100 | Raw: 4.0 | Confirmed: 2.06 | Smoothed: 3.94]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :   0/100 | Airborne: 0 (ISR: 0, Tankers: 0, Log: 0) | collecting baseline
- [2] GNSS / EW Interference  :   5/100 | Danube / West Black Sea: 6.3% [95% CI: 2.9-13.1%] (2/4 cells, 57 live)
+ [1] Eastern Flank Airspace  :   4/100 | Airborne: 1 (ISR: 0, Tankers: 0, Log: 1) | collecting baseline
+ [2] GNSS / EW Interference  :   4/100 | Danube / West Black Sea: 5.3% [95% CI: 2.3-11.7%] (3/4 cells, 37 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
- [1] Global Tectonic Activity:  18/100 | M4.5+ (24h): 8 | Max: M5.1 (Macquarie Island region)
+ [1] Global Tectonic Activity:  21/100 | M4.5+ (24h): 9 | Max: M5.2 (117 km SSE of Pangai, Tonga)
  [2] Space Weather           :  21/100 | Kp: 3.33 | NOAA R0 S0 G0
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
