@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2027-01-01 13:30 UTC",
-  "generated_at": "2027-01-01T13:30:29Z",
-  "valid_until": "2027-01-01T15:00:29Z",
+  "timestamp": "2027-01-01 14:00 UTC",
+  "generated_at": "2027-01-01T14:00:33Z",
+  "valid_until": "2027-01-01T15:30:33Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 4.45,
-  "composite_score": 20,
-  "composite_raw": 18.47,
-  "confirmed_raw": 18.47,
-  "smoothed_raw": 20.82,
-  "display_raw": 20.82,
+  "run_duration_seconds": 3.83,
+  "composite_score": 18,
+  "composite_raw": 5.94,
+  "confirmed_raw": 5.94,
+  "smoothed_raw": 18.49,
+  "display_raw": 18.49,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 56"
+      "detail": "source: adsb.lol; global mil: 63"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -57,11 +57,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      12.94,
       31.06,
-      18.47
+      18.47,
+      5.94
     ],
-    "confirmed_raw": 18.47,
+    "confirmed_raw": 5.94,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -74,20 +74,20 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 2,
+      "score": 1,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 56,
+      "global_mil_targets": 63,
       "total_airborne": 1,
-      "load": 1.0,
-      "baseline": 4.5,
-      "ratio_vs_baseline": 0.22,
+      "load": 0.5,
+      "baseline": 4.0,
+      "ratio_vs_baseline": 0.12,
       "baseline_mode": "time_of_week_median",
       "roles": {
         "isr": 0,
         "tanker": 0,
-        "logistics": 1,
-        "other": 0
+        "logistics": 0,
+        "other": 1
       },
       "zones": {
         "romania_flank": {
@@ -115,22 +115,22 @@
       "fallback": false
     },
     "ew_gnss": {
-      "score": 42,
+      "score": 13,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 30.0,
-      "max_ci_low": 14.5,
-      "max_ci_high": 51.9,
+      "max_degraded_pct": 16.7,
+      "max_ci_low": 6.7,
+      "max_ci_high": 35.9,
       "peak_cell": "Kaliningrad / Suwalki",
-      "current_samples": 59,
+      "current_samples": 66,
       "observed_cells": 3,
       "total_cells": 4,
-      "baseline": 5.7,
+      "baseline": 6.0,
       "baseline_mode": "time_of_week_median",
       "zones": {
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
           "samples": 1,
-          "unique_samples": 7,
+          "unique_samples": 6,
           "unique_degraded": 4,
           "runs_used": 3,
           "pct": null,
@@ -140,29 +140,29 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 39,
-          "unique_samples": 122,
-          "unique_degraded": 7,
+          "samples": 35,
+          "unique_samples": 111,
+          "unique_degraded": 4,
           "runs_used": 3,
-          "pct": 5.7,
-          "ci_low": 2.8,
-          "ci_high": 11.4,
+          "pct": 3.6,
+          "ci_low": 1.4,
+          "ci_high": 8.9,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 8,
-          "unique_samples": 20,
-          "unique_degraded": 6,
+          "samples": 9,
+          "unique_samples": 24,
+          "unique_degraded": 4,
           "runs_used": 3,
-          "pct": 30.0,
-          "ci_low": 14.5,
-          "ci_high": 51.9,
+          "pct": 16.7,
+          "ci_low": 6.7,
+          "ci_high": 35.9,
           "status": "OBSERVED"
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 11,
+          "samples": 21,
           "unique_samples": 49,
           "unique_degraded": 0,
           "runs_used": 3,
