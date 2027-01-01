@@ -1439,3 +1439,4 @@ timestamp,schema_ver,composite,active_sectors,airspace_score,airspace_load,isr_c
 2027-01-01 15:30 UTC,0.5,2.47,airspace_east+ew_gnss,0,0.0,0,0,0,6,6.9,3.7,5,5.1,2.0,
 2027-01-01 16:00 UTC,0.5,3.71,airspace_east+ew_gnss,0,0.0,0,0,0,9,8.5,4.8,5,5.1,2.0,
 2027-01-01 16:30 UTC,0.5,3.29,airspace_east+ew_gnss,0,0.0,0,0,0,8,15.4,4.3,5,5.1,2.0,
+2027-01-01 17:00 UTC,0.5,7.0,airspace_east+ew_gnss,0,0.0,0,0,0,17,14.3,6.7,5,5.1,2.0,
