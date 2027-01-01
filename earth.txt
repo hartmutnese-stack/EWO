@@ -1,23 +1,23 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2027-01-01 13:00 UTC // COMPLETE // VALID UNTIL 2027-01-01T14:30:34Z
+ 2027-01-01 13:30 UTC // COMPLETE // VALID UNTIL 2027-01-01T15:00:29Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 16/100 | Raw: 31.06 | Confirmed: 12.94 | Smoothed: 16.24]
+ THEATER STATUS : BASELINE [Index: 20/100 | Raw: 18.47 | Confirmed: 18.47 | Smoothed: 20.82]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :   1/100 | Airborne: 1 (ISR: 0, Tankers: 0, Log: 0) | 0.11x (time of week median)
- [2] GNSS / EW Interference  :  74/100 | South Crimea / Black Sea: 55.6% [95% CI: 26.7-81.1%] (4/4 cells, 69 live)
+ [1] Eastern Flank Airspace  :   2/100 | Airborne: 1 (ISR: 0, Tankers: 0, Log: 1) | 0.22x (time of week median)
+ [2] GNSS / EW Interference  :  42/100 | Kaliningrad / Suwalki: 30.0% [95% CI: 14.5-51.9%] (3/4 cells, 59 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
- [1] Global Tectonic Activity:  16/100 | M4.5+ (24h): 6 | Max: M5.1 (Macquarie Island region)
+ [1] Global Tectonic Activity:  15/100 | M4.5+ (24h): 5 | Max: M5.1 (Macquarie Island region)
  [2] Space Weather           :   6/100 | Kp: 2.0 | NOAA R0 S0 G0
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
