@@ -1,23 +1,23 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2027-01-01 02:00 UTC // DEGRADED // VALID UNTIL 2027-01-01T03:30:36Z
+ 2027-01-01 02:09 UTC // DEGRADED // VALID UNTIL 2027-01-01T03:39:31Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 2/100 | Raw: 2.47 | Confirmed: 1.65 | Smoothed: 2.2]
+ THEATER STATUS : BASELINE [Index: 3/100 | Raw: 5.35 | Confirmed: 2.47 | Smoothed: 3.16]
  DATA QUALITY   : MEDIUM [85/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
  [1] Eastern Flank Airspace  :   0/100 | Airborne: 0 (ISR: 0, Tankers: 0, Log: 0) | collecting baseline
- [2] GNSS / EW Interference  :   6/100 | Danube / West Black Sea: 12.5% [95% CI: 4.3-31.0%] (1/4 cells, 11 live)
+ [2] GNSS / EW Interference  :  13/100 | Danube / West Black Sea: 19.2% [95% CI: 8.5-37.9%] (1/4 cells, 10 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
- [1] Global Tectonic Activity:  50/100 | M4.5+ (24h): 7 | Max: M6.0 (144 km S of Boyolangu, Indonesia)
+ [1] Global Tectonic Activity:  49/100 | M4.5+ (24h): 6 | Max: M6.0 (144 km S of Boyolangu, Indonesia)
  [2] Space Weather           :   9/100 | Kp: 2.33 | NOAA R0 S0 G0
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
