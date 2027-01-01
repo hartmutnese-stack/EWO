@@ -1,8 +1,8 @@
 {
   "version": "0.5.1",
-  "generated_at": "2027-01-01T03:00:35Z",
-  "composite_raw": 12.35,
-  "smoothed_raw": 7.96,
+  "generated_at": "2027-01-01T03:30:28Z",
+  "composite_raw": 15.24,
+  "smoothed_raw": 11.26,
   "status": "BASELINE",
   "transition": {
     "previous_status": "BASELINE",
@@ -19,11 +19,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      5.35,
       6.18,
-      12.35
+      12.35,
+      15.24
     ],
-    "confirmed_raw": 6.18,
+    "confirmed_raw": 12.35,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -31,26 +31,6 @@
     }
   },
   "gnss_runs": [
-    {
-      "ts": "2027-01-01T02:09:27Z",
-      "cells": {
-        "black_sea_south": {},
-        "danube_west": {
-          "4bb155": false,
-          "4bb06f": true,
-          "4bb189": false,
-          "4bab23": false,
-          "4bb21a": false,
-          "4baa6c": false,
-          "4baa8b": false,
-          "4baa72": false,
-          "4bab2a": true,
-          "4bb0e4": true
-        },
-        "kaliningrad_suwalki": {},
-        "baltic_sea": {}
-      }
-    },
     {
       "ts": "2027-01-01T02:30:27Z",
       "cells": {
@@ -107,6 +87,37 @@
         "kaliningrad_suwalki": {},
         "baltic_sea": {
           "780d9e": false
+        }
+      }
+    },
+    {
+      "ts": "2027-01-01T03:30:25Z",
+      "cells": {
+        "black_sea_south": {
+          "8964b7": true,
+          "896471": true
+        },
+        "danube_west": {
+          "885108": true,
+          "885283": true,
+          "88510c": true,
+          "80190d": false,
+          "896354": false,
+          "8966ce": false,
+          "896190": false,
+          "600bbe": false,
+          "4bb142": false,
+          "76cd73": true,
+          "4d2003": true,
+          "789269": true,
+          "4bb288": false,
+          "4bc853": false,
+          "3c7a54": false,
+          "8966aa": false
+        },
+        "kaliningrad_suwalki": {},
+        "baltic_sea": {
+          "781347": true
         }
       }
     }
