@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "version": "0.5.1",
-  "timestamp": "2027-01-01 23:09 UTC",
-  "generated_at": "2027-01-01T23:09:09Z",
-  "valid_until": "2027-01-02T00:39:09Z",
+  "timestamp": "2027-01-01 23:30 UTC",
+  "generated_at": "2027-01-01T23:30:46Z",
+  "valid_until": "2027-01-02T01:00:46Z",
   "run_status": "COMPLETE",
-  "run_duration_seconds": 3.86,
-  "composite_score": 10,
-  "composite_raw": 16.12,
-  "confirmed_raw": 3.29,
-  "smoothed_raw": 10.51,
-  "display_raw": 10.51,
+  "run_duration_seconds": 4.63,
+  "composite_score": 12,
+  "composite_raw": 17.29,
+  "confirmed_raw": 16.12,
+  "smoothed_raw": 12.23,
+  "display_raw": 12.23,
   "all_theater_fallback": false,
   "status": "BASELINE",
   "desc": "Monitored Eastern Flank telemetry within routine baseline bounds.",
@@ -25,7 +25,7 @@
   "feed_health": {
     "adsb_mil": {
       "status": "OK",
-      "detail": "source: adsb.lol; global mil: 56"
+      "detail": "source: adsb.lol; global mil: 60"
     },
     "adsb_gnss": {
       "status": "OK",
@@ -57,11 +57,11 @@
     "capped_cold_start": false,
     "status_changed": false,
     "recent_composites": [
-      12.12,
       3.29,
-      16.12
+      16.12,
+      17.29
     ],
-    "confirmed_raw": 3.29,
+    "confirmed_raw": 16.12,
     "elevated_thresholds": {
       "enter": 30.0,
       "stay": 24.0,
@@ -74,18 +74,18 @@
   },
   "sectors": {
     "airspace_east": {
-      "score": 12,
+      "score": 21,
       "score_mode": "baseline_relative",
       "provider": "adsb.lol",
-      "global_mil_targets": 56,
+      "global_mil_targets": 60,
       "total_airborne": 2,
-      "load": 3.0,
+      "load": 4.0,
       "baseline": 0.0,
       "ratio_vs_baseline": null,
       "baseline_mode": "time_of_week_median",
       "roles": {
-        "isr": 0,
-        "tanker": 1,
+        "isr": 1,
+        "tanker": 0,
         "logistics": 1,
         "other": 0
       },
@@ -93,7 +93,7 @@
         "romania_flank": {
           "label": "Romania / Danube",
           "count": 2,
-          "isr": 0
+          "isr": 1
         },
         "black_sea": {
           "label": "Black Sea",
@@ -112,18 +112,18 @@
         }
       },
       "notable": [
-        "RCH313 (K35R)"
+        "NATO06 (E3TF)"
       ],
       "fallback": false
     },
     "ew_gnss": {
-      "score": 22,
+      "score": 12,
       "score_mode": "baseline_relative",
-      "max_degraded_pct": 17.1,
-      "max_ci_low": 8.1,
-      "max_ci_high": 32.7,
+      "max_degraded_pct": 13.8,
+      "max_ci_low": 5.5,
+      "max_ci_high": 30.6,
       "peak_cell": "Danube / West Black Sea",
-      "current_samples": 14,
+      "current_samples": 11,
       "observed_cells": 2,
       "total_cells": 4,
       "baseline": 3.6,
@@ -132,7 +132,7 @@
         "black_sea_south": {
           "label": "South Crimea / Black Sea",
           "samples": 0,
-          "unique_samples": 2,
+          "unique_samples": 0,
           "unique_degraded": 0,
           "runs_used": 3,
           "pct": null,
@@ -142,20 +142,20 @@
         },
         "danube_west": {
           "label": "Danube / West Black Sea",
-          "samples": 4,
-          "unique_samples": 35,
-          "unique_degraded": 6,
+          "samples": 7,
+          "unique_samples": 29,
+          "unique_degraded": 4,
           "runs_used": 3,
-          "pct": 17.1,
-          "ci_low": 8.1,
-          "ci_high": 32.7,
+          "pct": 13.8,
+          "ci_low": 5.5,
+          "ci_high": 30.6,
           "status": "OBSERVED"
         },
         "kaliningrad_suwalki": {
           "label": "Kaliningrad / Suwalki",
-          "samples": 2,
-          "unique_samples": 7,
-          "unique_degraded": 2,
+          "samples": 0,
+          "unique_samples": 2,
+          "unique_degraded": 0,
           "runs_used": 3,
           "pct": null,
           "ci_low": null,
@@ -164,13 +164,13 @@
         },
         "baltic_sea": {
           "label": "Central Baltic",
-          "samples": 8,
-          "unique_samples": 17,
-          "unique_degraded": 1,
+          "samples": 4,
+          "unique_samples": 11,
+          "unique_degraded": 0,
           "runs_used": 3,
-          "pct": 5.9,
-          "ci_low": 1.0,
-          "ci_high": 27.0,
+          "pct": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 25.9,
           "status": "OBSERVED"
         }
       },
@@ -185,7 +185,7 @@
       "count_m60": 0,
       "tsunami_flags": 0,
       "max_mag": 5.4,
-      "top_event": "95 km WNW of Kirakira, Solomon Islands",
+      "top_event": "80 km WNW of Kirakira, Solomon Islands",
       "fallback": false
     },
     "space_weather": {
