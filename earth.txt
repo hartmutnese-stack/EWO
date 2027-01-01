@@ -1,26 +1,24 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2027-01-01 22:30 UTC // COMPLETE // VALID UNTIL 2027-01-02T00:00:31Z
+ 2027-01-01 23:00 UTC // COMPLETE // VALID UNTIL 2027-01-02T00:30:33Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 4/100 | Raw: 12.12 | Confirmed: 0.0 | Smoothed: 4.31]
+ THEATER STATUS : BASELINE [Index: 5/100 | Raw: 3.29 | Confirmed: 3.29 | Smoothed: 5.14]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :   8/100 | Airborne: 1 (ISR: 0, Tankers: 1, Log: 0) | collecting baseline
- [2] GNSS / EW Interference  :  18/100 | Kaliningrad / Suwalki: 25.0% [95% CI: 7.1-59.1%] (3/4 cells, 28 live)
+ [1] Eastern Flank Airspace  :   0/100 | Airborne: 0 (ISR: 0, Tankers: 0, Log: 0) | collecting baseline
+ [2] GNSS / EW Interference  :   8/100 | Danube / West Black Sea: 9.6% [95% CI: 4.2-20.6%] (2/4 cells, 24 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
  [1] Global Tectonic Activity:  22/100 | M4.5+ (24h): 10 | Max: M5.2 (117 km SSE of Pangai, Tonga)
  [2] Space Weather           :  30/100 | Kp: 4.0 | NOAA R0 S0 G0
-
- NOTABLE ISR/TANKER TRACKS: AE0361 (K35R)
 
  ATTRIBUTION: ADS-B data via https://adsb.lol (ODbL 1.0) & https://adsb.fi (non-commercial); USGS; NOAA SWPC.
  API  : curl -sL https://earth-watch.your-subdomain.workers.dev/earth.json
