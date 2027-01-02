@@ -1,23 +1,23 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2027-01-02 07:00 UTC // COMPLETE // VALID UNTIL 2027-01-02T08:30:32Z
+ 2027-01-02 07:30 UTC // COMPLETE // VALID UNTIL 2027-01-02T09:00:34Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 5/100 | Raw: 10.76 | Confirmed: 4.94 | Smoothed: 5.92]
+ THEATER STATUS : BASELINE [Index: 8/100 | Raw: 9.53 | Confirmed: 9.53 | Smoothed: 8.41]
  DATA QUALITY   : HIGH [100/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
  [1] Eastern Flank Airspace  :  12/100 | Airborne: 1 (ISR: 1, Tankers: 0, Log: 0) | 1.5x (time of week median)
- [2] GNSS / EW Interference  :   9/100 | Danube / West Black Sea: 10.2% [95% CI: 4.7-20.5%] (3/4 cells, 32 live)
+ [2] GNSS / EW Interference  :   6/100 | Danube / West Black Sea: 7.6% [95% CI: 3.3-16.5%] (3/4 cells, 41 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
- [1] Global Tectonic Activity:  26/100 | M4.5+ (24h): 11 | Max: M5.4 (80 km WNW of Kirakira, Solomon Islands)
+ [1] Global Tectonic Activity:  27/100 | M4.5+ (24h): 12 | Max: M5.4 (80 km WNW of Kirakira, Solomon Islands)
  [2] Space Weather           :   6/100 | Kp: 2.0 | NOAA R0 S0 G0
 
  NOTABLE ISR/TANKER TRACKS: BRIO66 (CL60)
