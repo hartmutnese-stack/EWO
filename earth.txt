@@ -1,20 +1,20 @@
 
 ==========================================================================
  EARTH WATCH OBSERVATORY // EASTERN FLANK & PLANETARY CONTEXT // v0.5.1
- 2027-01-02 02:30 UTC // DEGRADED // VALID UNTIL 2027-01-02T04:00:33Z
+ 2027-01-02 03:00 UTC // DEGRADED // VALID UNTIL 2027-01-02T04:30:32Z
 ==========================================================================
 
  SCOPE  : Experimental OSINT & planetary telemetry observer.
  NOTICE : Measures public transponder, seismic, solar & optional alert feeds.
           Covert/transponder-off operations are invisible by design.
 
- THEATER STATUS : BASELINE [Index: 8/100 | Raw: 14.06 | Confirmed: 10.76 | Smoothed: 8.55]
+ THEATER STATUS : BASELINE [Index: 12/100 | Raw: 12.82 | Confirmed: 12.82 | Smoothed: 12.55]
  DATA QUALITY   : MEDIUM [85/100]
  SUMMARY        : Monitored Eastern Flank telemetry within routine baseline bounds.
 
  --- THEATER SECTORS (IN COMPOSITE) ---
- [1] Eastern Flank Airspace  :  12/100 | Airborne: 1 (ISR: 1, Tankers: 0, Log: 0) | collecting baseline
- [2] GNSS / EW Interference  :  17/100 | Danube / West Black Sea: 18.5% [95% CI: 8.2-36.7%] (1/4 cells, 15 live)
+ [1] Eastern Flank Airspace  :  12/100 | Airborne: 1 (ISR: 1, Tankers: 0, Log: 0) | 6.0x (time of week median)
+ [2] GNSS / EW Interference  :  14/100 | Danube / West Black Sea: 17.6% [95% CI: 8.3-33.5%] (1/4 cells, 14 live)
 
  --- PLANETARY CONTEXT (EXCLUDED FROM THEATER INDEX) ---
  [1] Global Tectonic Activity:  27/100 | M4.5+ (24h): 12 | Max: M5.4 (80 km WNW of Kirakira, Solomon Islands)
